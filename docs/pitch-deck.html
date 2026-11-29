@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MOM.ai pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1f1f2e; }
+  .slide {
+    width: 1280px; height: 720px; padding: 48px 64px 40px;
+    page-break-after: always; break-after: page; overflow: hidden;
+    position: relative; display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #6b3fd4; }
+  .num { position: absolute; right: 40px; bottom: 22px; font-size: 16px; color: #8a86a0; }
+  .brand { position: absolute; left: 64px; bottom: 22px; font-size: 16px; color: #6b3fd4; font-weight: 700; }
+  h1 { font-size: 44px; margin: 0 0 10px; color: #4b2aa8; }
+  h2 { font-size: 26px; margin: 0 0 22px; font-weight: 600; color: #1f1f2e; }
+  ul, ol { margin: 0; padding-left: 28px; }
+  li { font-size: 23px; line-height: 1.35; margin-bottom: 9px; }
+  .small li { font-size: 20px; margin-bottom: 6px; }
+  b, strong { color: #4b2aa8; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #ddd8ef; padding: 8px 10px; font-size: 19px; line-height: 1.3; }
+  th { background: #f1ecfd; color: #4b2aa8; }
+  .dense th, .dense td { font-size: 17px; padding: 6px 8px; }
+  .note { font-size: 19px; color: #444; margin-top: 8px; }
+  .key { background: #fff4e5; border-left: 6px solid #f08c00; padding: 10px 16px; font-size: 20px; margin-top: 6px; }
+  .cols { display: flex; gap: 40px; }
+  .cols > div { flex: 1; }
+  .title { justify-content: center; background: linear-gradient(135deg, #f4effe 0%, #ffffff 70%); }
+  .title h1 { font-size: 88px; margin-bottom: 6px; }
+  .title .tag { font-size: 34px; font-weight: 600; margin-bottom: 30px; }
+  .bubble { position: absolute; right: 80px; top: 300px; width: 200px; height: 200px; border-radius: 50%; background: #6b3fd4; color: #fff; font-size: 120px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 18px #e3d8fb; }
+  .quote { font-size: 22px; font-style: italic; color: #4b2aa8; }
+</style>
+</head>
+<body>
+
+<section class="slide title">
+  <h1>MOM.ai</h1>
+  <div class="tag">Say it in your own words. MOM.ai shows you the way.</div>
+  <ul style="max-width: 760px">
+    <li>A voice helper for older adults and first time smartphone users in India.</li>
+    <li>It listens in Hindi, Hinglish or Indian English. Gujarati is next.</li>
+    <li>It fills forms by voice, reads back what it heard, and points to the right button.</li>
+    <li>It only presses a button after a clear spoken "haan". Your OTP and PIN stay yours.</li>
+  </ul>
+  <div class="bubble">M</div>
+  <div class="note" style="margin-top:28px">Build for Bharat hackathon, Round 2. Theme: Everyday access for all.</div>
+  <div class="num">1</div>
+</section>
+
+<section class="slide">
+  <h1>The problem</h1>
+  <h2>Many people own a smartphone but get stuck inside apps.</h2>
+  <ul>
+    <li>Kamla ben is 68. She wants a ride to the temple. She calls her son. He says "press the green button". She can't tell which one he means.</li>
+    <li>Sometimes she hands her phone to a neighbour, OTPs and all.</li>
+    <li>Often she just gives up.</li>
+    <li>Apps speak "app English": menu, settings, submit. Kamla ben speaks Hindi and Gujarati.</li>
+    <li>Forms ask for name, date of birth and phone number in small boxes with small letters.</li>
+    <li>Scam calls ask for OTPs. Older users are the main target.</li>
+  </ul>
+  <div class="brand">MOM.ai</div><div class="num">2</div>
+</section>
+
+<section class="slide">
+  <h1>The solution</h1>
+  <h2>Tap the bubble. Speak. MOM.ai guides you, one step at a time.</h2>
+  <ol>
+    <li>Tap the purple "M" bubble and speak: <span class="quote">"Mujhe pension ka form bharna hai."</span></li>
+    <li>MOM.ai answers in the same language. Hinglish in, Hinglish out.</li>
+    <li>It asks for each field. You say your name, date of birth and phone number.</li>
+    <li>It fills the box and reads it back: <span class="quote">"Aapka naam Kamla Patel. Sahi hai?"</span></li>
+    <li>It circles the next button and waits for you.</li>
+    <li>OTP? <span class="quote">"Isse khud likhiye."</span> You type it yourself. MOM.ai never hears or sends it.</li>
+    <li>Money? It says the amount and who gets it, then waits for a clear "haan".</li>
+  </ol>
+  <div class="brand">MOM.ai</div><div class="num">3</div>
+</section>
+
+<section class="slide">
+  <h1>What we built (working prototype)</h1>
+  <h2>A phone frame in the browser with three mock apps and a voice helper on top.</h2>
+  <ul class="small">
+    <li><b>Pension Seva form (hero flow).</b> Name, date of birth and phone filled by voice. Read back after each field. OTP typed by hand. Then Submit.</li>
+    <li><b>RideNow.</b> Book a ride by voice in Hinglish. MOM.ai speaks the fare and waits for a yes before booking.</li>
+    <li><b>Settings.</b> "Make the letters bigger." MOM.ai walks you to the font size slider.</li>
+    <li><b>Voice in:</b> free browser speech recognition (no key). Add an OpenAI key and it switches to OpenAI Whisper.</li>
+    <li><b>Voice out:</b> free browser text to speech in hi-IN or en-IN, spoken slowly.</li>
+    <li><b>Understanding:</b> built in keyword and number rules. No paid AI model is needed to run the demo.</li>
+    <li>Runs with one command: <code>docker compose up</code>.</li>
+  </ul>
+  <div class="brand">MOM.ai</div><div class="num">4</div>
+</section>
+
+<section class="slide">
+  <h1>When things go wrong</h1>
+  <h2>Older users will mumble, pause and tap the wrong thing. That is normal. We planned for it.</h2>
+  <div class="cols small">
+    <div><ul>
+      <li><b>Silence:</b> "Main sun rahi hoon, aaram se boliye."</li>
+      <li><b>Noise:</b> "Yahan shor hai. Phone paas laakar boliye." The "Type instead" button shows up.</li>
+      <li><b>Not sure what it heard:</b> it always reads back and asks "Sahi hai?"</li>
+      <li><b>Two misses in a row:</b> it never asks a third time by voice. It shows big task cards instead.</li>
+    </ul></div>
+    <div><ul>
+      <li><b>Wrong tap:</b> "Koi baat nahin." It points to the back arrow and plans again.</li>
+      <li><b>OTP scam warning:</b> if anyone asks for your OTP, MOM.ai warns you not to share it.</li>
+      <li><b>Money:</b> amount and receiver spoken out loud. Nothing moves without a clear yes.</li>
+      <li><b>Repeat, Stop, Type instead:</b> three big buttons, always on screen.</li>
+    </ul></div>
+  </div>
+  <div class="brand">MOM.ai</div><div class="num">5</div>
+</section>
+
+<section class="slide">
+  <h1>Who it is for and how big</h1>
+  <h2>People in India who have a smartphone but need help inside apps.</h2>
+  <table>
+    <tr><th>Group</th><th>Rough size</th></tr>
+    <tr><td>People over 60 in India</td><td>about 150 million (est.)</td></tr>
+    <tr><td>Of them, own or share a smartphone</td><td>about 40 to 60 million (est.)</td></tr>
+    <tr><td>New internet users each year, mostly small towns, Indian languages first</td><td>tens of millions (est.)</td></tr>
+    <tr><td>Old age pension holders under the national scheme</td><td>about 2 to 3 crore (est.)</td></tr>
+    <tr><td><b>First launch target:</b> older and new users on Android who get stuck on bills, rides and forms</td><td><b>20 to 30 million (est.)</b></td></tr>
+  </table>
+  <div class="note">Also helps: anyone trying a new app, and families who get the "help me" phone calls.<br>All figures are rough estimates from public reports. We will check them in a pilot.</div>
+  <div class="brand">MOM.ai</div><div class="num">6</div>
+</section>
+
+<section class="slide">
+  <h1 style="font-size:38px">What it depends on, and what if it breaks</h1>
+  <table class="dense">
+    <tr><th>Part</th><th>What we use now</th><th>Cost today</th><th>Risk</th><th>Fallback</th></tr>
+    <tr><td><b>Speech to text (free mode)</b></td><td>Browser Web Speech API in Chrome</td><td>Free</td><td>Needs internet. Works best in Chrome. Google can change or limit it.</td><td>OpenAI Whisper, or our own server model</td></tr>
+    <tr><td><b>Speech to text (better mode)</b></td><td>OpenAI Whisper (whisper-1) with our key</td><td>About US$0.006 per minute, so under 50 paise for a 1 minute task (est.)</td><td>Cost grows with users. Price or access can change.</td><td>Free browser mode already works. Self host whisper.cpp. Indian models: AI4Bharat IndicConformer (open source) or Sarvam (paid API, Indian languages)</td></tr>
+    <tr><td><b>Voice out</b></td><td>Browser speechSynthesis, hi-IN and en-IN</td><td>Free</td><td>Some cheap phones lack a Hindi voice. Voice quality varies.</td><td>Android's on device TTS engine. Open source Indian voices such as AI4Bharat Indic TTS</td></tr>
+    <tr><td><b>Understanding</b></td><td>Built in keyword and number rules</td><td>Free</td><td>Misses unusual phrasing</td><td>Small model later, only for hard cases. Rules stay as the safe default</td></tr>
+    <tr><td><b>Hosting</b></td><td>Small Node server in Docker</td><td>About ₹500 to ₹2,000 a month for a pilot (est.)</td><td>Downtime, traffic spikes</td><td>Any cloud or Indian host. Static parts can run fully in the browser</td></tr>
+  </table>
+  <div class="key"><b>Key point:</b> the free mode runs with no paid key at all. If any paid service gets costly or stops, MOM.ai still works.</div>
+  <div class="brand">MOM.ai</div><div class="num">7</div>
+</section>
+
+<section class="slide">
+  <h1>Go to market</h1>
+  <h2>Reach older users through the people and places they already trust.</h2>
+  <ol class="small">
+    <li><b>Family first.</b> A son or daughter installs MOM.ai on a parent's phone. Short "set up for Mummy" guide.</li>
+    <li><b>Senior citizen groups.</b> Live demos at senior clubs, temples, gurdwaras and community halls.</li>
+    <li><b>NGOs.</b> Partner with groups like HelpAge India that already run digital literacy classes for elders.</li>
+    <li><b>Pension offices and CSC centres.</b> Common Service Centres (about 5 lakh across India, est.) help people fill forms every day. MOM.ai lets people do it themselves next time.</li>
+    <li><b>WhatsApp sharing.</b> A 30 second Hindi video and a link that opens straight to MOM.ai. Older users already live on WhatsApp.</li>
+    <li><b>Android first.</b> Most older and new users in India are on low cost Android phones.</li>
+  </ol>
+  <div class="key"><b>Pilot plan:</b> 100 users, three tasks (ride, form, setting), one city, with one NGO partner.</div>
+  <div class="brand">MOM.ai</div><div class="num">8</div>
+</section>
+
+<section class="slide">
+  <h1 style="font-size:38px">How we will know it works, and the main risk</h1>
+  <div class="cols">
+    <div>
+      <h2 style="margin-bottom:10px">Main measure: tasks done with no human help.</h2>
+      <table>
+        <tr><th>Measure</th><th>Today (est.)</th><th>Pilot goal</th></tr>
+        <tr><td>Tasks done alone, no family call</td><td>about 30%</td><td>70% or more</td></tr>
+        <tr><td>Misheard requests fixed within 2 tries</td><td>not tracked</td><td>80% or more, in every language</td></tr>
+        <tr><td>Users who come back within 7 days</td><td>not tracked</td><td>50% or more</td></tr>
+        <tr><td>Users who later do the task without MOM.ai</td><td>not tracked</td><td>30% or more</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2 style="margin-bottom:10px">Main risk: wrong guidance at a high stakes moment.</h2>
+      <ul class="small">
+        <li>If MOM.ai points to the wrong button on a payment screen, a user could lose money and trust.</li>
+        <li>MOM.ai only presses a button after a clear spoken yes. The user can always tap it themselves.</li>
+        <li>Before any payment it reads out the amount and who gets it, and waits for a clear yes.</li>
+        <li>It says "I'm not sure" instead of guessing.</li>
+        <li>Speech tools miss more words in regional accents. So it always reads back before acting.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="brand">MOM.ai</div><div class="num">9</div>
+</section>
+
+<section class="slide">
+  <h1>Why MOM.ai, and what is next</h1>
+  <h2>Independence, in your own language, with your OTP kept safe.</h2>
+  <div class="cols">
+    <div><ul class="small">
+      <li><b>Her own language.</b> Hindi, Hinglish, Indian English. Gujarati next.</li>
+      <li><b>Independence.</b> No waiting for family. No handing the phone to a stranger.</li>
+      <li><b>Safety.</b> OTP and PIN typed by the user only. Scam warnings. Money confirm.</li>
+      <li><b>Confidence.</b> Users learn the app and need MOM.ai less over time.</li>
+    </ul></div>
+    <div>
+      <h2 style="margin-bottom:10px">Next steps</h2>
+      <ol class="small">
+        <li>Add Gujarati and Marathi.</li>
+        <li>Android app that guides inside real apps, not just mock ones.</li>
+        <li>Pilot with an NGO partner and 100 users.</li>
+        <li>Test Indian speech models (AI4Bharat, Sarvam) against Whisper on older voices.</li>
+      </ol>
+    </div>
+  </div>
+  <div style="font-size:48px; font-weight:800; color:#6b3fd4; margin-top:auto; margin-bottom:30px">Thank you.</div>
+  <div class="brand">MOM.ai</div><div class="num">10</div>
+</section>
+
+</body>
+</html>

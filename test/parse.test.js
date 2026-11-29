@@ -69,3 +69,14 @@ test('places and confidence levels', () => {
   assert.equal(P.confidenceLevel(0.1), 'verylow');
   assert.equal(P.confidenceLevel(null), 'high');
 });
+
+test('lines from the demo video script', () => {
+  assert.equal(P.extractDate('Pandrah August, unnees sau chhappan', 2026).display, '15/08/1956');
+  assert.equal(P.extractPhone('Nau aath saat chhe paanch, chaar teen do ek shunya'), '9876543210');
+  assert.equal(P.extractPhone('nau aath saat chhah paanch chaar teen do ek shoonya'), '9876543210');
+  assert.equal(P.matchIntent('Mandir jaane ke liye gaadi book karni hai').task, 'ride');
+  assert.equal(P.extractPlace('Mandir jaane ke liye gaadi book karni hai'), 'mandir');
+  assert.equal(P.matchIntent('Woh... matlab... woh wala...'), null);
+  assert.equal(P.yesNo('Haan, bhej do.'), 'yes');
+  assert.equal(P.yesNo('Haan, book karo.'), 'yes');
+});
