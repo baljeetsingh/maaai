@@ -1,0 +1,406 @@
+/*
+ * Everything MOM.ai says, in English, Hinglish and Hindi, plus the step lists for each task.
+ * Button names stay in English quotes, exactly as they appear on screen.
+ */
+(function (root) {
+  'use strict';
+
+  const PHRASES = {
+    greet: {
+      en: 'Yes, tell me. What do you want to do?',
+      hinglish: 'Haan, boliye. Aap kya karna chahte hain?',
+      hi: 'हाँ, बोलिए। आप क्या करना चाहते हैं?'
+    },
+    greet_short: { en: 'Yes, tell me.', hinglish: 'Haan, boliye.', hi: 'हाँ, बोलिए।' },
+    listening: { en: 'Listening...', hinglish: 'Sun rahi hoon...', hi: 'सुन रही हूँ...' },
+    confirm_pension: {
+      en: 'You want to fill the pension form. Right?',
+      hinglish: 'Aapko pension ka form bharna hai. Sahi hai?',
+      hi: 'आपको पेंशन का फॉर्म भरना है। सही है?'
+    },
+    confirm_ride: {
+      en: 'You want to book a ride{to}. Right?',
+      hinglish: 'Aapko{to} ride book karni hai. Sahi hai?',
+      hi: 'आपको{to} गाड़ी बुक करनी है। सही है?'
+    },
+    confirm_font: {
+      en: 'You want to make the letters bigger. Right?',
+      hinglish: 'Aapko akshar bade karne hain. Sahi hai?',
+      hi: 'आपको अक्षर बड़े करने हैं। सही है?'
+    },
+    ok_looking: {
+      en: 'Okay. Let me look at your screen.',
+      hinglish: 'Theek hai. Main screen dekh rahi hoon.',
+      hi: 'ठीक है। मैं स्क्रीन देख रही हूँ।'
+    },
+    step_prefix: { en: 'Step {n} of {total}.', hinglish: 'Step {n} of {total}.', hi: 'स्टेप {n}, कुल {total}।' },
+    good: { en: 'Very good.', hinglish: 'Bahut accha.', hi: 'बहुत अच्छा।' },
+    done_pension: {
+      en: 'Done! Your pension form is sent.',
+      hinglish: 'Ho gaya! Aapka pension form chala gaya.',
+      hi: 'हो गया! आपका पेंशन फॉर्म भेज दिया गया।'
+    },
+    done_ride: {
+      en: 'Done! Your ride is booked. The driver is on the way.',
+      hinglish: 'Ho gaya! Aapki ride book ho gayi. Driver aa raha hai.',
+      hi: 'हो गया! आपकी गाड़ी बुक हो गई। ड्राइवर आ रहा है।'
+    },
+    done_font: {
+      en: 'Done! The letters are bigger now.',
+      hinglish: 'Ho gaya! Ab akshar bade ho gaye.',
+      hi: 'हो गया! अब अक्षर बड़े हो गए।'
+    },
+    ask_name: { en: 'Tell me your full name.', hinglish: 'Apna poora naam boliye.', hi: 'अपना पूरा नाम बोलिए।' },
+    ask_dob: {
+      en: 'Tell me your date of birth. For example: 10 March 1960.',
+      hinglish: 'Apni janam tithi boliye. Jaise: das March unnees sau saath.',
+      hi: 'अपनी जन्म तिथि बोलिए। जैसे: दस मार्च उन्नीस सौ साठ।'
+    },
+    ask_phone: {
+      en: 'Tell me your 10 digit mobile number.',
+      hinglish: 'Apna das ank ka mobile number boliye.',
+      hi: 'अपना दस अंकों का मोबाइल नंबर बोलिए।'
+    },
+    ask_place: { en: 'Where do you want to go?', hinglish: 'Aapko kahan jaana hai?', hi: 'आपको कहाँ जाना है?' },
+    readback_name: { en: 'Name: {v}. Is that right?', hinglish: 'Naam: {v}. Sahi hai?', hi: 'नाम: {v}। सही है?' },
+    readback_dob: {
+      en: 'Date of birth: {v}. Is that right?',
+      hinglish: 'Janam tithi: {v}. Sahi hai?',
+      hi: 'जन्म तिथि: {v}। सही है?'
+    },
+    readback_phone: { en: 'Number: {v}. Is that right?', hinglish: 'Number: {v}. Sahi hai?', hi: 'नंबर: {v}। सही है?' },
+    typed_for_you: {
+      en: "I typed '{v}' in the box for you.",
+      hinglish: "Maine dabbe mein '{v}' likh diya.",
+      hi: "मैंने डिब्बे में '{v}' लिख दिया।"
+    },
+    retry_field: {
+      en: "Okay, let's try again. Please say it once more.",
+      hinglish: 'Koi baat nahin. Phir se boliye.',
+      hi: 'कोई बात नहीं। फिर से बोलिए।'
+    },
+    field_fail_name: {
+      en: 'I did not catch the name. Please say only your name.',
+      hinglish: 'Naam samajh nahin aaya. Sirf apna naam boliye.',
+      hi: 'नाम समझ नहीं आया। सिर्फ़ अपना नाम बोलिए।'
+    },
+    field_fail_dob: {
+      en: 'I did not catch the date. Say the day, the month and the year.',
+      hinglish: 'Tareekh samajh nahin aayi. Din, mahina aur saal boliye.',
+      hi: 'तारीख समझ नहीं आई। दिन, महीना और साल बोलिए।'
+    },
+    field_fail_phone: {
+      en: 'I need 10 digits. Please say the number slowly.',
+      hinglish: 'Mujhe das ank chahiye. Number dheere dheere boliye.',
+      hi: 'मुझे दस अंक चाहिए। नंबर धीरे धीरे बोलिए।'
+    },
+    field_fail_place: {
+      en: 'Where to? Say station, temple, market or hospital.',
+      hinglish: 'Kahan jaana hai? Station, mandir, market ya hospital boliye.',
+      hi: 'कहाँ जाना है? स्टेशन, मंदिर, बाज़ार या अस्पताल बोलिए।'
+    },
+    type_it: {
+      en: 'No problem. Please type it in the box I marked.',
+      hinglish: 'Koi baat nahin. Jo dabba maine ghera hai, usme likh dijiye.',
+      hi: 'कोई बात नहीं। जो डिब्बा मैंने घेरा है, उसमें लिख दीजिए।'
+    },
+    otp_self: {
+      en: 'This is your secret code. Type it yourself. I will not look.',
+      hinglish: 'Ye aapka secret code hai. Isse khud likhiye. Main nahin dekhungi.',
+      hi: 'यह आपका गुप्त कोड है। इसे खुद लिखिए। मैं नहीं देखूँगी।'
+    },
+    otp_wrong: {
+      en: 'The code is not right. Please look at the SMS and type it again.',
+      hinglish: 'Code sahi nahin hai. SMS dekh kar phir se likhiye.',
+      hi: 'कोड सही नहीं है। SMS देखकर फिर से लिखिए।'
+    },
+    submit_confirm: {
+      en: 'Everything is filled. Shall I send the form?',
+      hinglish: 'Sab bhar gaya. Form bhej doon?',
+      hi: 'सब भर गया। फॉर्म भेज दूँ?'
+    },
+    money_confirm: {
+      en: 'The fare is {amount} rupees, paid to RideNow. Do you want to book it?',
+      hinglish: 'Kiraya {amount} rupaye hai, RideNow ko. Kya aap pakka book karna chahte hain?',
+      hi: 'किराया {amount} रुपये है, RideNow को। क्या आप पक्का बुक करना चाहते हैं?'
+    },
+    not_sent: {
+      en: 'Okay, I did not do it. Tap the bubble if you need me.',
+      hinglish: 'Theek hai, maine nahin kiya. Zaroorat ho to bubble dabaiye.',
+      hi: 'ठीक है, मैंने नहीं किया। ज़रूरत हो तो बबल दबाइए।'
+    },
+    yes_or_no: {
+      en: 'Please say yes or no.',
+      hinglish: 'Haan ya nahin boliye.',
+      hi: 'हाँ या नहीं बोलिए।'
+    },
+    tap_yes_no: {
+      en: 'You can also tap Yes or No below.',
+      hinglish: 'Aap neeche Haan ya Nahin bhi daba sakte hain.',
+      hi: 'आप नीचे हाँ या नहीं भी दबा सकते हैं।'
+    },
+    silence: {
+      en: 'I am listening. Take your time and speak.',
+      hinglish: 'Main sun rahi hoon. Aaram se boliye.',
+      hi: 'मैं सुन रही हूँ। आराम से बोलिए।'
+    },
+    silence_stop: {
+      en: 'No problem. Tap the bubble when you are ready.',
+      hinglish: 'Koi baat nahin. Jab tayyar hon, bubble dabaiye.',
+      hi: 'कोई बात नहीं। जब तैयार हों, बबल दबाइए।'
+    },
+    noise: {
+      en: 'It is a bit noisy here. Hold the phone close and speak. Or type instead.',
+      hinglish: 'Yahan thoda shor hai. Phone paas laakar boliye. Ya likh dijiye.',
+      hi: 'यहाँ थोड़ा शोर है। फ़ोन पास लाकर बोलिए। या लिख दीजिए।'
+    },
+    low_conf_readback: {
+      en: "I heard: '{t}'. Is that right?",
+      hinglish: "Maine suna: '{t}'. Sahi hai?",
+      hi: "मैंने सुना: '{t}'। सही है?"
+    },
+    not_understood: {
+      en: 'Sorry, I did not understand. Please say it once more.',
+      hinglish: 'Maaf kijiye, samajh nahin aaya. Ek baar aur boliye?',
+      hi: 'माफ़ कीजिए, समझ नहीं आया। एक बार और बोलिए?'
+    },
+    cards: {
+      en: 'No problem. Pick one below, or type it.',
+      hinglish: 'Koi baat nahin. Neeche se chuniye, ya likh dijiye.',
+      hi: 'कोई बात नहीं। नीचे से चुनिए, या लिख दीजिए।'
+    },
+    pick_card_after_no: {
+      en: 'Sorry. What do you want to do? Pick one below.',
+      hinglish: 'Maaf kijiye. Aap kya karna chahte hain? Neeche se chuniye.',
+      hi: 'माफ़ कीजिए। आप क्या करना चाहते हैं? नीचे से चुनिए।'
+    },
+    wrong_tap: {
+      en: 'That opened something else. No problem. Tap the back arrow at the top left.',
+      hinglish: 'Ye doosra page khul gaya. Koi baat nahin. Upar baayein taraf teer ka nishaan dabaiye.',
+      hi: 'यह दूसरा पेज खुल गया। कोई बात नहीं। ऊपर बाईं तरफ़ तीर का निशान दबाइए।'
+    },
+    wrong_app: {
+      en: 'This is a different app. Tap the round home button at the bottom.',
+      hinglish: 'Ye doosra app hai. Neeche gol home button dabaiye.',
+      hi: 'यह दूसरा ऐप है। नीचे गोल होम बटन दबाइए।'
+    },
+    go_back: {
+      en: 'Tap the back arrow at the top left.',
+      hinglish: 'Upar baayein taraf teer ka nishaan dabaiye.',
+      hi: 'ऊपर बाईं तरफ़ तीर का निशान दबाइए।'
+    },
+    stopped: { en: 'Okay, I stopped.', hinglish: 'Theek hai, ruk gayi.', hi: 'ठीक है, रुक गई।' },
+    slow_ok: { en: 'Okay, I will speak slowly.', hinglish: 'Theek hai, dheere bolungi.', hi: 'ठीक है, धीरे बोलूँगी।' },
+    paused: {
+      en: 'No hurry. Tap the bubble when you are ready.',
+      hinglish: 'Koi jaldi nahin. Jab tayyar hon, bubble dabaiye.',
+      hi: 'कोई जल्दी नहीं। जब तैयार हों, बबल दबाइए।'
+    },
+    scam: {
+      en: 'Stop. A bank or company never asks for your OTP. This could be a fraud. Do not share it.',
+      hinglish: 'Ruk jaiye. Bank ya company kabhi OTP nahin maangti. Ye dhokha ho sakta hai. Kisi ko mat bataiye.',
+      hi: 'रुक जाइए। बैंक या कंपनी कभी OTP नहीं माँगती। यह धोखा हो सकता है। किसी को मत बताइए।'
+    },
+    offline: {
+      en: 'The internet is not working. Please try again in a little while.',
+      hinglish: 'Internet nahin chal raha. Thodi der baad try kijiye.',
+      hi: 'इंटरनेट नहीं चल रहा। थोड़ी देर बाद कोशिश कीजिए।'
+    },
+    mic_blocked: {
+      en: 'I cannot hear you. Please allow the microphone, or type instead.',
+      hinglish: 'Main sun nahin pa rahi. Microphone ki permission dijiye, ya likh dijiye.',
+      hi: 'मैं सुन नहीं पा रही। माइक्रोफ़ोन की अनुमति दीजिए, या लिख दीजिए।'
+    },
+    what_now: {
+      en: 'Tell me: repeat, where, go back, or stop.',
+      hinglish: 'Boliye: phir se, kahan hai, peeche, ya ruko.',
+      hi: 'बोलिए: फिर से, कहाँ है, पीछे, या रुको।'
+    },
+    // On-screen labels
+    btn_yes: { en: 'Yes', hinglish: 'Haan', hi: 'हाँ' },
+    btn_no: { en: 'No', hinglish: 'Nahin', hi: 'नहीं' },
+    btn_repeat: { en: 'Repeat', hinglish: 'Phir se', hi: 'फिर से' },
+    btn_where: { en: 'Where?', hinglish: 'Kahan?', hi: 'कहाँ?' },
+    btn_stop: { en: 'Stop', hinglish: 'Ruko', hi: 'रुको' },
+    btn_type: { en: 'Type instead', hinglish: 'Likhiye', hi: 'लिखिए' },
+    type_placeholder: { en: 'Type what you want...', hinglish: 'Yahan likhiye...', hi: 'यहाँ लिखिए...' },
+    privacy: { en: 'MOM.ai is not looking', hinglish: 'MOM.ai nahin dekh rahi', hi: 'MOM.ai नहीं देख रही' }
+  };
+
+  const PLACE_LABEL = { station: 'Railway Station', mandir: 'Shiv Mandir', market: 'Main Market', hospital: 'City Hospital' };
+  const PLACE_SPOKEN = {
+    station: { en: ' to the railway station', hinglish: ' station ke liye', hi: ' स्टेशन के लिए' },
+    mandir: { en: ' to the temple', hinglish: ' mandir ke liye', hi: ' मंदिर के लिए' },
+    market: { en: ' to the market', hinglish: ' market ke liye', hi: ' बाज़ार के लिए' },
+    hospital: { en: ' to the hospital', hinglish: ' hospital ke liye', hi: ' अस्पताल के लिए' }
+  };
+
+  const BOX_WHERE = {
+    en: 'It is the white box I circled in orange.',
+    hinglish: 'Jo safed dabba maine orange rang se ghera hai.',
+    hi: 'जो सफ़ेद डिब्बा मैंने नारंगी रंग से घेरा है।'
+  };
+
+  const TASKS = {
+    pension: {
+      app: 'pension',
+      icon: '🏛️',
+      label: { en: 'Fill pension form', hinglish: 'Pension form bharna', hi: 'पेंशन फॉर्म भरना' },
+      done: 'done_pension',
+      steps: [
+        {
+          screen: 'home', kind: 'tap', target: 'app-pension',
+          say: {
+            en: "Tap the orange box that says 'Pension Seva'.",
+            hinglish: "Orange rang ka 'Pension Seva' wala dabba dabaiye.",
+            hi: "नारंगी रंग का 'Pension Seva' वाला डिब्बा दबाइए।"
+          },
+          where: {
+            en: 'First row, in the middle. Orange colour.',
+            hinglish: 'Pehli line mein, beech mein. Orange rang.',
+            hi: 'पहली लाइन में, बीच में। नारंगी रंग।'
+          }
+        },
+        {
+          screen: 'pension-home', kind: 'tap', target: 'btn-apply',
+          say: {
+            en: "Tap the big green button that says 'Apply for Pension'.",
+            hinglish: "Bada hara button dabaiye. Us par 'Apply for Pension' likha hai.",
+            hi: "बड़ा हरा बटन दबाइए। उस पर 'Apply for Pension' लिखा है।"
+          },
+          where: {
+            en: 'In the middle of the screen. Green colour.',
+            hinglish: 'Screen ke beech mein. Hara rang.',
+            hi: 'स्क्रीन के बीच में। हरा रंग।'
+          }
+        },
+        { screen: 'pension-form', kind: 'fill', field: 'name', target: 'in-name', ask: 'ask_name', where: BOX_WHERE },
+        { screen: 'pension-form', kind: 'fill', field: 'dob', target: 'in-dob', ask: 'ask_dob', where: BOX_WHERE },
+        { screen: 'pension-form', kind: 'fill', field: 'phone', target: 'in-phone', ask: 'ask_phone', where: BOX_WHERE },
+        {
+          screen: 'pension-form', kind: 'tap', target: 'btn-send-otp',
+          say: {
+            en: "Now tap the blue button at the bottom that says 'Send OTP'.",
+            hinglish: "Ab neeche neela button 'Send OTP' dabaiye.",
+            hi: "अब नीचे नीला बटन 'Send OTP' दबाइए।"
+          },
+          where: { en: 'At the bottom. Blue colour.', hinglish: 'Sabse neeche. Neela rang.', hi: 'सबसे नीचे। नीला रंग।' }
+        },
+        {
+          screen: 'pension-otp', kind: 'type', target: 'in-otp', sensitive: true,
+          say: {
+            en: 'A 4 digit code came in an SMS at the top. Type it in the box.',
+            hinglish: 'Upar SMS mein 4 ank ka code aaya hai. Use dabbe mein likhiye.',
+            hi: 'ऊपर SMS में 4 अंकों का कोड आया है। उसे डिब्बे में लिखिए।'
+          },
+          where: BOX_WHERE
+        },
+        {
+          screen: 'pension-otp', kind: 'confirm', target: 'btn-submit', confirm: 'submit_confirm',
+          where: { en: "The green 'Submit' button.", hinglish: "Hara 'Submit' button.", hi: "हरा 'Submit' बटन।" }
+        }
+      ]
+    },
+
+    ride: {
+      app: 'ride',
+      icon: '🚕',
+      label: { en: 'Book a ride', hinglish: 'Ride book karna', hi: 'गाड़ी बुक करना' },
+      done: 'done_ride',
+      steps: [
+        {
+          screen: 'home', kind: 'tap', target: 'app-ride',
+          say: {
+            en: "Tap the black box that says 'RideNow'.",
+            hinglish: "Kaale rang ka 'RideNow' wala dabba dabaiye.",
+            hi: "काले रंग का 'RideNow' वाला डिब्बा दबाइए।"
+          },
+          where: {
+            en: 'First row, on the left. Black colour.',
+            hinglish: 'Pehli line mein, baayein taraf. Kaala rang.',
+            hi: 'पहली लाइन में, बाईं तरफ़। काला रंग।'
+          }
+        },
+        {
+          screen: 'ride-home', kind: 'tap', target: 'in-where',
+          say: {
+            en: "At the top, tap the white box that says 'Where to?'.",
+            hinglish: "Upar 'Where to?' likha hua safed dabba dabaiye.",
+            hi: "ऊपर 'Where to?' लिखा हुआ सफ़ेद डिब्बा दबाइए।"
+          },
+          where: { en: 'At the top of the screen.', hinglish: 'Screen ke upar.', hi: 'स्क्रीन के ऊपर।' }
+        },
+        { screen: 'ride-search', kind: 'fill', field: 'place', target: 'in-search', ask: 'ask_place', where: BOX_WHERE },
+        {
+          screen: 'ride-search', kind: 'tap', target: (ctx) => 'res-' + (ctx.place || 'station'),
+          say: (ctx) => {
+            const label = PLACE_LABEL[ctx.place || 'station'];
+            return {
+              en: `Tap '${label}' in the list.`,
+              hinglish: `List mein '${label}' dabaiye.`,
+              hi: `लिस्ट में '${label}' दबाइए।`
+            };
+          },
+          where: { en: 'Just below the white box.', hinglish: 'Safed dabbe ke theek neeche.', hi: 'सफ़ेद डिब्बे के ठीक नीचे।' }
+        },
+        {
+          screen: 'ride-confirm', kind: 'confirm', target: 'btn-confirm-ride', confirm: 'money_confirm', money: true,
+          where: { en: "The green 'Confirm Ride' button at the bottom.", hinglish: "Neeche hara 'Confirm Ride' button.", hi: "नीचे हरा 'Confirm Ride' बटन।" }
+        }
+      ]
+    },
+
+    font: {
+      app: 'settings',
+      icon: '🔠',
+      label: { en: 'Make letters bigger', hinglish: 'Akshar bade karna', hi: 'अक्षर बड़े करना' },
+      done: 'done_font',
+      steps: [
+        {
+          screen: 'home', kind: 'tap', target: 'app-settings',
+          say: {
+            en: "Tap the grey box with the gear. It says 'Settings'.",
+            hinglish: "Gear wala grey dabba dabaiye. Us par 'Settings' likha hai.",
+            hi: "गियर वाला स्लेटी डिब्बा दबाइए। उस पर 'Settings' लिखा है।"
+          },
+          where: {
+            en: 'First row, on the right. Grey colour.',
+            hinglish: 'Pehli line mein, daayein taraf. Grey rang.',
+            hi: 'पहली लाइन में, दाईं तरफ़। स्लेटी रंग।'
+          }
+        },
+        {
+          screen: 'settings', kind: 'tap', target: 'row-display',
+          say: { en: "Tap 'Display'. It has a sun picture.", hinglish: "'Display' dabaiye. Uske paas suraj ka chitra hai.", hi: "'Display' दबाइए। उसके पास सूरज का चित्र है।" },
+          where: { en: 'Third line from the top.', hinglish: 'Upar se teesri line.', hi: 'ऊपर से तीसरी लाइन।' }
+        },
+        {
+          screen: 'display', kind: 'tap', target: 'row-font',
+          say: { en: "Tap 'Font size'.", hinglish: "'Font size' dabaiye.", hi: "'Font size' दबाइए।" },
+          where: { en: 'Second line from the top.', hinglish: 'Upar se doosri line.', hi: 'ऊपर से दूसरी लाइन।' }
+        },
+        {
+          screen: 'font', kind: 'slide', target: 'slider-font',
+          say: {
+            en: 'Drag the round dot on the line to the right.',
+            hinglish: 'Line par gol bindu ko daayein taraf khiskaiye.',
+            hi: 'लाइन पर गोल बिंदु को दाईं तरफ़ खिसकाइए।'
+          },
+          where: { en: 'The line in the middle of the screen.', hinglish: 'Screen ke beech wali line.', hi: 'स्क्रीन के बीच वाली लाइन।' }
+        }
+      ]
+    }
+  };
+
+  function format(template, vars) {
+    return String(template).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] !== undefined ? vars[k] : ''));
+  }
+
+  function phrase(id, lang, vars) {
+    const p = PHRASES[id];
+    if (!p) return id;
+    return format(p[lang] || p.en, vars);
+  }
+
+  root.MomTasks = { PHRASES, TASKS, PLACE_LABEL, PLACE_SPOKEN, phrase, format };
+})(self);

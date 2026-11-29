@@ -1,0 +1,122 @@
+# MOM.ai
+
+**Speak in your own language. MOM.ai guides you through any app, one step at a time.**
+
+Many people in India get stuck on apps: older adults, first time smartphone users, anyone trying a new app.
+They don't know which button to press. They call a son or daughter, or hand their phone (and OTP) to a stranger.
+
+With MOM.ai, they tap a purple bubble and say what they want, like *"Mujhe pension ka form bharna hai"*.
+MOM.ai answers in the same language, circles the exact button in orange, and goes one step at a time.
+For forms, the user **speaks the answers** (name, date of birth, phone number). MOM.ai fills the box and reads it back.
+
+Theme: **Everyday access for all**. Built for the Build for Bharat hackathon, Round 2.
+
+## Run it (one command)
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:3000** in **Chrome** and allow the microphone.
+
+- No keys are needed. The app starts and works with no `.env` file.
+- Without a key, MOM.ai uses the browser's own speech recognition (best in Chrome).
+- With an OpenAI key, MOM.ai uses **OpenAI Whisper** for speech to text instead.
+
+### Optional: turn on Whisper
+
+```bash
+cp .env.example .env
+# put your key in .env: OPENAI_API_KEY=sk-...
+docker compose up --build
+```
+
+The badge at the top shows which voice mode is on. If the key is not set, it says so.
+
+### Without Docker
+
+```bash
+npm install
+npm start
+```
+
+## What to try
+
+The demo phone has three apps. Tap the purple **M**, then speak.
+
+| Say this | What happens |
+|---|---|
+| "Mujhe pension ka form bharna hai" | **Main flow.** Confirm, open Pension Seva, then speak your name, date of birth and phone number. MOM.ai fills each box and reads it back. You type the OTP yourself. MOM.ai sends the form after a clear "haan". |
+| "मुझे पेंशन का फॉर्म भरना है" | Same flow, all replies in Hindi. |
+| "Station ke liye gaadi book karni hai" | Ride booking. MOM.ai fills in the place, reads out the fare and waits for a clear yes before booking. |
+| "Make the letters bigger" | Guides through Settings, Display, Font size. No confirm step because the request is clear and has no money in it. |
+
+No mic? The side panel has lines you can tap to "say", and a box to type in.
+
+### Things you can say at any time
+
+| Say | MOM.ai does |
+|---|---|
+| "phir se" / "repeat" | Says the step again, slower |
+| "kahan hai?" / "where?" | Says where the button is and makes the circle bigger |
+| "dheere" / "slow" | Speaks slower from now on |
+| "peeche" / "go back" | Shows the back arrow |
+| "ruko" / "stop" | Stops talking at once and clears the screen |
+
+## When things go wrong
+
+| Problem | What MOM.ai does |
+|---|---|
+| Silence for 6 seconds | "Main sun rahi hoon, aaram se boliye." After 3 silences it stops and waits for a tap. |
+| Noisy room | Measures background noise. Says "Yahan thoda shor hai..." and shows a typing box. |
+| Low confidence | Reads back what it heard and asks "Sahi hai?" |
+| Not understood twice | Never asks a third time. Shows 3 big task cards plus a typing box. |
+| Field not understood twice | Circles the box and asks the user to type it. |
+| User says "No" to a read back | Clears the box and asks again. |
+| Wrong tap (opens another page) | "Ye doosra page khul gaya. Koi baat nahin." Circles the back arrow, then carries on from the right screen. |
+| Opens a different app | Circles the home button. |
+| No tap for 12 seconds | Repeats the step. At 24 seconds it pauses kindly. |
+| Wrong OTP | "Code sahi nahin hai." Goes back to the code box. |
+| No internet / speech service down | "Internet nahin chal raha." Red dot on the bubble. |
+| Mic blocked | Asks for mic permission and offers typing. |
+| "Someone is asking for my OTP" | Scam warning: banks never ask for your OTP. |
+| OTP screen | MOM.ai never fills or reads the OTP. A "MOM.ai is not looking" badge shows. |
+| Money | Reads the amount and who gets it, and waits for a clear yes. |
+
+## How it works
+
+```
+Mic ──► Whisper (server, if key set) or browser speech ──► text + confidence
+                                                              │
+                         parse.js: language, task, yes/no, names, dates, numbers
+                                                              │
+                         guide.js: state machine, steps, error paths
+                                                              │
+        phone.js: mock apps ◄── orange ring + caption ──► speechSynthesis (hi-IN / en-IN)
+```
+
+- `server.js`: Express. Serves the page, `/api/config` and `/api/transcribe` (Whisper proxy). The key never reaches the browser.
+- `lib/whisper.js`: Whisper call and confidence signals (`avg_logprob`, `no_speech_prob`).
+- `public/js/parse.js`: pure parsing for Indian English, Hindi and Hinglish (spoken dates like "dus March unnees sau saath", phone numbers like "nau aath...", "double five").
+- `public/js/tasks.js`: everything MOM.ai says, in 3 languages, plus the task steps.
+- `public/js/guide.js`: the voice flow and error handling.
+- `public/js/voice.js`: recording, silence and noise detection, speech in and out.
+- `public/js/phone.js`: the demo phone and its three apps.
+
+## Tests
+
+```bash
+npm test
+```
+
+Covers language detection, task matching, yes/no, scam phrases, spoken phone numbers and dates, names, and the Whisper response handling.
+
+## Limits of this prototype
+
+- The apps are mock apps inside a demo phone. The real product would be an Android overlay that reads the screen of any app.
+- Speech quality depends on the browser or Whisper. Gujarati and other languages are a stretch goal.
+- The microphone only works on `localhost` or `https`.
+
+## License
+
+MIT

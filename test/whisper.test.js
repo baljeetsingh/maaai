@@ -1,0 +1,50 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const W = require('../lib/whisper.js');
+
+test('key check ignores blanks and placeholders', () => {
+  assert.equal(W.isKeySet(''), false);
+  assert.equal(W.isKeySet(undefined), false);
+  assert.equal(W.isKeySet('your-openai-key-here'), false);
+  assert.equal(W.isKeySet('sk-proj-abcdefghijklmnopqrstuvwxyz123456'), true);
+});
+
+test('summarizes verbose_json into confidence signals', () => {
+  const s = W.summarizeWhisper({
+    text: ' Mujhe pension ka form bharna hai ',
+    language: 'hindi',
+    segments: [
+      { avg_logprob: -0.2, no_speech_prob: 0.01 },
+      { avg_logprob: -0.4, no_speech_prob: 0.05 }
+    ]
+  });
+  assert.equal(s.text, 'Mujhe pension ka form bharna hai');
+  assert.equal(s.language, 'hindi');
+  assert.ok(Math.abs(s.avgLogprob + 0.3) < 1e-9);
+  assert.equal(s.noSpeechProb, 0.05);
+  assert.ok(s.confidence > 0.7 && s.confidence < 0.8);
+});
+
+test('empty result counts as no speech', () => {
+  const s = W.summarizeWhisper({ text: '' });
+  assert.equal(s.noSpeechProb, 1);
+  assert.equal(s.confidence, null);
+});
+
+test('transcribe sends the audio and maps errors', async () => {
+  let seen;
+  const okFetch = async (url, opts) => {
+    seen = { url, opts };
+    return { ok: true, json: async () => ({ text: 'hello', segments: [{ avg_logprob: -0.1, no_speech_prob: 0 }] }) };
+  };
+  const r = await W.transcribe({ audio: Buffer.from('x'), contentType: 'audio/webm', apiKey: 'k', fetchImpl: okFetch });
+  assert.equal(r.text, 'hello');
+  assert.match(seen.url, /audio\/transcriptions$/);
+  assert.equal(seen.opts.headers.Authorization, 'Bearer k');
+
+  const badFetch = async () => ({ ok: false, status: 401, text: async () => 'bad key' });
+  await assert.rejects(
+    W.transcribe({ audio: Buffer.from('x'), apiKey: 'k', fetchImpl: badFetch }),
+    (e) => e.status === 401
+  );
+});

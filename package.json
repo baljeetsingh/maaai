@@ -1,0 +1,16 @@
+{
+  "name": "mom-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MOM.ai: a voice-first helper that guides people through phone apps in Hindi, Hinglish and Indian English.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

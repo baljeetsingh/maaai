@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOM.ai</title>
+  <meta name="description" content="MOM.ai: speak in Hindi, Hinglish or English and get guided through any app, one step at a time.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%237B4FD6'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">M</span> MOM.ai <small>Your patient helper for any app</small></div>
+    <div class="badge" id="mode-badge">…</div>
+  </header>
+
+  <main class="stage">
+    <section class="phone-wrap" aria-label="Demo phone">
+      <div class="phone" id="phone">
+        <div class="statusbar"><span>10:30</span><span>📶 🔋 82%</span></div>
+        <div class="sms" id="sms" hidden></div>
+        <div class="screen" id="screen"></div>
+        <div class="navbar">
+          <button data-id="nav-back" aria-label="Back">◀</button>
+          <button data-id="nav-home" class="home-btn" aria-label="Home">●</button>
+          <button data-id="nav-recent" aria-label="Recent apps">■</button>
+        </div>
+
+        <!-- MOM.ai floating layer -->
+        <div class="ring" id="ring" hidden></div>
+        <div class="privacy" id="privacy" hidden></div>
+        <div class="caption" id="caption" hidden aria-live="polite">
+          <div class="cap-step" id="cap-step"></div>
+          <div class="cap-text" id="cap-text"></div>
+          <div class="cap-heard" id="cap-heard"></div>
+          <div class="cap-yn" id="cap-yn" hidden>
+            <button class="yn yes" id="btn-yes">Yes</button>
+            <button class="yn no" id="btn-no">No</button>
+          </div>
+          <div class="cap-cards" id="cap-cards" hidden></div>
+          <form class="type-form" id="type-form" hidden>
+            <input id="type-input" autocomplete="off" aria-label="Type to MOM.ai">
+            <button type="submit">➤</button>
+          </form>
+          <div class="cap-actions">
+            <button id="act-repeat">Repeat</button>
+            <button id="act-where">Where?</button>
+            <button id="act-stop">Stop</button>
+            <button id="act-type">Type</button>
+          </div>
+        </div>
+        <button class="bubble" id="bubble" aria-label="Talk to MOM.ai" data-state="idle">M</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Try it</h2>
+      <ol class="howto">
+        <li>Tap the purple <b>M</b> on the phone.</li>
+        <li>Say what you want, in your own words.</li>
+        <li>Follow the orange circle. Answer by voice.</li>
+      </ol>
+      <p class="note" id="mode-note"></p>
+      <label class="lang-row" id="lang-row">I will speak in
+        <select id="lang-select">
+          <option value="en-IN">English / Hinglish (India)</option>
+          <option value="hi-IN">हिन्दी (Hindi)</option>
+        </select>
+      </label>
+
+      <h3>No mic? Tap a line to say it</h3>
+      <div class="say-chips">
+        <button data-say="Mujhe pension ka form bharna hai">Mujhe pension ka form bharna hai</button>
+        <button data-say="मुझे पेंशन का फॉर्म भरना है">मुझे पेंशन का फॉर्म भरना है</button>
+        <button data-say="Station ke liye gaadi book karni hai">Station ke liye gaadi book karni hai</button>
+        <button data-say="Make the letters bigger">Make the letters bigger</button>
+        <button data-say="Mera naam Kamla Patel hai">Mera naam Kamla Patel hai</button>
+        <button data-say="das March unnees sau saath">das March unnees sau saath</button>
+        <button data-say="nau aath saat chhe paanch chaar teen do ek shunya">nau aath saat chhe…</button>
+        <button data-say="haan">haan</button>
+        <button data-say="nahin">nahin</button>
+        <button data-say="kahan hai">kahan hai?</button>
+        <button data-say="ruko">ruko</button>
+        <button data-say="hmm blah">(mumble)</button>
+        <button data-say="Someone on the phone is asking for my OTP">Someone is asking for my OTP</button>
+      </div>
+      <form class="panel-form" id="panel-form">
+        <input id="panel-input" placeholder="Or type anything…" autocomplete="off" aria-label="Type a line">
+        <button type="submit">Say</button>
+      </form>
+
+      <h3>What MOM.ai heard and said</h3>
+      <ul class="log" id="log"></ul>
+    </aside>
+  </main>
+
+  <script src="js/parse.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/phone.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/guide.js"></script>
+</body>
+</html>
