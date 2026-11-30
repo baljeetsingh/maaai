@@ -45,4 +45,4 @@ node --env-file=.env scripts/voice-check.js
 ```
 
 The script skips files that already exist. Delete a file to make it again.
-Each file is one small paid call. The key allows 10 voice calls a minute, so the script waits between calls.
+Each file is one small paid call. The key allows 10 voice calls a minute and 50 a day, so the script waits between calls.

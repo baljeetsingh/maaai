@@ -21,7 +21,7 @@ const LINES = [
   { id: '5-scam-hindi', lang: 'hi', text: T.phrase('scam', 'hi') }
 ];
 
-// The key allows only 10 voice calls a minute, so wait between calls.
+// The key allows only 10 voice calls a minute (and 50 a day), so wait between calls.
 const pause = () => new Promise((r) => setTimeout(r, 6500));
 
 // Skips files that already exist, so a rerun only makes what is missing.
