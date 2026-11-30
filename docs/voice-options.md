@@ -25,6 +25,23 @@ Written 30 Nov 2026. Prices change, so check the live pages before you pay.
 - **Browser voice.** Hinglish now uses the Hindi (hi-IN) voice, since the text is Devanagari.
   The app picks Premium or Enhanced (Apple), Natural or Online (Microsoft Edge) or Google (Chrome) voices first.
 
+## Natural voice with no key
+
+Every fixed line is recorded once with the OpenAI voice and shipped as small MP3s in `public/voice/`
+(English, Hinglish, Hindi and Gujarati, one clip per sentence, mono 32 kbps).
+`scripts/record-voices.js` makes them. `public/voice/manifest.json` keeps a signature of each line,
+so a rerun only records lines that are new or changed.
+
+How the app picks a voice for each line (`planSpeech` in `public/js/voice.js`):
+
+1. Every sentence has a clip: play the clips. No network call, no key, no cost.
+2. Some part is the user's own words (like a name) and the server has a key: the live OpenAI voice says the whole line, so it stays one voice.
+3. No key: clips where they exist, the device voice for the rest.
+
+Stop really stops: every line gets a token, Stop makes old tokens stale and aborts a request
+still in flight, so a late reply never plays. The device voice is used only when the better voice
+really failed, never after a Stop. Hiding or leaving the page stops the voice too.
+
 ## Tip for the browser voice on a Mac
 
 The basic Lekha voice is the only Hindi voice most Macs have.
@@ -51,7 +68,7 @@ That is a few paise with any of these.
 
 ## Recommendation
 
-- **For tonight:** keep OpenAI with `shimmer` for Hindi and Hinglish. It is already wired in, uses the same key, and the Devanagari fix is the big win.
+- **For tonight:** keep OpenAI with `shimmer` for Hindi and Hinglish. The built-in lines are pre-recorded, so judges hear the natural voice even with no key. The Devanagari fix is the big win.
 - **Watch the limit:** the current key allows only 10 voice calls a minute. A fast demo can hit it.
   The app then falls back to the browser voice for that line, so record the demo at a calm pace.
   Lines already spoken once are played from memory and cost nothing.
