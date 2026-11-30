@@ -51,7 +51,7 @@ app.post('/api/speak', express.json({ limit: '20kb' }), async (req, res) => {
   if (!WHISPER_ON) return res.status(503).json({ error: 'key not set', message: 'OPENAI_API_KEY is not set.' });
   const { text, lang, slow } = req.body || {};
   try {
-    const audio = await tts.speak({ text, lang, slow, apiKey: OPENAI_API_KEY });
+    const audio = await tts.speak({ text, lang, slow, voice: process.env.OPENAI_TTS_VOICE, apiKey: OPENAI_API_KEY });
     res.set('Content-Type', 'audio/mpeg').set('Cache-Control', 'no-store').send(audio);
   } catch (err) {
     console.error('speak failed:', err.status || '', err.message, err.detail || '');

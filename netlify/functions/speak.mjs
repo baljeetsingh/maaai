@@ -8,7 +8,7 @@ export default async (req) => {
   if (!key) return Response.json({ error: 'key not set', message: 'OPENAI_API_KEY is not set.' }, { status: 503 });
   const { text, lang, slow } = await req.json().catch(() => ({}));
   try {
-    const audio = await tts.speak({ text, lang, slow, apiKey: key });
+    const audio = await tts.speak({ text, lang, slow, voice: process.env.OPENAI_TTS_VOICE, apiKey: key });
     return new Response(audio, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
   } catch (err) {
     console.error('speak failed:', err.status || '', err.message);

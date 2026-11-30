@@ -1,7 +1,9 @@
 /*
  * Voice in and out.
  * In:  OpenAI Whisper (if the server has a key) or the browser's own speech recognition.
- * Out: the browser's speechSynthesis, with an Indian English or Hindi voice.
+ * Out: a natural OpenAI voice (if the server has a key) or the browser's speechSynthesis.
+ *      Hindi and Hinglish are spoken from a Devanagari version of the text
+ *      (MomTasks.speechText), so the voice says Hindi words the Hindi way.
  * Also measures mic volume for the pulsing ring, the noise floor, and silence.
  */
 (function (root) {
@@ -211,18 +213,31 @@
     return Promise.resolve({ error: 'unsupported' });
   }
 
-  // Better voices first: Chrome's Google voices and Apple's Enhanced or Premium voices
-  // sound far less robotic than the basic ones (like Lekha and Rishi).
-  const GOOD = /google|enhanced|premium|natural|neural|siri/i;
+  // Better voices first. Basic voices (like Lekha and Rishi on a Mac) sound robotic.
+  // Premium and Enhanced (Apple), Natural and Online (Microsoft Edge) and Google (Chrome)
+  // voices sound far more like a real person.
+  function voiceScore(v) {
+    const n = v.name;
+    if (/premium/i.test(n)) return 5;
+    if (/enhanced|natural|neural|online|siri/i.test(n)) return 4;
+    if (/google/i.test(n)) return 3;
+    return v.localService === false ? 2 : 1;
+  }
   function pickVoice(code) {
     const norm = (l) => String(l || '').replace('_', '-').toLowerCase();
     const c = code.toLowerCase();
     const base = c.split('-')[0];
+    const best = (list) => list.slice().sort((a, b) => voiceScore(b) - voiceScore(a))[0];
     const exact = voices.filter((v) => norm(v.lang) === c);
     const near = voices.filter((v) => norm(v.lang).startsWith(base) && (c !== 'en-in' || norm(v.lang).endsWith('-in')));
     const any = voices.filter((v) => norm(v.lang).startsWith(base));
-    return exact.find((v) => GOOD.test(v.name)) || near.find((v) => GOOD.test(v.name)) ||
-      exact[0] || near[0] || any[0] || null;
+    return best(exact) || best(near) || best(any) || null;
+  }
+
+  // What the voice says: Devanagari for Hindi and Hinglish, numbers as words.
+  function spokenText(text, lang) {
+    const T = root.MomTasks;
+    return T && T.speechText ? T.speechText(text, lang) || text : text;
   }
 
   // Natural voice from the server. Resolves true if it played, false to fall back.
@@ -236,7 +251,7 @@
       try {
         const res = await fetch('api/speak', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text, lang: lang === 'hi' ? 'hi' : 'en', slow }), signal: ctrl.signal
+          body: JSON.stringify({ text, lang, slow }), signal: ctrl.signal
         });
         if (!res.ok) { if (res.status === 503) ttsOn = false; return false; }
         url = URL.createObjectURL(await res.blob());
@@ -266,20 +281,23 @@
     });
   }
 
+  // lang is 'en', 'hinglish' or 'hi'. The screen keeps the caption; the voice gets spoken text.
   async function speak(text, lang, opts = {}) {
     if (!text) return;
+    const words = spokenText(text, lang);
     if (ttsOn) {
       cancelSpeech();
-      if (await speakNatural(text, lang, opts)) return;
+      if (await speakNatural(words, lang, opts)) return;
     }
-    return speakBrowser(text, lang, opts);
+    return speakBrowser(words, lang, opts);
   }
 
   function speakBrowser(text, lang, opts = {}) {
     return new Promise((resolve) => {
       if (!('speechSynthesis' in root) || !text) return resolve();
       speechSynthesis.cancel();
-      const code = lang === 'hi' ? 'hi-IN' : 'en-IN';
+      // Hinglish is spoken in Devanagari, so it needs the Hindi voice too.
+      const code = lang === 'hi' || lang === 'hinglish' ? 'hi-IN' : 'en-IN';
       const u = new SpeechSynthesisUtterance(text);
       const v = pickVoice(code);
       if (v) u.voice = v;
