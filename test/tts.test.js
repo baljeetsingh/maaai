@@ -36,3 +36,18 @@ test('speak endpoints say key not set without a key', async () => {
   await v({ method: 'POST', body: { text: 'hi' } }, { status(s) { status = s; return this; }, json() {}, setHeader() {} });
   assert.equal(status, 503);
 });
+
+test('Hinglish and Hindi get a native Hindi speaker style', () => {
+  const h = T.speechRequest('नाम: Kamla Patel। सही है?', 'hinglish', false);
+  assert.match(h.instructions, /native Hindi speaker/);
+  assert.match(h.instructions, /Hinglish/);
+  assert.match(T.speechRequest('नमस्ते', 'hi').instructions, /native Hindi speaker/);
+  assert.doesNotMatch(T.speechRequest('Hello', 'en').instructions, /Hinglish/);
+});
+
+test('voice can be chosen, unknown voices fall back to the default', () => {
+  assert.equal(T.speechRequest('hi', 'en', false, 'sage').voice, 'sage');
+  assert.equal(T.speechRequest('hi', 'en', false, 'robot').voice, T.TTS_VOICE);
+  assert.equal(T.speechRequest('hi', 'en').voice, T.TTS_VOICE);
+  assert.equal(T.speechRequest('नमस्ते', 'hinglish').voice, T.HINDI_VOICE);
+});

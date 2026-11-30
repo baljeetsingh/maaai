@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   if (!isKeySet(key)) return res.status(503).json({ error: 'key not set', message: 'OPENAI_API_KEY is not set.' });
   const { text, lang, slow } = req.body || {};
   try {
-    const audio = await tts.speak({ text, lang, slow, apiKey: key });
+    const audio = await tts.speak({ text, lang, slow, voice: process.env.OPENAI_TTS_VOICE, apiKey: key });
     res.setHeader('Content-Type', 'audio/mpeg');
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).send(audio);

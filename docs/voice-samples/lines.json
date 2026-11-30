@@ -1,0 +1,119 @@
+{
+  "lines": [
+    {
+      "id": "1-greet",
+      "lang": "hinglish",
+      "text": "Haan, boliye. Aap kya karna chahte hain?"
+    },
+    {
+      "id": "2-step",
+      "lang": "hinglish",
+      "text": "Step 2 of 8. Bada hara button dabaiye. Us par 'Apply for Pension' likha hai."
+    },
+    {
+      "id": "3-date",
+      "lang": "hinglish",
+      "text": "Janam tithi: 10 March 1960. Sahi hai?"
+    },
+    {
+      "id": "4-phone",
+      "lang": "hinglish",
+      "text": "Number: 9 8 7 6 5 4 3 2 1 0. Sahi hai?"
+    },
+    {
+      "id": "5-scam-hindi",
+      "lang": "hi",
+      "text": "रुक जाइए। बैंक या कंपनी कभी OTP नहीं माँगती। यह धोखा हो सकता है। किसी को मत बताइए।"
+    }
+  ],
+  "files": [
+    {
+      "file": "before-2-step-coral.mp3",
+      "spoken": "Step 2 of 8. Bada hara button dabaiye. Us par 'Apply for Pension' likha hai."
+    },
+    {
+      "file": "before-3-date-coral.mp3",
+      "spoken": "Janam tithi: 10 March 1960. Sahi hai?"
+    },
+    {
+      "file": "1-greet-coral.mp3",
+      "spoken": "हाँ, बोलिए। आप क्या करना चाहते हैं?"
+    },
+    {
+      "file": "2-step-coral.mp3",
+      "spoken": "स्टेप दो, कुल आठ। बड़ा हरा बटन दबाइए। उस पर Apply for Pension लिखा है।"
+    },
+    {
+      "file": "3-date-coral.mp3",
+      "spoken": "जन्म तिथि: दस मार्च उन्नीस सौ साठ। सही है?"
+    },
+    {
+      "file": "4-phone-coral.mp3",
+      "spoken": "नंबर: नौ आठ सात छह पाँच, चार तीन दो एक शून्य। सही है?"
+    },
+    {
+      "file": "5-scam-hindi-coral.mp3",
+      "spoken": "रुक जाइए। बैंक या कंपनी कभी ओटीपी नहीं माँगती। यह धोखा हो सकता है। किसी को मत बताइए।"
+    },
+    {
+      "file": "1-greet-sage.mp3",
+      "spoken": "हाँ, बोलिए। आप क्या करना चाहते हैं?"
+    },
+    {
+      "file": "2-step-sage.mp3",
+      "spoken": "स्टेप दो, कुल आठ। बड़ा हरा बटन दबाइए। उस पर Apply for Pension लिखा है।"
+    },
+    {
+      "file": "3-date-sage.mp3",
+      "spoken": "जन्म तिथि: दस मार्च उन्नीस सौ साठ। सही है?"
+    },
+    {
+      "file": "4-phone-sage.mp3",
+      "spoken": "नंबर: नौ आठ सात छह पाँच, चार तीन दो एक शून्य। सही है?"
+    },
+    {
+      "file": "5-scam-hindi-sage.mp3",
+      "spoken": "रुक जाइए। बैंक या कंपनी कभी ओटीपी नहीं माँगती। यह धोखा हो सकता है। किसी को मत बताइए।"
+    },
+    {
+      "file": "1-greet-shimmer.mp3",
+      "spoken": "हाँ, बोलिए। आप क्या करना चाहते हैं?"
+    },
+    {
+      "file": "2-step-shimmer.mp3",
+      "spoken": "स्टेप दो, कुल आठ। बड़ा हरा बटन दबाइए। उस पर Apply for Pension लिखा है।"
+    },
+    {
+      "file": "3-date-shimmer.mp3",
+      "spoken": "जन्म तिथि: दस मार्च उन्नीस सौ साठ। सही है?"
+    },
+    {
+      "file": "4-phone-shimmer.mp3",
+      "spoken": "नंबर: नौ आठ सात छह पाँच, चार तीन दो एक शून्य। सही है?"
+    },
+    {
+      "file": "5-scam-hindi-shimmer.mp3",
+      "spoken": "रुक जाइए। बैंक या कंपनी कभी ओटीपी नहीं माँगती। यह धोखा हो सकता है। किसी को मत बताइए।"
+    },
+    {
+      "file": "1-greet-nova.mp3",
+      "spoken": "हाँ, बोलिए। आप क्या करना चाहते हैं?"
+    },
+    {
+      "file": "2-step-nova.mp3",
+      "spoken": "स्टेप दो, कुल आठ। बड़ा हरा बटन दबाइए। उस पर Apply for Pension लिखा है।"
+    },
+    {
+      "file": "3-date-nova.mp3",
+      "spoken": "जन्म तिथि: दस मार्च उन्नीस सौ साठ। सही है?"
+    },
+    {
+      "file": "4-phone-nova.mp3",
+      "spoken": "नंबर: नौ आठ सात छह पाँच, चार तीन दो एक शून्य। सही है?"
+    },
+    {
+      "file": "5-scam-hindi-nova.mp3",
+      "spoken": "रुक जाइए। बैंक या कंपनी कभी ओटीपी नहीं माँगती। यह धोखा हो सकता है। किसी को मत बताइए।"
+    }
+  ]
+}

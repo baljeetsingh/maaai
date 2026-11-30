@@ -402,6 +402,112 @@
     }
   };
 
+  /* ---------- Gujarati ----------
+   * Spoken Gujarati, the way a caring daughter talks to her mother. Respectful "તમે" forms.
+   * Kept in one block so the main tables above stay easy to read.
+   */
+  const GU = {
+    greet: 'હા, બોલો. તમારે શું કરવું છે?',
+    greet_short: 'હા, બોલો.',
+    listening: 'સાંભળું છું...',
+    confirm_pension: 'તમારે પેન્શનનું ફોર્મ ભરવું છે. બરાબર?',
+    confirm_ride: 'તમારે{to} ગાડી બુક કરવી છે. બરાબર?',
+    confirm_font: 'તમારે અક્ષર મોટા કરવા છે. બરાબર?',
+    ok_looking: 'સારું. હું સ્ક્રીન જોઉં છું.',
+    step_prefix: 'સ્ટેપ {n}, કુલ {total}.',
+    good: 'બહુ સરસ.',
+    done_pension: 'થઈ ગયું! તમારું પેન્શન ફોર્મ મોકલાઈ ગયું.',
+    done_ride: 'થઈ ગયું! તમારી ગાડી બુક થઈ ગઈ. ડ્રાઈવર આવે છે.',
+    done_font: 'થઈ ગયું! હવે અક્ષર મોટા થઈ ગયા.',
+    ask_name: 'તમારું પૂરું નામ બોલો.',
+    ask_dob: 'તમારી જન્મ તારીખ બોલો. જેમ કે: દસ માર્ચ ઓગણીસો સાઠ.',
+    ask_phone: 'તમારો દસ આંકડાનો મોબાઈલ નંબર બોલો.',
+    ask_place: 'તમારે ક્યાં જવું છે?',
+    readback_name: 'નામ: {v}. બરાબર છે?',
+    readback_dob: 'જન્મ તારીખ: {v}. બરાબર છે?',
+    readback_phone: 'નંબર: {v}. બરાબર છે?',
+    typed_for_you: "મેં ખાનામાં '{v}' લખી દીધું.",
+    retry_field: 'કંઈ વાંધો નહીં. ફરીથી બોલો.',
+    field_fail_name: 'નામ સમજાયું નહીં. ફક્ત તમારું નામ બોલો.',
+    field_fail_dob: 'તારીખ સમજાઈ નહીં. દિવસ, મહિનો અને વર્ષ બોલો.',
+    field_fail_phone: 'મારે દસ આંકડા જોઈએ. નંબર ધીમે ધીમે બોલો.',
+    field_fail_place: 'ક્યાં જવું છે? સ્ટેશન, મંદિર, બજાર કે હોસ્પિટલ બોલો.',
+    type_it: 'કંઈ વાંધો નહીં. મેં જે ખાનું ગોળ કર્યું છે, એમાં લખી દો.',
+    otp_self: 'આ તમારો ખાનગી કોડ છે. એ જાતે લખો. હું નહીં જોઉં.',
+    otp_wrong: 'કોડ બરાબર નથી. SMS જોઈને ફરીથી લખો.',
+    submit_confirm: 'બધું ભરાઈ ગયું. ફોર્મ મોકલી દઉં?',
+    money_confirm: 'ભાડું {amount} રૂપિયા છે, RideNow ને. શું તમે નક્કી બુક કરવા માંગો છો?',
+    not_sent: 'સારું, મેં નથી કર્યું. જરૂર હોય તો બબલ દબાવો.',
+    yes_or_no: 'હા કે ના બોલો.',
+    tap_yes_no: 'તમે નીચે હા કે ના પણ દબાવી શકો છો.',
+    voice_switch: 'માફ કરજો, સંભળાયું નહીં. એક વાર ફરી બોલો.',
+    silence: 'હું સાંભળું છું. આરામથી બોલો.',
+    silence_stop: 'કંઈ વાંધો નહીં. તૈયાર હો ત્યારે બબલ દબાવજો.',
+    noise: 'અહીં થોડો અવાજ છે. ફોન પાસે લાવીને બોલો. અથવા લખી દો.',
+    low_conf_readback: "મેં સાંભળ્યું: '{t}'. બરાબર છે?",
+    not_understood: 'માફ કરજો, સમજાયું નહીં. એક વાર ફરી બોલશો?',
+    cards: 'કંઈ વાંધો નહીં. નીચેથી પસંદ કરો, અથવા લખી દો.',
+    pick_card_after_no: 'માફ કરજો. તમારે શું કરવું છે? નીચેથી પસંદ કરો.',
+    wrong_tap: 'આ બીજું પેજ ખૂલી ગયું. કંઈ વાંધો નહીં. ઉપર ડાબી બાજુ તીરનું નિશાન દબાવો.',
+    wrong_app: 'આ બીજી એપ છે. નીચે ગોળ હોમ બટન દબાવો.',
+    go_back: 'ઉપર ડાબી બાજુ તીરનું નિશાન દબાવો.',
+    stopped: 'સારું, અટકી ગઈ.',
+    slow_ok: 'સારું, ધીમે બોલીશ.',
+    paused: 'કોઈ ઉતાવળ નથી. તૈયાર હો ત્યારે બબલ દબાવજો.',
+    scam: 'અટકો. બેંક કે કંપની ક્યારેય OTP નથી માંગતી. આ છેતરપિંડી હોઈ શકે. કોઈને ના કહેશો.',
+    speech_down: 'સાંભળવાની સેવા અત્યારે ચાલતી નથી. નીચે લખી દો.',
+    offline: 'ઇન્ટરનેટ ચાલતું નથી. થોડી વાર પછી ફરી પ્રયત્ન કરજો.',
+    mic_blocked: 'હું સાંભળી શકતી નથી. માઈકની પરવાનગી આપો, અથવા લખી દો.',
+    what_now: 'બોલો: ફરીથી, ક્યાં છે, પાછળ, કે અટકો.',
+    btn_yes: 'હા', btn_no: 'ના', btn_repeat: 'ફરીથી', btn_where: 'ક્યાં?', btn_stop: 'અટકો', btn_type: 'લખો',
+    type_placeholder: 'અહીં લખો...', privacy: 'MAAai જોતી નથી'
+  };
+  Object.keys(GU).forEach((id) => { if (PHRASES[id]) PHRASES[id].gu = GU[id]; });
+
+  PLACE_SPOKEN.station.gu = ' સ્ટેશન માટે';
+  PLACE_SPOKEN.mandir.gu = ' મંદિર માટે';
+  PLACE_SPOKEN.market.gu = ' બજાર માટે';
+  PLACE_SPOKEN.hospital.gu = ' હોસ્પિટલ માટે';
+  BOX_WHERE.gu = 'જે સફેદ ખાનું મેં નારંગી રંગથી ગોળ કર્યું છે.';
+
+  // Per task: the label, then [say, where] for each step (null where the step has none of its own).
+  const GU_TASKS = {
+    pension: ['પેન્શન ફોર્મ ભરવું', [
+      ["નારંગી રંગનું 'Pension Seva' વાળું ખાનું દબાવો.", 'પહેલી લાઈનમાં, વચ્ચે. નારંગી રંગ.'],
+      ["મોટું લીલું બટન દબાવો. એના પર 'Apply for Pension' લખેલું છે.", 'સ્ક્રીનની વચ્ચે. લીલો રંગ.'],
+      [null, null], [null, null], [null, null],
+      ["હવે નીચે વાદળી બટન 'Send OTP' દબાવો.", 'સૌથી નીચે. વાદળી રંગ.'],
+      ['ઉપર SMS માં 4 આંકડાનો કોડ આવ્યો છે. એને ખાનામાં લખો.', null],
+      [null, "લીલું 'Submit' બટન."]
+    ]],
+    ride: ['ગાડી બુક કરવી', [
+      ["કાળા રંગનું 'RideNow' વાળું ખાનું દબાવો.", 'પહેલી લાઈનમાં, ડાબી બાજુ. કાળો રંગ.'],
+      ["ઉપર 'Where to?' લખેલું સફેદ ખાનું દબાવો.", 'સ્ક્રીનની ઉપર.'],
+      [null, null],
+      [(label) => `લિસ્ટમાં '${label}' દબાવો.`, 'સફેદ ખાનાની બરાબર નીચે.'],
+      [null, "નીચે લીલું 'Confirm Ride' બટન."]
+    ]],
+    font: ['અક્ષર મોટા કરવા', [
+      ["ગિયરવાળું રાખોડી ખાનું દબાવો. એના પર 'Settings' લખેલું છે.", 'પહેલી લાઈનમાં, જમણી બાજુ. રાખોડી રંગ.'],
+      ["'Display' દબાવો. એની પાસે સૂરજનું ચિત્ર છે.", 'ઉપરથી ત્રીજી લાઈન.'],
+      ["'Font size' દબાવો.", 'ઉપરથી બીજી લાઈન.'],
+      ['લાઈન પરના ગોળ ટપકાને જમણી બાજુ ખસેડો.', 'સ્ક્રીનની વચ્ચેની લાઈન.']
+    ]]
+  };
+  Object.keys(GU_TASKS).forEach((name) => {
+    const task = TASKS[name];
+    const [label, steps] = GU_TASKS[name];
+    task.label.gu = label;
+    steps.forEach(([say, where], i) => {
+      const step = task.steps[i];
+      if (typeof say === 'function') {
+        const base = step.say;
+        step.say = (ctx) => Object.assign(base(ctx), { gu: say(PLACE_LABEL[ctx.place || 'station']) });
+      } else if (say) step.say.gu = say;
+      if (where && step.where !== BOX_WHERE) step.where.gu = where;
+    });
+  });
+
   function format(template, vars) {
     return String(template).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] !== undefined ? vars[k] : ''));
   }
@@ -412,5 +518,125 @@
     return format(p[lang] || p.en, vars);
   }
 
-  root.MomTasks = { PHRASES, TASKS, PLACE_LABEL, PLACE_SPOKEN, phrase, format };
-})(self);
+  /* ---------- Speech text: what the voice says, not what the screen shows ----------
+   * Captions stay as they are. The voice gets a version written for speaking:
+   * Hinglish words go to Devanagari, so a Hindi voice says them the Hindi way
+   * (not "aap-ka" with an English accent). Numbers become Hindi words, the Indian way:
+   * 1960 is "उन्नीस सौ साठ", 1500 is "पंद्रह सौ", and phone digits are read one by one
+   * in two groups of five. Pure functions, no browser needed.
+   */
+
+  // Hinglish (Latin letters) to Devanagari, for every word MAAai says. English loan words
+  // are written the way people in India say them (फ़ॉर्म, स्टेशन, बटन).
+  const HINGLISH = {
+    aa: 'आ', aap: 'आप', aapka: 'आपका', aapki: 'आपकी', aapko: 'आपको', aaram: 'आराम', aaya: 'आया', aayi: 'आई',
+    ab: 'अब', abhi: 'अभी', accha: 'अच्छा', akshar: 'अक्षर', ank: 'अंक', apna: 'अपना', apni: 'अपनी', aur: 'और',
+    baad: 'बाद', baar: 'बार', baat: 'बात', baayein: 'बाईं', bada: 'बड़ा', bade: 'बड़े', bahut: 'बहुत',
+    bataiye: 'बताइए', beech: 'बीच', bhar: 'भर', bharna: 'भरना', bhej: 'भेज', bhi: 'भी', bindu: 'बिंदु',
+    boliye: 'बोलिए', bolungi: 'बोलूँगी', chahiye: 'चाहिए', chahte: 'चाहते', chal: 'चल', chala: 'चला',
+    chitra: 'चित्र', chuniye: 'चुनिए', daayein: 'दाईं', daba: 'दबा', dabaiye: 'दबाइए', dabba: 'डब्बा',
+    dabbe: 'डब्बे', das: 'दस', dekh: 'देख', dekhungi: 'देखूँगी', der: 'देर', dheere: 'धीरे', dhokha: 'धोखा',
+    dijiye: 'दीजिए', din: 'दिन', diya: 'दिया', doon: 'दूँ', doosra: 'दूसरा', doosri: 'दूसरी', ek: 'एक',
+    gaya: 'गया', gaye: 'गए', gayi: 'गई', ghera: 'घेरा', gol: 'गोल', haan: 'हाँ', hai: 'है', hain: 'हैं',
+    hara: 'हरा', ho: 'हो', hon: 'हों', hoon: 'हूँ', hua: 'हुआ', isse: 'इसे', jaana: 'जाना', jab: 'जब',
+    jaise: 'जैसे', jaiye: 'जाइए', jaldi: 'जल्दी', janam: 'जन्म', jo: 'जो', ka: 'का', kaala: 'काला',
+    kaale: 'काले', kabhi: 'कभी', kahan: 'कहाँ', kar: 'कर', karna: 'करना', karne: 'करने', karni: 'करनी',
+    ke: 'के', khiskaiye: 'खिसकाइए', khud: 'खुद', khul: 'खुल', ki: 'की', kijiye: 'कीजिए', kiraya: 'किराया',
+    kisi: 'किसी', kiya: 'किया', ko: 'को', koi: 'कोई', kya: 'क्या', laakar: 'लाकर', likh: 'लिख',
+    likha: 'लिखा', likhiye: 'लिखिए', liye: 'लिए', maaf: 'माफ़', maangti: 'माँगती', mahina: 'महीना',
+    main: 'मैं', maine: 'मैंने', mat: 'मत', mein: 'में', mujhe: 'मुझे', naam: 'नाम', nahin: 'नहीं',
+    neeche: 'नीचे', neela: 'नीला', nishaan: 'निशान', pa: 'पा', paas: 'पास', pakka: 'पक्का', par: 'पर',
+    peeche: 'पीछे', pehli: 'पहली', phir: 'फिर', poora: 'पूरा', raha: 'रहा', rahi: 'रही', rang: 'रंग',
+    ruk: 'रुक', ruko: 'रुको', rupaye: 'रुपये', saal: 'साल', saath: 'साठ', sab: 'सब', sabse: 'सबसे',
+    safed: 'सफ़ेद', sahi: 'सही', sakta: 'सकता', sakte: 'सकते', samajh: 'समझ', sau: 'सौ', se: 'से',
+    shor: 'शोर', sirf: 'सिर्फ़', sun: 'सुन', suna: 'सुना', sunai: 'सुनाई', sunne: 'सुनने', suraj: 'सूरज',
+    taraf: 'तरफ़', tareekh: 'तारीख़', tayyar: 'तैयार', teer: 'तीर', teesri: 'तीसरी', theek: 'ठीक',
+    thoda: 'थोड़ा', thodi: 'थोड़ी', tithi: 'तिथि', to: 'तो', unnees: 'उन्नीस', upar: 'ऊपर', us: 'उस',
+    use: 'उसे', uske: 'उसके', usme: 'उसमें', wala: 'वाला', wali: 'वाली', ya: 'या', yahan: 'यहाँ', ye: 'ये',
+    zaroorat: 'ज़रूरत',
+    // English words, said the Indian way
+    amount: 'अमाउंट', app: 'ऐप', bank: 'बैंक', book: 'बुक', bubble: 'बबल', button: 'बटन', code: 'कोड',
+    company: 'कंपनी', driver: 'ड्राइवर', form: 'फ़ॉर्म', gear: 'गियर', grey: 'ग्रे', home: 'होम',
+    hospital: 'हॉस्पिटल', internet: 'इंटरनेट', line: 'लाइन', list: 'लिस्ट', maaai: 'माँ एआई', mandir: 'मंदिर',
+    market: 'मार्केट', microphone: 'माइक्रोफ़ोन', mobile: 'मोबाइल', number: 'नंबर', of: 'ऑफ़', orange: 'ऑरेंज',
+    otp: 'ओटीपी', page: 'पेज', pension: 'पेंशन', permission: 'परमिशन', phone: 'फ़ोन', ride: 'राइड',
+    ridenow: 'राइड नाउ', screen: 'स्क्रीन', secret: 'सीक्रेट', service: 'सर्विस', sms: 'एसएमएस',
+    station: 'स्टेशन', step: 'स्टेप', total: 'टोटल', try: 'ट्राई',
+    // Months, for dates like "10 March 1960"
+    january: 'जनवरी', february: 'फ़रवरी', march: 'मार्च', april: 'अप्रैल', may: 'मई', june: 'जून',
+    july: 'जुलाई', august: 'अगस्त', september: 'सितंबर', october: 'अक्टूबर', november: 'नवंबर', december: 'दिसंबर'
+  };
+
+  // A few short English words that also appear in Hindi text (OTP, SMS, RideNow).
+  const IN_HINDI = { otp: 'ओटीपी', sms: 'एसएमएस', ridenow: 'राइड नाउ', maaai: 'माँ एआई' };
+
+  const HI_0_99 = ('शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस ' +
+    'बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस ' +
+    'छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस ' +
+    'उनचास पचास इक्यावन बावन तिरेपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरेसठ चौंसठ ' +
+    'पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर ' +
+    'उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे ' +
+    'तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे').split(' ');
+
+  // A number in Hindi words, the way people say it. 1100 to 1999 go by hundreds
+  // ("उन्नीस सौ साठ", "पंद्रह सौ"), which is how years and prices are spoken.
+  function hindiNumber(n) {
+    n = Math.floor(Number(n));
+    if (!(n >= 0) || n >= 1e7) return String(n);
+    if (n < 100) return HI_0_99[n];
+    const join = (head, rest) => (rest ? head + ' ' + hindiNumber(rest) : head);
+    if (n >= 1100 && n < 2000) return join(HI_0_99[Math.floor(n / 100)] + ' सौ', n % 100);
+    if (n < 1000) return join(HI_0_99[Math.floor(n / 100)] + ' सौ', n % 100);
+    if (n < 100000) return join(hindiNumber(Math.floor(n / 1000)) + ' हज़ार', n % 1000);
+    return join(hindiNumber(Math.floor(n / 100000)) + ' लाख', n % 100000);
+  }
+
+  const DIGITS = /(?:\d[ -]?){9}\d/g;   // a 10 digit phone number, with or without spaces
+
+  // Gujarati words for 0 to 10. Bigger numbers stay as digits; the voice reads them fine.
+  const GU_0_10 = 'શૂન્ય એક બે ત્રણ ચાર પાંચ છ સાત આઠ નવ દસ'.split(' ');
+
+  // Phone digits one by one, in two groups of five, so they are easy to check.
+  // words: false for English digits, true for Hindi words, or a list of words to use.
+  function phoneSpeech(digits, words) {
+    const d = digits.replace(/\D/g, '').split('');
+    const list = words === true ? HI_0_99 : words;
+    const word = (x) => (list ? list[Number(x)] : x);
+    return d.slice(0, 5).map(word).join(' ') + ', ' + d.slice(5).map(word).join(' ');
+  }
+
+  // Swap known Hinglish words for Devanagari. Words in 'quotes' are button names
+  // shown on screen, so they stay in English. Unknown words (like names) stay as they are.
+  function hinglishToDevanagari(text, table) {
+    return String(text).split(/('[^']*')/).map((part) => {
+      if (part.charAt(0) === "'") return part.slice(1, -1);
+      return part.replace(/[A-Za-z]+/g, (w) => {
+        const hit = table[w.toLowerCase()];
+        return hit === undefined ? w : hit;
+      });
+    }).join('');
+  }
+
+  // The text to speak for a line on screen. lang is 'en', 'hinglish', 'hi' or 'gu'.
+  function speechText(text, lang) {
+    let t = String(text || '').trim();
+    if (!t) return '';
+    if (lang === 'gu') {
+      t = t.replace(DIGITS, (m) => phoneSpeech(m, GU_0_10)).replace(/'([^']*)'/g, '$1');
+      return t.replace(/\b\d+\b/g, (m) => (Number(m) <= 10 ? GU_0_10[Number(m)] : m));
+    }
+    if (lang !== 'hi' && lang !== 'hinglish') return t.replace(DIGITS, (m) => phoneSpeech(m, false));
+    t = t.replace(DIGITS, (m) => phoneSpeech(m, true));
+    t = t.replace(/\bStep (\d+) of (\d+)/i, 'स्टेप $1, कुल $2');
+    t = hinglishToDevanagari(t, lang === 'hinglish' ? HINGLISH : IN_HINDI);
+    t = t.replace(/\d+/g, (m) => hindiNumber(Number(m)));
+    return t.replace(/(?<!\.)\.(?!\.)(\s|$)/g, '।$1').replace(/\s+/g, ' ').trim();
+  }
+
+  const api = {
+    PHRASES, TASKS, PLACE_LABEL, PLACE_SPOKEN, HINGLISH, phrase, format,
+    speechText, hindiNumber, phoneSpeech, hinglishToDevanagari
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.MomTasks = api;
+})(typeof self !== 'undefined' ? self : this);
