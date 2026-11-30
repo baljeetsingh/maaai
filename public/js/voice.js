@@ -40,6 +40,7 @@
       load();
       speechSynthesis.onvoiceschanged = load;
     }
+    loadClips();
     return mode;
   }
 
@@ -240,64 +241,154 @@
     return T && T.speechText ? T.speechText(text, lang) || text : text;
   }
 
-  // Natural voice from the server. Resolves true if it played, false to fall back.
-  async function speakNatural(text, lang, opts) {
+  /* ---------- Pure helpers (also used by scripts/record-voices.js and the tests) ---------- */
+
+  // Split a line into sentences, keeping the end mark. "Step 2 of 8. Tap it." -> two parts.
+  function splitSentences(text) {
+    const parts = String(text || '').match(/[^.?!।]+(?:\.\.\.|[.?!।]+)?/g) || [];
+    const out = [];
+    for (const raw of parts) {
+      const p = raw.replace(/\s+/g, ' ').trim();
+      if (!p) continue;
+      // A piece with no letters or digits (like the "'." after 'Where to?') belongs to the sentence before.
+      if (out.length && !/[\p{L}\p{N}]/u.test(p)) out[out.length - 1] += p;
+      else out.push(p);
+    }
+    return out;
+  }
+
+  // Short stable id for a sentence (FNV-1a, 32 bit, hex). Same text, same id, in Node and the browser.
+  function hash(text) {
+    let h = 0x811c9dc5;
+    const s = String(text);
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, '0');
+  }
+
+  // Where the recorded clip for a sentence lives, under public/.
+  function clipKey(lang, sentence) {
+    return `${lang}/${hash(String(sentence).replace(/\s+/g, ' ').trim())}`;
+  }
+
+  // Decide how to say a line. Recorded clips first: they sound natural and cost nothing.
+  // Then the live voice for the whole line, if the server has a key.
+  // With no key, say each sentence from its clip, or with the browser voice if there is none.
+  function planSpeech(text, lang, clips, liveOn) {
+    const parts = splitSentences(text);
+    const has = (p) => !!(clips && clips[clipKey(lang, p)]);
+    if (parts.length && parts.every(has)) return parts.map((p) => ({ kind: 'clip', key: clipKey(lang, p), text: p }));
+    if (liveOn) return [{ kind: 'live', text }];
+    return parts.map((p) => (has(p) ? { kind: 'clip', key: clipKey(lang, p), text: p } : { kind: 'browser', text: p }));
+  }
+
+  // Every speak gets a token. cancel() makes all older tokens stale, so a line that was
+  // still loading when the user pressed Stop never plays, not even with the fallback voice.
+  function createSpeechGate() {
+    let current = 0;
+    return {
+      start() { current += 1; return current; },
+      cancel() { current += 1; },
+      isCurrent(token) { return token === current; }
+    };
+  }
+
+  /* ---------- Voice out ---------- */
+
+  const gate = createSpeechGate();
+  let clips = null;           // recorded clips, from voice/manifest.json
+  let inflight = null;        // AbortController of the live voice request
+
+  function loadClips() {
+    if (typeof fetch === 'undefined') return;
+    fetch('voice/manifest.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => { clips = m && m.clips ? m.clips : null; })
+      .catch(() => { clips = null; });
+  }
+
+  // Plays an audio URL. Resolves 'played', 'cancelled' or 'failed'.
+  function playUrl(url, token, opts) {
+    if (!gate.isCurrent(token)) return Promise.resolve('cancelled');
+    return new Promise((resolve) => {
+      audioEl = audioEl || new Audio();
+      audioEl.src = url;
+      // Clips are recorded at normal speed. "Speak slowly" plays them a little slower.
+      audioEl.playbackRate = (opts.rate || rate) < 0.8 ? 0.85 : 1;
+      let finished = false;
+      const fin = (result) => {
+        if (finished) return;
+        finished = true;
+        speaking = false;
+        stopSpeaking = null;
+        resolve(result);
+      };
+      audioEl.onended = () => fin('played');
+      audioEl.onerror = () => fin(gate.isCurrent(token) ? 'failed' : 'cancelled');
+      speaking = true;
+      stopSpeaking = () => { audioEl.pause(); fin('cancelled'); };
+      audioEl.play().catch(() => fin(gate.isCurrent(token) ? 'failed' : 'cancelled'));
+    });
+  }
+
+  // Natural voice from the server. Resolves 'played', 'cancelled' or 'failed'.
+  async function speakNatural(text, lang, opts, token) {
     const slow = (opts.rate || rate) < 0.8;
     const key = lang + '|' + (slow ? 's' : 'n') + '|' + text;
     let url = ttsCache.get(key);
     if (!url) {
       const ctrl = new AbortController();
+      inflight = ctrl;
       const timer = setTimeout(() => ctrl.abort(), 9000);
       try {
         const res = await fetch('api/speak', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text, lang, slow }), signal: ctrl.signal
         });
-        if (!res.ok) { if (res.status === 503) ttsOn = false; return false; }
+        if (!gate.isCurrent(token)) return 'cancelled';
+        if (!res.ok) { if (res.status === 503) ttsOn = false; return 'failed'; }
         url = URL.createObjectURL(await res.blob());
         ttsCache.set(key, url);
       } catch (e) {
-        return false;
+        return gate.isCurrent(token) ? 'failed' : 'cancelled';
       } finally {
         clearTimeout(timer);
+        if (inflight === ctrl) inflight = null;
       }
     }
-    return new Promise((resolve) => {
-      audioEl = audioEl || new Audio();
-      audioEl.src = url;
-      let finished = false;
-      const fin = (ok) => {
-        if (finished) return;
-        finished = true;
-        speaking = false;
-        stopSpeaking = null;
-        resolve(ok);
-      };
-      audioEl.onended = () => fin(true);
-      audioEl.onerror = () => fin(false);
-      speaking = true;
-      stopSpeaking = () => { audioEl.pause(); fin(true); };
-      audioEl.play().catch(() => fin(false));
-    });
+    return playUrl(url, token, opts);
   }
 
-  // lang is 'en', 'hinglish' or 'hi'. The screen keeps the caption; the voice gets spoken text.
+  // lang is 'en', 'hinglish', 'hi' or 'gu'. The screen keeps the caption; the voice gets spoken text.
   async function speak(text, lang, opts = {}) {
     if (!text) return;
-    const words = spokenText(text, lang);
-    if (ttsOn) {
-      cancelSpeech();
-      if (await speakNatural(words, lang, opts)) return;
+    cancelSpeech();
+    const token = gate.start();
+    for (const step of planSpeech(text, lang, clips, ttsOn)) {
+      if (!gate.isCurrent(token)) return;
+      let result = 'failed';
+      if (step.kind === 'clip') result = await playUrl('voice/' + step.key + '.mp3', token, opts);
+      else if (step.kind === 'live') result = await speakNatural(spokenText(step.text, lang), lang, opts, token);
+      if (result === 'cancelled' || !gate.isCurrent(token)) return;
+      // The browser voice only when the better voice really failed, never after a Stop.
+      if (result === 'failed') await speakBrowser(spokenText(step.text, lang), lang, opts, token);
     }
-    return speakBrowser(words, lang, opts);
   }
 
-  function speakBrowser(text, lang, opts = {}) {
+  function browserCode(lang) {
+    if (lang === 'gu') return 'gu-IN';
+    // Hinglish is spoken in Devanagari, so it needs the Hindi voice too.
+    return lang === 'hi' || lang === 'hinglish' ? 'hi-IN' : 'en-IN';
+  }
+
+  function speakBrowser(text, lang, opts = {}, token) {
     return new Promise((resolve) => {
       if (!('speechSynthesis' in root) || !text) return resolve();
+      if (token !== undefined && !gate.isCurrent(token)) return resolve();
       speechSynthesis.cancel();
-      // Hinglish is spoken in Devanagari, so it needs the Hindi voice too.
-      const code = lang === 'hi' || lang === 'hinglish' ? 'hi-IN' : 'en-IN';
+      const code = browserCode(lang);
       const u = new SpeechSynthesisUtterance(text);
       const v = pickVoice(code);
       if (v) u.voice = v;
@@ -322,10 +413,19 @@
     });
   }
 
+  // Stops everything: the playing audio, the browser voice and any line still loading.
   function cancelSpeech() {
+    gate.cancel();
+    if (inflight) { inflight.abort(); inflight = null; }
     if ('speechSynthesis' in root) speechSynthesis.cancel();
     if (audioEl) audioEl.pause();
     if (stopSpeaking) stopSpeaking();
+  }
+
+  // Leaving or hiding the page stops the voice, so it never talks in the background.
+  if (typeof root.addEventListener === 'function' && typeof document !== 'undefined') {
+    root.addEventListener('pagehide', cancelSpeech);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cancelSpeech(); });
   }
 
   function chime() {
@@ -346,6 +446,8 @@
 
   root.Voice = {
     init, listen, speak, cancelSpeech, chime, NOISE,
+    splitSentences, hash, clipKey, planSpeech, createSpeechGate,
+    clipsReady: () => !!clips,
     finish: () => active && active.finish(),
     cancel: () => active && active.cancel(),
     isListening: () => !!active,
@@ -358,4 +460,5 @@
     setRecLang: (l) => { recLang = l; },
     recLang: () => recLang
   };
-})(self);
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.Voice;
+})(typeof self !== 'undefined' ? self : globalThis);

@@ -21,11 +21,14 @@ Open **http://localhost:3000** in **Chrome** and allow the microphone.
 
 - No keys are needed. The app starts and works with no `.env` file.
 - Without a key, MAAai uses the browser's own speech recognition (best in Chrome).
-- With an OpenAI key, MAAai uses **OpenAI Whisper** to listen and a **natural OpenAI voice** (`gpt-4o-mini-tts`) to reply. Without it, replies use the best voice on the device.
+- **The natural voice works without a key for all built-in lines.** Every fixed line is pre-recorded in English, Hinglish, Hindi and Gujarati (`public/voice/`), so it plays even on the static site.
+- With an OpenAI key, MAAai uses **OpenAI Whisper** to listen and the **natural OpenAI voice** (`gpt-4o-mini-tts`) for lines with your own words in them, like your name. Without a key, those parts use the best voice on the device.
+- Hindi and Hinglish are spoken from Devanagari, with numbers said the Indian way, so they sound like a real Hindi speaker. See `docs/voice-options.md`.
 
 | Variable | Needed? | What it turns on |
 |---|---|---|
-| `OPENAI_API_KEY` | Optional | Whisper speech to text and the natural reply voice |
+| `OPENAI_API_KEY` | Optional | Whisper speech to text, and the natural voice for lines with your own words |
+| `OPENAI_TTS_VOICE` | Optional | One OpenAI voice for all languages. Default: shimmer for Hindi, Hinglish and Gujarati; coral for English |
 
 ### Optional: turn on Whisper and the natural voice
 
@@ -36,6 +39,16 @@ docker compose up --build
 ```
 
 The badge at the top shows which voice mode is on. If the key is not set, it says so.
+
+### Record the built-in lines again
+
+After you change a line in `public/js/tasks.js`, record it again (needs a key and ffmpeg):
+
+```bash
+node --env-file=.env scripts/record-voices.js
+```
+
+It only records lines that are new or changed, and removes clips for lines that are gone. `--dry-run` shows the count first.
 
 ### Without Docker
 
