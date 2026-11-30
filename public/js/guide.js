@@ -676,6 +676,7 @@
       note.textContent = 'This browser has no speech input. Open in Chrome, or type below.';
     }
     $('lang-row').hidden = mode !== 'browser';
+    note.textContent += Voice.natural() ? ' Replies use a natural OpenAI voice.' : ' Replies use the device voice.';
   }
 
   async function init() {

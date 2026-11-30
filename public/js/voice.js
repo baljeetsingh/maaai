@@ -23,9 +23,13 @@
   let speaking = false;
   let stopSpeaking = null;
   let voices = [];
+  let ttsOn = false;          // natural OpenAI voice, when the server has a key
+  let audioEl = null;
+  const ttsCache = new Map(); // same line twice? play it from memory, no new cost
 
   function init(config) {
     const canRecord = !!(navigator.mediaDevices && root.MediaRecorder);
+    ttsOn = !!(config && config.tts);
     if (config && config.whisper && canRecord) mode = 'whisper';
     else if (SR) mode = 'browser';
     else mode = 'typing';
@@ -204,15 +208,71 @@
     return Promise.resolve({ error: 'unsupported' });
   }
 
+  // Better voices first: Chrome's Google voices and Apple's Enhanced or Premium voices
+  // sound far less robotic than the basic ones (like Lekha and Rishi).
+  const GOOD = /google|enhanced|premium|natural|neural|siri/i;
   function pickVoice(code) {
     const norm = (l) => String(l || '').replace('_', '-').toLowerCase();
     const c = code.toLowerCase();
-    return voices.find((v) => norm(v.lang) === c) ||
-      voices.find((v) => norm(v.lang).startsWith(c.split('-')[0]) && (c !== 'en-in' || norm(v.lang).endsWith('-in'))) ||
-      voices.find((v) => norm(v.lang).startsWith(c.split('-')[0])) || null;
+    const base = c.split('-')[0];
+    const exact = voices.filter((v) => norm(v.lang) === c);
+    const near = voices.filter((v) => norm(v.lang).startsWith(base) && (c !== 'en-in' || norm(v.lang).endsWith('-in')));
+    const any = voices.filter((v) => norm(v.lang).startsWith(base));
+    return exact.find((v) => GOOD.test(v.name)) || near.find((v) => GOOD.test(v.name)) ||
+      exact[0] || near[0] || any[0] || null;
   }
 
-  function speak(text, lang, opts = {}) {
+  // Natural voice from the server. Resolves true if it played, false to fall back.
+  async function speakNatural(text, lang, opts) {
+    const slow = (opts.rate || rate) < 0.8;
+    const key = lang + '|' + (slow ? 's' : 'n') + '|' + text;
+    let url = ttsCache.get(key);
+    if (!url) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 9000);
+      try {
+        const res = await fetch('api/speak', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, lang: lang === 'hi' ? 'hi' : 'en', slow }), signal: ctrl.signal
+        });
+        if (!res.ok) { if (res.status === 503) ttsOn = false; return false; }
+        url = URL.createObjectURL(await res.blob());
+        ttsCache.set(key, url);
+      } catch (e) {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    return new Promise((resolve) => {
+      audioEl = audioEl || new Audio();
+      audioEl.src = url;
+      let finished = false;
+      const fin = (ok) => {
+        if (finished) return;
+        finished = true;
+        speaking = false;
+        stopSpeaking = null;
+        resolve(ok);
+      };
+      audioEl.onended = () => fin(true);
+      audioEl.onerror = () => fin(false);
+      speaking = true;
+      stopSpeaking = () => { audioEl.pause(); fin(true); };
+      audioEl.play().catch(() => fin(false));
+    });
+  }
+
+  async function speak(text, lang, opts = {}) {
+    if (!text) return;
+    if (ttsOn) {
+      cancelSpeech();
+      if (await speakNatural(text, lang, opts)) return;
+    }
+    return speakBrowser(text, lang, opts);
+  }
+
+  function speakBrowser(text, lang, opts = {}) {
     return new Promise((resolve) => {
       if (!('speechSynthesis' in root) || !text) return resolve();
       speechSynthesis.cancel();
@@ -243,6 +303,7 @@
 
   function cancelSpeech() {
     if ('speechSynthesis' in root) speechSynthesis.cancel();
+    if (audioEl) audioEl.pause();
     if (stopSpeaking) stopSpeaking();
   }
 
@@ -269,6 +330,8 @@
     isListening: () => !!active,
     isSpeaking: () => speaking,
     mode: () => mode,
+    natural: () => ttsOn,
+    voiceName: (code) => { const v = pickVoice(code); return v ? v.name : 'default'; },
     setRate: (r) => { rate = r; },
     rate: () => rate,
     setRecLang: (l) => { recLang = l; },

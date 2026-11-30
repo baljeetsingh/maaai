@@ -21,9 +21,13 @@ Open **http://localhost:3000** in **Chrome** and allow the microphone.
 
 - No keys are needed. The app starts and works with no `.env` file.
 - Without a key, MAAai uses the browser's own speech recognition (best in Chrome).
-- With an OpenAI key, MAAai uses **OpenAI Whisper** for speech to text instead.
+- With an OpenAI key, MAAai uses **OpenAI Whisper** to listen and a **natural OpenAI voice** (`gpt-4o-mini-tts`) to reply. Without it, replies use the best voice on the device.
 
-### Optional: turn on Whisper
+| Variable | Needed? | What it turns on |
+|---|---|---|
+| `OPENAI_API_KEY` | Optional | Whisper speech to text and the natural reply voice |
+
+### Optional: turn on Whisper and the natural voice
 
 ```bash
 cp .env.example .env
@@ -46,7 +50,7 @@ npm start
 
 - `netlify.toml` serves `public/` as a static site. There is no build step.
 - `netlify/functions/config.mjs` and `transcribe.mjs` answer `/api/config` and `/api/transcribe`. They reuse `lib/whisper.js`.
-- Add `OPENAI_API_KEY` in the Netlify site settings to turn on Whisper. Without it, the browser voice is used.
+- Add `OPENAI_API_KEY` in the Netlify site settings to turn on Whisper and the natural voice. Without it, the browser voice is used.
 
 ### Test the Netlify setup on your own computer
 
@@ -64,7 +68,7 @@ The same code also runs on Vercel with no server to manage:
 
 - `public/` is served as a static site (`vercel.json`).
 - `api/config.js` and `api/transcribe.js` are small Vercel functions. They reuse `lib/whisper.js`.
-- Add `OPENAI_API_KEY` in the Vercel project settings to turn on Whisper. Without it, the browser voice is used.
+- Add `OPENAI_API_KEY` in the Vercel project settings to turn on Whisper and the natural voice. Without it, the browser voice is used.
 
 The page also works under a sub-path, like `sucharia.com/maaai`, through a rewrite on the host site. To check this locally:
 
@@ -129,8 +133,9 @@ Mic ──► Whisper (server, if key set) or browser speech ──► text + co
         phone.js: mock apps ◄── orange ring + caption ──► speechSynthesis (hi-IN / en-IN)
 ```
 
-- `server.js`: Express. Serves the page, `/api/config` and `/api/transcribe` (Whisper proxy). The key never reaches the browser.
+- `server.js`: Express. Serves the page, `/api/config`, `/api/transcribe` (Whisper proxy) and `/api/speak` (natural voice). The key never reaches the browser.
 - `lib/whisper.js`: Whisper call and confidence signals (`avg_logprob`, `no_speech_prob`).
+- `lib/tts.js`: natural voice request (warm, slow, Indian accent) for OpenAI text to speech.
 - `public/js/parse.js`: pure parsing for Indian English, Hindi and Hinglish (spoken dates like "dus March unnees sau saath", phone numbers like "nau aath...", "double five").
 - `public/js/tasks.js`: everything MAAai says, in 3 languages, plus the task steps.
 - `public/js/guide.js`: the voice flow and error handling.

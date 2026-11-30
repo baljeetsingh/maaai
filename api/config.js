@@ -6,6 +6,7 @@ module.exports = (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.status(200).json({
     whisper: on,
+    tts: on,
     message: on ? 'Whisper is on.' : 'Whisper key not set. Using the browser voice instead.'
   });
 };
