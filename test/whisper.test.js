@@ -86,3 +86,21 @@ test('netlify transcribe function says key not set', async () => {
   assert.equal(res.status, 503);
   assert.equal((await res.json()).error, 'key not set');
 });
+
+test('ignores the key Netlify AI Gateway injects', () => {
+  const k = 'test-key-' + 'a'.repeat(30);
+  assert.equal(W.ownKey({ OPENAI_API_KEY: k }), k);
+  assert.equal(W.ownKey({ OPENAI_API_KEY: k, OPENAI_BASE_URL: 'https://x.netlify.app/.netlify/ai/' }), '');
+  assert.equal(W.ownKey({}), '');
+});
+
+test('netlify functions say key not set when only the gateway key exists', async () => {
+  process.env.OPENAI_API_KEY = 'test-key-' + 'b'.repeat(30);
+  process.env.OPENAI_BASE_URL = 'https://site.netlify.app/.netlify/ai';
+  const { default: cfg } = await import('../netlify/functions/config.mjs');
+  assert.equal((await (await cfg()).json()).whisper, false);
+  const { default: tr } = await import('../netlify/functions/transcribe.mjs');
+  const res = await tr(new Request('http://x/api/transcribe', { method: 'POST', body: 'x' }));
+  assert.equal(res.status, 503);
+  delete process.env.OPENAI_API_KEY; delete process.env.OPENAI_BASE_URL;
+});

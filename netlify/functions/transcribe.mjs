@@ -3,8 +3,8 @@ import whisper from '../../lib/whisper.js';
 
 export default async (req) => {
   if (req.method !== 'POST') return Response.json({ error: 'method', message: 'Use POST.' }, { status: 405 });
-  const key = process.env.OPENAI_API_KEY;
-  if (!whisper.isKeySet(key)) {
+  const key = whisper.ownKey(process.env);
+  if (!key) {
     return Response.json({ error: 'key not set', message: 'OPENAI_API_KEY is not set.' }, { status: 503 });
   }
   const audio = Buffer.from(await req.arrayBuffer());
