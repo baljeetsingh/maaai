@@ -10,6 +10,8 @@
   const T = window.MomTasks;
   const A = window.MomA11y;
   const $ = (id) => document.getElementById(id);
+  // On/off switches from the Settings card (settings.js). Missing = everything on.
+  const pref = (k) => !window.MAAprefs || window.MAAprefs.get(k) !== false;
 
   const S = {
     state: 'idle',
@@ -63,8 +65,13 @@
     $('cap-progress').hidden = !n;
     if (n) $('cap-progress').firstElementChild.style.width = Math.round((n / total) * 100) + '%';
   }
+  const BUBBLE_LABEL = {
+    idle: 'Talk to MAAai', waiting: 'Tap to talk to MAAai', listening: 'MAAai is listening. Tap when you finish.',
+    speaking: 'MAAai is speaking. Tap to talk.', done: 'Task done. Tap to talk again.', error: 'Something went wrong. Tap to try again.'
+  };
   function setBubble(state) {
     $('bubble').dataset.state = state;
+    $('bubble').setAttribute('aria-label', BUBBLE_LABEL[state] || BUBBLE_LABEL.idle);
     $('caption').classList.toggle('listening', state === 'listening');
     updateQuick();
   }
@@ -115,6 +122,7 @@
     if (el) el.textContent = stats[key];
   }
   function confetti() {
+    if (!pref('confetti')) return;
     const box = document.createElement('div');
     box.className = 'confetti';
     const colors = ['#ff8a3d', '#7b4dff', '#1fbf8f', '#ffc49b', '#9a74ff', '#ffffff'];
@@ -157,10 +165,14 @@
   function labels() {
     $('btn-yes').textContent = tr('btn_yes');
     $('btn-no').textContent = tr('btn_no');
-    $('act-repeat').textContent = '🔁 ' + tr('btn_repeat');
-    $('act-where').textContent = '👀 ' + tr('btn_where');
-    $('act-stop').textContent = '✋ ' + tr('btn_stop');
-    $('act-type').textContent = '⌨️ ' + tr('btn_type');
+    // Icon on top, word below. The icon is hidden from screen readers.
+    [['act-repeat', '🔁', 'btn_repeat'], ['act-where', '👀', 'btn_where'], ['act-stop', '✋', 'btn_stop'], ['act-type', '⌨️', 'btn_type']]
+      .forEach(([id, icon, key]) => {
+        const b = $(id);
+        b.innerHTML = '<span class="ic" aria-hidden="true"></span><span></span>';
+        b.firstChild.textContent = icon;
+        b.lastChild.textContent = tr(key);
+      });
   }
 
   // Place the ring exactly on the target. The ring lives inside the phone frame, so we
@@ -182,16 +194,20 @@
     ring.style.height = r.height + pad * 2 + 'px';
     ringTrack = requestAnimationFrame(placeRing);
   }
+  // Keep the target above the caption card, not hidden behind it. Runs again when the caption grows.
+  function fitTarget(el) {
+    const screen = $('screen');
+    const cap = $('caption');
+    const pill = $('privacy').hidden ? 0 : 48;   // the privacy pill sits just above the sheet
+    screen.style.scrollPaddingBottom = (cap.hidden ? 20 : cap.offsetHeight + 20 + pill) + 'px';
+    screen.style.paddingBottom = (cap.hidden ? 0 : cap.offsetHeight) + 'px';
+    el.scrollIntoView({ block: 'nearest' });
+  }
   function highlight(id, big) {
     const ring = $('ring');
     const el = id && Phone.find(id);
     if (!el) { ring.hidden = true; S.ringId = null; return false; }
-    // Keep the target above the caption card, not hidden behind it.
-    const screen = $('screen');
-    const cap = $('caption');
-    screen.style.scrollPaddingBottom = (cap.hidden ? 20 : cap.offsetHeight + 20) + 'px';
-    screen.style.paddingBottom = (cap.hidden ? 0 : cap.offsetHeight) + 'px';
-    el.scrollIntoView({ block: 'nearest' });
+    fitTarget(el);
     S.ringId = id;
     ring.classList.toggle('big', !!big);
     ring.hidden = false;
@@ -263,6 +279,7 @@
     if (!text) return;
     setMom(text);
     log('mom', text);
+    if (!pref('speak')) return;   // captions and the log still show the words
     setBubble('speaking');
     await Voice.speak(text, S.lang, opts);
     if ($('bubble').dataset.state === 'speaking') setBubble(S.state === 'idle' ? 'idle' : 'waiting');
@@ -280,9 +297,11 @@
     S.timers.push(setTimeout(() => { if (quiet()) sayId('paused'); }, 24000));
   }
 
-  async function listen(expect) {
+  // manual = the user tapped MAAai. With "Listen by itself" off, only a tap turns the mic on.
+  async function listen(expect, manual) {
     S.expect = expect;
     if (Voice.mode() === 'typing') { setBubble('waiting'); showType(); return; }
+    if (!manual && !pref('autoListen')) { setBubble('waiting'); setHeard(''); return; }
     setBubble('listening');
     setHeard(tr('listening'));
     const r = await Voice.listen({
@@ -298,9 +317,14 @@
     return handle(r);
   }
 
+  // Speech recognition code -> reply language.
+  const REC_LANG = { 'en-IN': 'en', 'hi-IN': 'hi', 'gu-IN': 'gu' };
+
   // Names, dates and numbers say little about the language, so only requests and
   // commands (or Hindi script) switch the reply language.
   function updateLang(text) {
+    // Gujarati was picked by hand, and the parser cannot spot Gujarati yet: keep it.
+    if (S.lang === 'gu' && Voice.recLang && Voice.recLang() === 'gu-IN') { labels(); return; }
     const lang = P.detectLang(text);
     const freeSpeech = S.expect === 'task' || S.expect === 'command';
     if (lang === 'hi' || (freeSpeech && P.tokens(text).length >= 3)) S.lang = lang;
@@ -379,13 +403,13 @@
 
   /* ---------- understanding the request ---------- */
 
-  async function startConversation() {
+  async function startConversation(manual) {
     resetTask();
     S.state = 'asking';
     Voice.chime();
     await sayId(S.greeted ? 'greet_short' : 'greet');
     S.greeted = true;
-    if (S.state === 'asking') return listen('task');
+    if (S.state === 'asking') return listen('task', manual);
   }
 
   function confirmTaskText() {
@@ -744,11 +768,11 @@
   function onBubble() {
     if (Voice.isListening()) { Voice.finish(); return; }
     if (Voice.isSpeaking()) Voice.cancelSpeech();
-    if (S.state === 'idle' || S.state === 'done') return startConversation();
-    if (S.yn) return listen('yesno');
-    if (S.fieldStep) return listen('field');
-    if (S.state === 'asking') return listen('task');
-    return listen('command');
+    if (S.state === 'idle' || S.state === 'done') return startConversation(true);
+    if (S.yn) return listen('yesno', true);
+    if (S.fieldStep) return listen('field', true);
+    if (S.state === 'asking') return listen('task', true);
+    return listen('command', true);
   }
 
   function sendText(text) {
@@ -790,7 +814,7 @@
 
     $('lang-select').addEventListener('change', (e) => {
       Voice.setRecLang(e.target.value);
-      S.lang = e.target.value === 'hi-IN' ? 'hi' : 'en';
+      S.lang = REC_LANG[e.target.value] || 'en';
       labels();
     });
 
@@ -834,18 +858,25 @@
     });
     updateQuick();
 
-    // Keep the bubble just above the caption card so it never covers Yes / No.
+    // Dock the MAAai pill inside the caption card's top right corner, so it never covers
+    // the app, the ringed target, Yes / No or the form fields. (Caption sits 58px from the bottom.)
     const placeBubble = () => {
       const cap = $('caption');
-      $('bubble').style.bottom = (cap.hidden ? 150 : cap.offsetHeight + 52 - 40) + 'px';
+      const b = $('bubble');
+      const inner = b.offsetParent.clientHeight;
+      b.style.bottom = (cap.hidden ? 70 : inner - cap.offsetTop - 8 - b.offsetHeight) + 'px';
+      $('privacy').style.bottom = (cap.hidden ? 70 : inner - cap.offsetTop + 8) + 'px';
+      const el = S.ringId && Phone.find(S.ringId);
+      if (el) fitTarget(el);
     };
     if (window.ResizeObserver) new ResizeObserver(placeBubble).observe($('caption'));
     new MutationObserver(placeBubble).observe($('caption'), { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(placeBubble).observe($('privacy'), { attributes: true, attributeFilter: ['hidden'] });
 
     Phone.on(refreshTree);
     renderTree();
     labels();
-    setMom('Tap the purple M and tell me what you want to do.');
+    setMom('Tap MAAai and tell me what you want to do.');
     setBubble('idle');
   }
 
