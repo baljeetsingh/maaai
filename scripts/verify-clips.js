@@ -9,6 +9,7 @@
  *                                           (the mp3 files stay; the app then uses the
  *                                            live or browser voice for those lines)
  *   --lang hinglish   only one language     --gap 21   seconds between calls
+ *   --strict hinglish keep only the clips in that language that passed a check (no API calls)
  *
  * Needs OPENAI_API_KEY (from .env). Never prints the key.
  */
@@ -64,12 +65,22 @@ async function main() {
   const only = args.includes('--lang') ? args[args.indexOf('--lang') + 1] : null;
   const gap = Number(args.includes('--gap') ? args[args.indexOf('--gap') + 1] : 21) * 1000;
   const MIN = 0.6;
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) { console.error('OPENAI_API_KEY is not set.'); process.exit(1); }
-
+  const strict = args.includes('--strict') ? args[args.indexOf('--strict') + 1] : null;
   const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
   const clips = manifest.clips || manifest;
   const report = fs.existsSync(REPORT) ? JSON.parse(fs.readFileSync(REPORT, 'utf8')) : {};
+
+  // --strict hinglish: in that language keep only clips Whisper confirmed. No API calls.
+  if (strict) {
+    const drop = Object.keys(clips).filter((k) => clips[k].lang === strict && !(report[k] && report[k].ok && report[k].sig === clips[k].sig));
+    drop.forEach((k) => { delete clips[k]; });
+    fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + '\n');
+    console.log(`Strict ${strict}: kept ${Object.keys(clips).filter((k) => clips[k].lang === strict).length}, took out ${drop.length}. The mp3 files are kept.`);
+    return;
+  }
+
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) { console.error('OPENAI_API_KEY is not set.'); process.exit(1); }
   // Hinglish first: its clips came from batch cuts most often.
   const keys = Object.keys(clips)
     .filter((k) => !only || clips[k].lang === only)

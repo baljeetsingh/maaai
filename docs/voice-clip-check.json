@@ -1,0 +1,154 @@
+{
+ "hinglish/eb215de1": {
+  "sig": "c31750fe",
+  "lang": "hinglish",
+  "expected": "अपना पूरा नाम बोलिए।",
+  "heard": "अपना पूरा नाम बोल लिए।",
+  "score": 0.91,
+  "ok": true
+ },
+ "hinglish/162d2744": {
+  "sig": "e54128be",
+  "lang": "hinglish",
+  "expected": "अपनी जन्म तिथि बोलिए।",
+  "heard": "अपनी जनमतिती बोलिये",
+  "score": 0.82,
+  "ok": true
+ },
+ "hinglish/bca5b8f0": {
+  "sig": "664a41f2",
+  "lang": "hinglish",
+  "expected": "जैसे: दस मार्च उन्नीस सौ साठ।",
+  "heard": "जैसे 10 मार्च, 1970",
+  "score": 0.36,
+  "ok": false
+ },
+ "hinglish/b3557584": {
+  "sig": "1587d98f",
+  "lang": "hinglish",
+  "expected": "अपना दस अंक का मोबाइल नंबर बोलिए।",
+  "heard": "अपना दस अंका मोबाईल नंबर बोलिये।",
+  "score": 0.83,
+  "ok": true
+ },
+ "hinglish/a878bea0": {
+  "sig": "81b1fde7",
+  "lang": "hinglish",
+  "expected": "आपको कहाँ जाना है?",
+  "heard": "आपको कहाँ जाना है?",
+  "score": 1,
+  "ok": true
+ },
+ "hinglish/7c5f826c": {
+  "sig": "dc772cbb",
+  "lang": "hinglish",
+  "expected": "कोई बात नहीं।",
+  "heard": "कुई बात नहीं।",
+  "score": 1,
+  "ok": true
+ },
+ "hinglish/14d2dbc2": {
+  "sig": "d9ed827e",
+  "lang": "hinglish",
+  "expected": "फिर से बोलिए।",
+  "heard": "फिर से बोलिये",
+  "score": 0.83,
+  "ok": true
+ },
+ "hinglish/8cf76bf0": {
+  "sig": "f91e8089",
+  "lang": "hinglish",
+  "expected": "नाम समझ नहीं आया।",
+  "heard": "नाम समझ नहीं आया।",
+  "score": 1,
+  "ok": true
+ },
+ "hinglish/89f33f6a": {
+  "sig": "91c7e6ff",
+  "lang": "hinglish",
+  "expected": "सिर्फ़ अपना नाम बोलिए।",
+  "heard": "सिर्फ अपना नाम बोलीए",
+  "score": 1,
+  "ok": true
+ },
+ "hinglish/19f9d861": {
+  "sig": "16f78f86",
+  "lang": "hinglish",
+  "expected": "तारीख़ समझ नहीं आई।",
+  "heard": "तारीक समझनी आई दिन महीना",
+  "score": 0.5,
+  "ok": false
+ },
+ "hinglish/df7374c5": {
+  "sig": "f54cc9e7",
+  "lang": "hinglish",
+  "expected": "दिन, महीना और साल बोलिए।",
+  "heard": "और साल बोलीयहै।",
+  "score": 0.42,
+  "ok": false
+ },
+ "hinglish/2e3eefa3": {
+  "sig": "e9544506",
+  "lang": "hinglish",
+  "expected": "मुझे दस अंक चाहिए।",
+  "heard": "मुझे दस अङ्क चाहिए।",
+  "score": 0.9,
+  "ok": true
+ },
+ "hinglish/1b3b18ce": {
+  "sig": "a864a9a9",
+  "lang": "hinglish",
+  "expected": "नंबर धीरे धीरे बोलिए।",
+  "heard": "नमबर धीरे धीरे बोलिये",
+  "score": 0.82,
+  "ok": true
+ },
+ "hinglish/b6cad598": {
+  "sig": "46985c95",
+  "lang": "hinglish",
+  "expected": "कहाँ जाना है?",
+  "heard": "कहा जाना है?",
+  "score": 1,
+  "ok": true
+ },
+ "hinglish/a07bdb24": {
+  "sig": "6bfc058b",
+  "lang": "hinglish",
+  "expected": "स्टेशन, मंदिर, मार्केट या हॉस्पिटल बोलिए।",
+  "heard": "स्टेशन, मंदिर, मार्केट या हॉस्पिटल बोलिए।",
+  "score": 1,
+  "ok": true
+ },
+ "hinglish/dfba55c2": {
+  "sig": "4442472b",
+  "lang": "hinglish",
+  "expected": "सब भर गया।",
+  "heard": "फिर से लिखिये",
+  "score": 0.17,
+  "ok": false
+ },
+ "hinglish/8318749d": {
+  "sig": "afcf4cb1",
+  "lang": "hinglish",
+  "expected": "फ़ॉर्म भेज दूँ?",
+  "heard": "सब भर गया।",
+  "score": 0,
+  "ok": false
+ },
+ "hinglish/aab514bc": {
+  "sig": "f335e2c7",
+  "lang": "hinglish",
+  "expected": "क्या आप पक्का बुक करना चाहते हैं?",
+  "heard": "क्या पक्का बुक करना चाहते हैं?",
+  "score": 0.88,
+  "ok": true
+ },
+ "hinglish/a9170032": {
+  "sig": "964c9b92",
+  "lang": "hinglish",
+  "expected": "मैं सुन रही हूँ।",
+  "heard": "मैं सुन रही हूँ",
+  "score": 1,
+  "ok": true
+ }
+}
