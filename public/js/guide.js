@@ -241,7 +241,8 @@
   }
 
   async function onListenError(r) {
-    log('sys', 'listen: ' + r.error);
+    const lv = r.peak != null ? ` (mic loudest ${r.peak.toFixed(3)}, room ${Number(r.noiseFloor || 0).toFixed(3)})` : '';
+    log('sys', 'listen: ' + r.error + lv + (r.detail ? ' · ' + r.detail : ''));
     setHeard('');
     switch (r.error) {
       case 'no-speech':

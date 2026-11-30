@@ -69,16 +69,19 @@
   // Watches the mic: noise floor from the first 300ms, then speech start and end.
   function monitor({ onLevel, onSpeechEnd, onNoSpeech, passive }) {
     const start = performance.now();
-    let floorSum = 0, floorN = 0, floor = 0, spoke = false, lastLoud = 0, aboveSince = 0, stopped = false;
+    let floorSum = 0, floorN = 0, floor = 0, peak = 0, spoke = false, lastLoud = 0, aboveSince = 0, stopped = false;
     function tick() {
       if (stopped) return;
       const now = performance.now();
       const lv = level();
+      if (lv > peak) peak = lv;
       if (onLevel) onLevel(lv);
       if (now - start < 300) {
         floorSum += lv; floorN++; floor = floorSum / floorN;
       } else {
-        const threshold = Math.max(floor * 2.5, 0.02);
+        // Cap the floor: if someone starts talking right away, the first 300ms is speech, not room noise.
+        // A low minimum lets quiet laptop mics still count as speech.
+        const threshold = Math.max(Math.min(floor, 0.03) * 2.5, 0.012);
         if (lv > threshold) {
           if (!aboveSince) aboveSince = now;
           if (!spoke && now - aboveSince > 120) spoke = true;
@@ -97,7 +100,7 @@
     requestAnimationFrame(tick);
     return {
       stop() { stopped = true; if (onLevel) onLevel(0); },
-      info() { return { noiseFloor: floor, spoke }; }
+      info() { return { noiseFloor: floor, peak, spoke }; }
     };
   }
 
@@ -129,7 +132,7 @@
         active = null;
         const info = mon.info();
         if (reason === 'cancel') return resolve({ error: 'cancelled' });
-        if (reason === 'silence') return resolve({ error: info.noiseFloor > NOISE ? 'noise' : 'no-speech', noiseFloor: info.noiseFloor });
+        if (reason === 'silence') return resolve({ error: info.noiseFloor > NOISE ? 'noise' : 'no-speech', noiseFloor: info.noiseFloor, peak: info.peak });
         if (opts.onPartial) opts.onPartial('…');
         const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
         const ctrl = new AbortController();
