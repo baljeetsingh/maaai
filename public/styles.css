@@ -268,26 +268,30 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 
 .bubble {
   --lv: 0;
-  position: absolute; z-index: 9; right: 18px; bottom: 70px;
-  height: 48px; min-width: 118px; padding: 0 16px 0 12px; border-radius: 999px; border: 0;
-  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  color: #fff; font-size: 17px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap;
-  background: linear-gradient(145deg, #8a63ff, var(--mom-dark));
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .22) inset, 0 6px 16px rgba(18, 13, 43, .45);
-  transition: background .2s, box-shadow .1s, bottom .25s;
+  position: absolute; z-index: 9; right: 16px; bottom: 70px;
+  height: 38px; min-width: 92px; padding: 0 13px 0 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  color: #fff; font-size: 15px; font-weight: 700; letter-spacing: -.1px; white-space: nowrap;
+  /* Frosted glass, like an iOS control: light, see-through, a thin bright edge. */
+  background: rgba(86, 49, 214, .55);
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 4px 14px rgba(18, 13, 43, .22);
+  transition: background .25s, box-shadow .15s, bottom .25s, transform .15s;
 }
-.bubble .mark { height: 22px; }
-.bubble .mark i { transition: height .08s; }
+.bubble .mark { height: 16px; gap: 2px; }
+.bubble .mark i { width: 3px; transition: height .08s; }
 .bubble .ai { color: var(--saffron-l); }
-.bubble .b-state { display: none; }
+.bubble .b-state { display: none; font-weight: 600; }
 .bubble .b-state::after { content: ""; }
-.bubble:hover { filter: brightness(1.08); }
-.bubble[data-state="idle"] { animation: breathe 2.6s ease-in-out infinite; }
-@keyframes breathe { 50% { box-shadow: 0 0 0 1px rgba(255, 255, 255, .22) inset, 0 0 0 7px rgba(123, 77, 255, .28), 0 6px 16px rgba(18, 13, 43, .45); } }
-/* listening: orange, live bars follow the mic level, says "Listening" */
+.bubble:hover { background: rgba(86, 49, 214, .7); }
+.bubble:active { transform: scale(.96); }
+.bubble[data-state="idle"] { animation: breathe 3s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 0 5px rgba(123, 77, 255, .16), 0 4px 14px rgba(18, 13, 43, .22); } }
+/* listening: a warm tint, live bars follow the mic level, says "Listening" */
 .bubble[data-state="listening"] {
-  background: linear-gradient(145deg, #ffa45f, #e0600f);
-  box-shadow: 0 0 0 calc(2px + var(--lv) * 10px) rgba(255, 138, 61, .35), 0 6px 16px rgba(18, 13, 43, .45);
+  background: rgba(240, 124, 27, .72);
+  box-shadow: 0 0 0 calc(2px + var(--lv) * 8px) rgba(255, 138, 61, .25), 0 4px 14px rgba(18, 13, 43, .22);
 }
 .bubble[data-state="listening"] .mark i { background: #fff; height: calc(30% + var(--lv) * 70%); }
 .bubble[data-state="listening"] .mark i:nth-child(2n) { height: calc(45% + var(--lv) * 55%); }
@@ -300,7 +304,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .bubble[data-state="speaking"] .mark i:nth-child(3) { animation-delay: -.3s; }
 .bubble[data-state="speaking"] .mark i:nth-child(4) { animation-delay: -.45s; }
 @keyframes bar { from { height: 30%; } to { height: 100%; } }
-.bubble[data-state="done"] { background: linear-gradient(145deg, #22c997, #10a678); }
+.bubble[data-state="done"] { background: rgba(16, 166, 120, .75); }
 .bubble[data-state="done"] .b-name { display: none; }
 .bubble[data-state="done"] .b-state { display: inline; }
 .bubble[data-state="done"] .b-state::after { content: "✓ Done"; }
