@@ -38,7 +38,12 @@
   const tr = (id, vars) => T.phrase(id, S.lang, vars);
   const task = () => (S.task ? T.TASKS[S.task] : null);
   const currentStep = () => (task() ? task().steps[S.i] : null);
-  const ctx = () => ({ place: S.place || Phone.place() });
+  const ctx = () => ({ place: S.place || Phone.place(), contact: S.contact || Phone.contact() });
+  // The name of the person a message goes to, in the reply language.
+  const contactName = () => {
+    const n = T.CONTACT_NAME[S.contact || Phone.contact() || 'rahul'];
+    return n[S.lang] || n.en;
+  };
   const targetOf = (step) => (typeof step.target === 'function' ? step.target(ctx()) : step.target);
   const backId = () => (Phone.find('app-back') ? 'app-back' : 'nav-back');
 
@@ -87,6 +92,7 @@
     stop: { en: ['✋ Stop', 'stop'], hinglish: ['✋ Ruko', 'ruko'], hi: ['✋ रुको', 'रुको'], gu: ['✋ રોકો', 'રોકો'] },
     pension: { en: ['🏛️ Pension form', 'I want to fill the pension form'], hinglish: ['🏛️ Pension form', 'Mujhe pension ka form bharna hai'], hi: ['🏛️ पेंशन फॉर्म', 'मुझे पेंशन का फॉर्म भरना है'], gu: ['🏛️ પેન્શન ફોર્મ', 'મારે પેન્શન ફોર્મ ભરવું છે'] },
     ride: { en: ['🛺 Ride to station', 'Book a ride to the station'], hinglish: ['🛺 Station jaana hai', 'Station ke liye gaadi book karni hai'], hi: ['🛺 स्टेशन जाना है', 'मुझे स्टेशन जाना है'], gu: ['🛺 સ્ટેશન જવું છે', 'મારે સ્ટેશન જવું છે'] },
+    chat: { en: ['💬 Message my son', 'Send a message to my son'], hinglish: ['💬 Beta ko message', 'Beta ko message bhejna hai'], hi: ['💬 बेटे को मैसेज', 'बेटे को मैसेज भेजना है'], gu: ['💬 દીકરાને મેસેજ', 'દીકરાને મેસેજ મોકલવો છે'] },
     font: { en: ['🔠 Bigger letters', 'Make the letters bigger'], hinglish: ['🔠 Bade akshar', 'Akshar bade karo'], hi: ['🔠 बड़े अक्षर', 'अक्षर बड़े करो'], gu: ['🔠 મોટા અક્ષર', 'અક્ષર મોટા કરો'] }
   };
   const PLACE_CHIP = {
@@ -98,6 +104,12 @@
     name: () => [['Kamla Patel', 'Mera naam Kamla Patel hai']],
     dob: () => [['10 March 1960', 'das March unnees sau saath'], ['10/03/1960', '10/03/1960']],
     phone: () => [['98765 43210', '98765 43210']],
+    msg: (lang) => [({
+      en: "I am fine, don't worry",
+      hinglish: 'Main theek hoon, chinta mat karo',
+      hi: 'मैं ठीक हूँ, चिंता मत करो',
+      gu: 'હું મજામાં છું, ચિંતા ના કરશો'
+    })[lang] || "I am fine, don't worry"].map((t) => [t, t]),
     place: (lang) => Object.keys(PLACE_CHIP).map((k) => {
       const t = PLACE_CHIP[k][lang] || PLACE_CHIP[k].en;
       return [t, t];
@@ -119,7 +131,7 @@
       items = [chip('where'), chip('again'), chip('slow'), chip('stop')];
       hint = 'While you tap';
     } else {
-      items = [chip('pension'), chip('ride'), chip('font')];
+      items = [chip('pension'), chip('ride'), chip('chat'), chip('font')];
       hint = 'Tap to say it';
     }
     const key = items.map((x) => x.join('=')).join('|');
@@ -365,7 +377,9 @@
     updateLang(text);
 
     if (P.isScam(text)) { clearTimers(); return sayId('scam'); }
-    const cmd = P.matchCommand(text);
+    // A spoken message ("Beta, tum kahan ho?") is not a command, unless it is only a word or two.
+    const saying = S.expect === 'field' && S.fieldStep && S.fieldStep.field === 'msg' && P.tokens(text).length > 2;
+    const cmd = saying ? null : P.matchCommand(text);
     if (cmd === 'stop') return stop();
     const level = P.confidenceLevel(r.confidence);
     if (level === 'verylow' && r.noiseFloor > Voice.NOISE) return onListenError({ error: 'noise' });
@@ -439,6 +453,7 @@
       const to = S.place ? T.PLACE_SPOKEN[S.place][S.lang] : '';
       return tr('confirm_ride', { to });
     }
+    if (S.task === 'chat') return tr('confirm_chat', { name: contactName() });
     return tr('confirm_' + S.task);
   }
 
@@ -452,6 +467,8 @@
     S.history = [];
     S.place = P.extractPlace(text);
     if (S.place) Phone.setPlace(S.place);
+    S.contact = S.task === 'chat' ? (P.extractContact(text) || 'rahul') : null;
+    if (S.contact) Phone.setContact(S.contact);
     // Clear, simple, no money: skip the confirm step.
     if (level === 'high' && S.task === 'font') return beginTask();
     const msg = level === 'low' ? tr('low_conf_readback', { t: text }) : confirmTaskText();
@@ -514,7 +531,7 @@
     hideCards();
     showPrivacy(false);
     setStep(0);
-    S.task = null; S.i = 0; S.fails = 0; S.fieldFails = 0; S.filled = {}; S.yn = null; S.fieldStep = null; S.tapped = null;
+    S.task = null; S.contact = null; S.i = 0; S.fails = 0; S.fieldFails = 0; S.filled = {}; S.yn = null; S.fieldStep = null; S.tapped = null;
   }
 
   async function beginTask() {
@@ -580,7 +597,9 @@
 
     if (step.kind === 'confirm') {
       const fare = (Phone.PLACES[S.place || Phone.place() || 'station'] || {}).fare;
-      return askYesNo(pre + ' ' + tr(step.confirm, { amount: fare }), () => pressFor(step, id), async () => {
+      const vars = { amount: fare, v: Phone.fields().msg, name: contactName() };
+      return askYesNo(pre + ' ' + tr(step.confirm, vars), () => pressFor(step, id), async () => {
+        if (step.redoOnNo) return redoField();
         clearHighlight();
         await sayId('not_sent');
         S.state = 'idle';
@@ -609,6 +628,19 @@
     }, 500);
   }
 
+  // "No, don't send that": clear the box and ask for the words again.
+  async function redoField() {
+    const t = task();
+    let j = S.i - 1;
+    while (j >= 0 && t.steps[j].kind !== 'fill') j--;
+    if (j < 0) return plan();
+    Phone.setField(t.steps[j].target, '');
+    S.filled[t.steps[j].field] = false;
+    S.i = j;
+    await sayId('retry_field');
+    return plan();
+  }
+
   async function askField(step, pre) {
     S.fieldStep = step;
     S.fieldFails = 0;
@@ -629,6 +661,7 @@
     if (field === 'name') { const v = P.extractName(text); return v && { value: v, spoken: v }; }
     if (field === 'dob') { const d = P.extractDate(text); return d && { value: d.display, spoken: P.spokenDate(d, S.lang) }; }
     if (field === 'phone') { const v = P.extractPhone(text); return v && { value: v, spoken: v.split('').join(' ') }; }
+    if (field === 'msg') { const v = P.extractMessage(text); return v && { value: v, spoken: v }; }
     if (field === 'place') {
       const p = P.extractPlace(text);
       if (!p) return null;
@@ -658,11 +691,12 @@
       return listen('field');
     }
     Phone.setField(step.target, got.value);
-    if (step.field === 'place') {
-      S.filled.place = true;
+    // The place needs no read back, and the message is read back by the Send step.
+    if (step.field === 'place' || step.field === 'msg') {
+      S.filled[step.field] = true;
       S.fieldStep = null;
       S.i++;
-      await sayId('good');
+      if (step.field === 'place') await sayId('good');
       return plan();
     }
     return askYesNo(tr('readback_' + step.field, { v: got.spoken }), async () => {
@@ -706,7 +740,7 @@
     bump('tasks');
     bump('calls');
     confetti();
-    await sayId(t.done);
+    await sayId(t.done, { name: contactName() });
     setTimeout(() => { if (S.state === 'done') { S.state = 'idle'; setBubble('idle'); } }, 2500);
   }
 
@@ -726,6 +760,7 @@
     if (field === 'dob') return !!P.extractDate(value);
     if (field === 'phone') return !!P.extractPhone(value);
     if (field === 'place') return value.trim().length >= 2;
+    if (field === 'msg') return value.trim().length >= 1;
     return false;
   }
 

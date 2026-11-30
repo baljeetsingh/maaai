@@ -66,9 +66,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .top .seg-glass button:not(.on):hover { background: rgba(255, 255, 255, .1); }
 
 .stage {
-  --ph: clamp(620px, calc(100vh - 110px), 820px);   /* phone height: fits the window */
-  display: grid; grid-template-columns: minmax(280px, 1fr) auto minmax(300px, 1fr);
-  gap: 28px; align-items: start; padding: 14px 28px 28px; max-width: 1480px; margin: 0 auto;
+  --ph: clamp(720px, calc(100vh - 92px), 980px);   /* phone height: big like a real phone, as tall as the window allows */
+  display: grid; grid-template-columns: minmax(260px, 1fr) auto minmax(280px, 1fr);
+  gap: 24px; align-items: start; padding: 8px 24px 14px; max-width: 1480px; margin: 0 auto;
 }
 
 /* ---------- phone ---------- */
@@ -78,15 +78,41 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   background: radial-gradient(closest-side, rgba(123, 77, 255, .55), transparent); filter: blur(30px);
 }
 .phone {
-  position: relative; z-index: 1; width: calc(var(--ph) * .49); min-width: 330px; height: var(--ph); max-width: calc(100vw - 32px);
-  background: #f6f4fb; color: var(--ink); border-radius: 50px; border: 12px solid #0b0819;
+  position: relative; z-index: 1; width: calc(var(--ph) * .5); min-width: 360px; height: var(--ph); max-width: calc(100vw - 32px);
+  background: #f6f4fb; color: var(--ink); border-radius: 54px; border: 10px solid #0b0819;
   overflow: hidden; display: flex; flex-direction: column;
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .14), 0 40px 90px rgba(5, 2, 20, .6);
 }
-.statusbar { display: flex; justify-content: space-between; padding: 10px 24px 6px; font-size: 13px; font-weight: 700; background: #fff; }
+.statusbar {
+  position: relative; display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 26px 8px 30px; min-height: 44px; font-size: 15px; font-weight: 700; background: #fff; font-variant-numeric: tabular-nums;
+}
+/* Dynamic island: the black pill at the top of modern phones. */
+.statusbar::after {
+  content: ""; position: absolute; top: 9px; left: 50%; width: 96px; height: 28px; margin-left: -48px;
+  border-radius: 20px; background: #0b0819;
+}
+.sb-icons { display: inline-flex; align-items: center; gap: 6px; }
+.sb-icons svg { display: block; }
+.sb-batt { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+/* On the home screen the status bar sits on the wallpaper, like a real phone. */
+.phone.on-home .statusbar { background: #2a1d66; color: #fff; }
 .screen { --fs: 1; flex: 1; overflow-y: auto; font-size: calc(16px * var(--fs)); background: #f6f4fb; scroll-behavior: smooth; }
-.navbar { display: flex; justify-content: space-around; padding: 4px 0 8px; background: #fff; border-top: 1px solid var(--line); }
-.navbar button { background: none; border: 0; font-size: 18px; color: #5b5670; padding: 6px 20px; min-height: 44px; min-width: 56px; border-radius: 12px; }
+.navbar { position: relative; display: flex; justify-content: space-around; padding: 0 0 14px; background: #fff; }
+.navbar button { background: none; border: 0; font-size: 15px; color: #8a849c; padding: 4px 20px; min-height: 40px; min-width: 56px; border-radius: 12px; }
+/* Home indicator: the thin bar at the bottom of a gesture phone. */
+.navbar::after { content: ""; position: absolute; bottom: 6px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 9px; background: #1b1733; opacity: .85; pointer-events: none; }
+.phone.on-home .navbar { background: #120d2b; }
+.phone.on-home .navbar button { color: rgba(255, 255, 255, .6); }
+.phone.on-home .navbar::after { background: #fff; }
+/* Apps zoom open from their icon. */
+.screen.app-open > * { animation: appOpen .26s cubic-bezier(.2, .8, .2, 1); transform-origin: var(--ox, 50%) var(--oy, 30%); }
+@keyframes appOpen { from { transform: scale(.25); opacity: 0; border-radius: 40px; } }
+/* Tap ripple */
+.tap-ripple { position: absolute; z-index: 5; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: rgba(86, 49, 214, .35); pointer-events: none; animation: tapRipple .45s ease-out forwards; }
+@keyframes tapRipple { to { transform: scale(7); opacity: 0; } }
+.pref-no-motion .screen.app-open > *, .pref-no-motion .tap-ripple { animation: none; }
+.pref-no-motion .tap-ripple { display: none; }
 .navbar button:hover { background: var(--lav); }
 .navbar .home-btn { font-size: 22px; }
 
@@ -104,6 +130,21 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .sms-title { margin-top: 6px; font-size: 16px; font-weight: 700; }
 .sms-body { font-size: 16px; line-height: 1.35; }
 @keyframes drop { from { transform: translateY(-110%); opacity: 0; } }
+
+/* chat app */
+.chats .chat-row { display: flex; align-items: center; gap: 12px; text-align: left; }
+.avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; flex: none; }
+.chat-meta { display: flex; flex-direction: column; min-width: 0; }
+.chat-meta small { color: var(--muted); font-weight: 500; font-size: calc(14px * var(--fs)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.thread { display: flex; flex-direction: column; gap: 8px; padding: 16px 14px; min-height: 240px; background: #efeae2; }
+.msg { max-width: 78%; padding: 9px 12px; border-radius: 16px; font-size: calc(16px * var(--fs)); line-height: 1.35; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); }
+.msg.in { align-self: flex-start; background: #fff; border-top-left-radius: 4px; }
+.msg.out { align-self: flex-end; background: #d9fdd3; border-top-right-radius: 4px; animation: drop .3s ease-out; }
+.msg.typing { animation: drop .3s ease-out .9s both; }
+.ticks { margin-left: 8px; color: #34b7f1; font-size: 12px; font-weight: 700; }
+.composer { display: flex; gap: 8px; align-items: center; padding: 10px 12px; background: #f6f4fb; }
+.composer .input { flex: 1; margin: 0; border-radius: 22px; }
+.send { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #25a35a; color: #fff; font-size: 20px; }
 
 /* home */
 .home {

@@ -209,6 +209,10 @@
       'जाना', 'चलो', 'गाड़ी', 'गाड़ी', 'गाडी', 'टैक्सी', 'ऑटो', 'कैब', 'राइड', 'स्टेशन', 'मंदिर', 'बाजार', 'बाज़ार',
       'अस्पताल', 'बुक', 'रिक्शा', 'पहुंचा', 'पहुँचा', 'छोड़',
       'ગાડી', 'રિક્ષા', 'રીક્ષા', 'ટેક્સી', 'સ્ટેશન', 'મંદિર', 'બજાર', 'હોસ્પિટલ', 'દવાખાન', 'જવું', 'જવુ', 'જાવું', 'બુક', 'પહોંચ'],
+    chat: ['message', 'messages', 'msg', 'massage', 'whatsapp', 'chat', 'bhejo', 'bhejna', 'bhej do', 'likh do',
+      'beta', 'bete', 'beti', 'son', 'daughter', 'family', 'sandesh', 'rahul', 'priya', 'didi', 'batana', 'bata do',
+      'मैसेज', 'मेसेज', 'संदेश', 'भेजो', 'भेजना', 'भेज दो', 'बेटा', 'बेटे', 'बेटी', 'राहुल', 'प्रिया',
+      'મેસેજ', 'સંદેશ', 'મોકલ', 'દીકરો', 'દીકરા', 'દીકરી', 'રાહુલ', 'પ્રિયા'],
     font: ['font', 'letters', 'letter', 'text', 'akshar', 'bada', 'bade', 'badi', 'mota', 'size', 'bigger',
       'zoom', 'padh', 'dikhta', 'dikhai', 'chhote', 'chhota', 'larger', 'large', 'enlarge', 'magnify',
       'likhai', 'chashma', 'nazar', 'aankh', 'aankhen',
@@ -595,6 +599,40 @@
       .join(' ');
   }
 
+  const CONTACTS = {
+    rahul: ['rahul', 'beta', 'bete', 'son', 'राहुल', 'बेटा', 'बेटे', 'રાહુલ', 'દીકરો', 'દીકરા'],
+    priya: ['priya', 'beti', 'daughter', 'प्रिया', 'बेटी', 'પ્રિયા', 'દીકરી'],
+    sunita: ['sunita', 'didi', 'sister', 'सुनीता', 'दीदी', 'સુનીતા', 'દીદી', 'બહેન']
+  };
+
+  /**
+   * Who the message is for: "beta ko message bhejo" gives 'rahul'.
+   * @param {string} text
+   * @returns {null|'rahul'|'priya'|'sunita'}
+   */
+  function extractContact(text) {
+    for (const key of Object.keys(CONTACTS)) {
+      if (hasAny(text, CONTACTS[key])) return key;
+    }
+    return null;
+  }
+
+  // Words people put before the message itself: "likho ki", "message bhejo ki", "write".
+  const MSG_LEAD = /^(?:(?:haan|ok|okay|ji|ye|yeh|ki|that|please|write|likho|likhiye|likh do|bolo|boliye|message|msg|bhejo|send)\s+)*/i;
+
+  /**
+   * The message to send, cleaned up: no lead words, first letter capital, at most 140 letters.
+   * Hindi and Gujarati text stays as it is.
+   * @param {string} text
+   * @returns {string} '' when nothing is left
+   */
+  function extractMessage(text) {
+    let t = String(text || '').replace(/\s+/g, ' ').trim().replace(MSG_LEAD, '').trim();
+    t = t.replace(/^["'“”‘’]+|["'“”‘’]+$/g, '').trim().slice(0, 140);
+    if (!t || !/[\p{L}\p{N}]/u.test(t)) return '';
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
   const PLACES = {
     station: ['station', 'railway', 'stesan', 'स्टेशन', 'रेलवे', 'સ્ટેશન', 'રેલવે'],
     mandir: ['mandir', 'temple', 'मंदिर', 'મંદિર'],
@@ -695,7 +733,7 @@
 
   const api = {
     normalize, tokens, hasAny, detectLang, matchIntent, matchCommand, isScam, yesNo,
-    extractPhone, extractDate, spokenDate, extractName, extractPlace, confidenceLevel, numberList,
+    extractPhone, extractDate, spokenDate, extractName, extractPlace, extractContact, extractMessage, confidenceLevel, numberList,
     checkPhone, checkDob, ageOn, reasonText, REASONS, stripFillers, squash, editDistance, soundKey, fuzzyWord
   };
 

@@ -292,3 +292,28 @@ test('Gujarati: commands, tasks, places and digits', () => {
   assert.equal(P.extractPlace('મંદિર જવું છે'), 'mandir');
   assert.equal(P.extractPhone('૯૮૭૬૫ ૪૩૨૧૦'), '9876543210');
 });
+
+test('chat: the task and who it is for, in every language', () => {
+  assert.equal(P.matchIntent('Beta ko message bhejo').task, 'chat');
+  assert.equal(P.matchIntent('Send a message to my son').task, 'chat');
+  assert.equal(P.matchIntent('मेरे बेटे को मैसेज भेजो').task, 'chat');
+  assert.equal(P.matchIntent('દીકરાને મેસેજ મોકલો').task, 'chat');
+  assert.equal(P.extractContact('beta ko message bhejo'), 'rahul');
+  assert.equal(P.extractContact('Priya ko batana hai'), 'priya');
+  assert.equal(P.extractContact('દીકરીને મેસેજ'), 'priya');
+  assert.equal(P.extractContact('message bhejna hai'), null);
+  // The other tasks still win their own words.
+  assert.equal(P.matchIntent('Mujhe pension ka form bharna hai').task, 'pension');
+  assert.equal(P.matchIntent('Station ke liye gaadi book karni hai').task, 'ride');
+  assert.equal(P.matchIntent('Make the letters bigger').task, 'font');
+});
+
+test('chat: the message is cleaned, not changed', () => {
+  assert.equal(P.extractMessage('main theek hoon'), 'Main theek hoon');
+  assert.equal(P.extractMessage('likho ki main theek hoon, khana kha liya'), 'Main theek hoon, khana kha liya');
+  assert.equal(P.extractMessage('haan ok write I am fine'), 'I am fine');
+  assert.equal(P.extractMessage('મજામાં છું'), 'મજામાં છું');
+  assert.equal(P.extractMessage('मैं ठीक हूँ'), 'मैं ठीक हूँ');
+  assert.equal(P.extractMessage('  ?! '), '');
+  assert.equal(P.extractMessage('a'.repeat(200)).length, 140);
+});

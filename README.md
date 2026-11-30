@@ -125,13 +125,15 @@ Then open http://localhost:3100/maaai
 
 ## What to try
 
-The demo phone has three apps. Tap the **MAAai** button, then speak. The ⚙️ Settings button turns dimming, motion, confetti, auto listen, spoken replies and the side panel on or off.
+The demo phone has four working apps, a live clock and apps that open like a real phone. Tap the **MAAai** button, then speak. The ⚙️ Settings button turns dimming, motion, confetti, auto listen, spoken replies and the side panel on or off.
 
 | Say this | What happens |
 |---|---|
 | "Mujhe pension ka form bharna hai" | **Main flow.** Confirm, open Pension Seva, then speak your name, date of birth and phone number. MAAai fills each box and reads it back. You type the OTP yourself. MAAai sends the form after a clear "haan". |
 | "मुझे पेंशन का फॉर्म भरना है" | Same flow, all replies in Hindi. |
 | "Station ke liye gaadi book karni hai" | Ride booking. MAAai fills in the place, reads out the fare and waits for a clear yes before booking. |
+| "Beta ko message bhejna hai" | Message family. Opens Chat, picks Rahul, then you **speak the message** and MAAai types it. It reads it back and sends only after a clear yes. Say "nahin" to say it again. |
+| "દીકરાને મેસેજ મોકલવો છે" | Same flow, all replies in Gujarati. Pick ગુજરાતી at the top. |
 | "Make the letters bigger" | Guides through Settings, Display, Font size. No confirm step because the request is clear and has no money in it. |
 
 No mic? The side panel has lines you can tap to "say", and a box to type in.
