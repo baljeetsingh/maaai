@@ -23,54 +23,59 @@
 
   <main class="stage">
     <aside class="panel panel-left">
-     <section class="pcard">
-      <h2>Say it. <span class="hl">MAAai shows the way.</span></h2>
-      <ol class="howto">
-        <li>Tap the purple <b>M</b> on the phone.</li>
-        <li>Say what you want, in your own words.</li>
-        <li>Follow the orange circle. Answer by voice.</li>
-      </ol>
-      <p class="note" id="mode-note"></p>
-      <label class="lang-row" id="lang-row">I will speak in
-        <select id="lang-select">
+     <section class="pcard intro">
+      <h2>Say it.<span class="hl">MAAai shows the way.</span></h2>
+      <p class="sub">Tap the purple <b>M</b> and speak, or pick a task.</p>
+      <div class="status-row"><span class="dot" id="mode-dot"></span><span id="mode-note"></span></div>
+      <div class="lang-row" id="lang-row">
+        <span>I speak</span>
+        <div class="seg" role="radiogroup" aria-label="Speech language">
+          <button type="button" class="on" data-lang="en-IN" role="radio" aria-checked="true">English · Hinglish</button>
+          <button type="button" data-lang="hi-IN" role="radio" aria-checked="false">हिन्दी</button>
+        </div>
+        <select id="lang-select" hidden>
           <option value="en-IN">English / Hinglish (India)</option>
           <option value="hi-IN">हिन्दी (Hindi)</option>
         </select>
-      </label>
+      </div>
+     </section>
+
+     <section class="pcard">
+      <h3>Start a task</h3>
+      <div class="task-tiles">
+        <button class="tt" data-say="Mujhe pension ka form bharna hai"><span class="tt-i" style="background:#fff0e4">🏛️</span><span><b>Fill a pension form</b><small>"Mujhe pension ka form bharna hai"</small></span></button>
+        <button class="tt" data-say="Station ke liye gaadi book karni hai"><span class="tt-i" style="background:#efe9ff">🛺</span><span><b>Book a ride</b><small>"Station ke liye gaadi book karni hai"</small></span></button>
+        <button class="tt" data-say="Make the letters bigger"><span class="tt-i" style="background:#e3f8f1">🔠</span><span><b>Make letters bigger</b><small>"Make the letters bigger"</small></span></button>
+      </div>
+     </section>
+
+     <section class="pcard">
+      <div class="h-row"><h3>Quick replies</h3><span class="hint" id="quick-hint">Tap to say it</span></div>
+      <div class="say-chips" id="quick"></div>
+      <form class="panel-form" id="panel-form">
+        <input id="panel-input" placeholder="Type anything…" autocomplete="off" aria-label="Type a line">
+        <button type="submit" aria-label="Say it">↑</button>
+      </form>
+      <details class="more">
+        <summary>Try a tricky one</summary>
+        <div class="say-chips">
+          <button data-say="मुझे पेंशन का फॉर्म भरना है">हिन्दी में पेंशन</button>
+          <button data-say="hmm blah">Mumble</button>
+          <button data-say="Someone on the phone is asking for my OTP">Someone wants my OTP</button>
+          <button data-say="kahan hai">Kahan hai?</button>
+          <button data-say="ruko">Ruko</button>
+        </div>
+      </details>
      </section>
 
      <section class="pcard">
       <h3>Done with no help, this visit</h3>
       <div class="stats">
-        <div class="stat"><b id="stat-tasks">0</b><span>tasks finished</span></div>
+        <div class="stat"><b id="stat-tasks">0</b><span>tasks</span></div>
         <div class="stat"><b id="stat-spoken">0</b><span>spoken answers</span></div>
         <div class="stat"><b id="stat-calls">0</b><span>family calls saved</span></div>
       </div>
      </section>
-
-     <section class="pcard">
-      <h3>No mic? Tap a line to say it</h3>
-      <div class="say-chips">
-        <button data-say="Mujhe pension ka form bharna hai">Mujhe pension ka form bharna hai</button>
-        <button data-say="मुझे पेंशन का फॉर्म भरना है">मुझे पेंशन का फॉर्म भरना है</button>
-        <button data-say="Station ke liye gaadi book karni hai">Station ke liye gaadi book karni hai</button>
-        <button data-say="Make the letters bigger">Make the letters bigger</button>
-        <button data-say="Mera naam Kamla Patel hai">Mera naam Kamla Patel hai</button>
-        <button data-say="das March unnees sau saath">das March unnees sau saath</button>
-        <button data-say="nau aath saat chhe paanch chaar teen do ek shunya">nau aath saat chhe…</button>
-        <button data-say="haan">haan</button>
-        <button data-say="nahin">nahin</button>
-        <button data-say="kahan hai">kahan hai?</button>
-        <button data-say="ruko">ruko</button>
-        <button data-say="hmm blah">(mumble)</button>
-        <button data-say="Someone on the phone is asking for my OTP">Someone is asking for my OTP</button>
-      </div>
-      <form class="panel-form" id="panel-form">
-        <input id="panel-input" placeholder="Or type anything…" autocomplete="off" aria-label="Type a line">
-        <button type="submit">Say</button>
-      </form>
-     </section>
-
     </aside>
 
     <section class="phone-wrap" aria-label="Demo phone">
@@ -114,17 +119,20 @@
 
 
     <aside class="panel panel-right">
-     <section class="pcard">
-      <h3>What MAAai sees on screen</h3>
-      <p class="tree-note">The accessibility tree: every button and box, with its role, label and position. On a real Android phone this comes from the AccessibilityService. Secret fields like the OTP are marked and their values are never sent.</p>
-      <div class="tree-count" id="tree-count"></div>
-      <ul class="tree" id="tree"></ul>
-      <details class="tree-json-wrap"><summary>What the AI model would receive (JSON)</summary><pre id="tree-json"></pre></details>
-     </section>
-
-     <section class="pcard">
-      <h3>What MAAai heard and said</h3>
-      <ul class="log" id="log"></ul>
+     <section class="pcard tabs-card">
+      <div class="seg seg-wide" role="tablist">
+        <button type="button" class="on" role="tab" data-tab="chat" aria-selected="true">💬 Conversation</button>
+        <button type="button" role="tab" data-tab="screen" aria-selected="false">🧭 What MAAai sees</button>
+      </div>
+      <div class="tab" id="tab-chat">
+        <ul class="log" id="log"></ul>
+      </div>
+      <div class="tab" id="tab-screen" hidden>
+        <p class="tree-note">Like Android's accessibility service, MAAai reads every button and box: its role, label and position. Secret fields like the OTP are marked, and their values are never sent.</p>
+        <div class="tree-count" id="tree-count"></div>
+        <ul class="tree" id="tree"></ul>
+        <details class="tree-json-wrap"><summary>What an AI model would receive (JSON)</summary><pre id="tree-json"></pre></details>
+      </div>
      </section>
     </aside>
   </main>

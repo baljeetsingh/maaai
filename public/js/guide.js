@@ -66,6 +66,45 @@
   function setBubble(state) {
     $('bubble').dataset.state = state;
     $('caption').classList.toggle('listening', state === 'listening');
+    updateQuick();
+  }
+
+  // Quick replies: only the few answers that make sense right now (like smart replies).
+  const FIELD_REPLIES = {
+    name: [['Kamla Patel', 'Mera naam Kamla Patel hai']],
+    dob: [['10 March 1960', 'das March unnees sau saath'], ['10/03/1960', '10/03/1960']],
+    phone: [['98765 43210', 'nau aath saat chhe paanch chaar teen do ek shunya']],
+    place: [['Railway station', 'railway station'], ['Mandir', 'mandir'], ['Market', 'market']]
+  };
+  let quickKey = '';
+  function updateQuick() {
+    const box = $('quick');
+    if (!box) return;
+    let items, hint;
+    if (S.yn) {
+      items = [['✅ Haan', 'haan'], ['❌ Nahin', 'nahin'], ['🔁 Phir se boliye', 'phir se boliye']];
+      hint = 'MAAai is asking yes or no';
+    } else if (S.fieldStep && FIELD_REPLIES[S.fieldStep.field]) {
+      items = FIELD_REPLIES[S.fieldStep.field].concat([['🔁 Phir se', 'phir se boliye']]);
+      hint = 'Say your answer';
+    } else if (S.state === 'guiding') {
+      items = [['👀 Kahan hai?', 'kahan hai'], ['🔁 Phir se', 'phir se boliye'], ['🐢 Dheere', 'dheere boliye'], ['✋ Ruko', 'ruko']];
+      hint = 'While you tap';
+    } else {
+      items = [['🏛️ Pension form', 'Mujhe pension ka form bharna hai'], ['🛺 Ride to station', 'Station ke liye gaadi book karni hai'], ['🔠 Bigger letters', 'Make the letters bigger']];
+      hint = 'Tap to say it';
+    }
+    const key = items.map((x) => x[1]).join('|');
+    if (key === quickKey) return;
+    quickKey = key;
+    $('quick-hint').textContent = hint;
+    box.innerHTML = '';
+    items.forEach(([label, say]) => {
+      const b = document.createElement('button');
+      b.dataset.say = say;
+      b.textContent = label;
+      box.appendChild(b);
+    });
   }
 
   // Session score: shows how much MAAai did with no human help.
@@ -213,8 +252,9 @@
       (bits.length ? ` <small>${bits.join(' · ')}</small>` : '');
     li.querySelector('span').textContent = text;
     const list = $('log');
-    list.prepend(li);
-    while (list.children.length > 60) list.lastChild.remove();
+    list.appendChild(li);   // chat order: newest at the bottom
+    while (list.children.length > 60) list.firstChild.remove();
+    list.scrollTop = list.scrollHeight;
   }
 
   /* ---------- speaking and listening ---------- */
@@ -735,6 +775,7 @@
       note.textContent = 'This browser has no speech input. Open in Chrome, or type below.';
     }
     $('lang-row').hidden = mode !== 'browser';
+    $('mode-dot').className = 'dot dot-' + mode;
     note.textContent += Voice.natural() ? ' Replies use a natural OpenAI voice.' : ' Replies use the device voice.';
   }
 
@@ -772,7 +813,26 @@
       $('panel-input').value = '';
       sendText(v);
     });
-    document.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => sendText(b.dataset.say)));
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-say]');
+      if (b) { sendText(b.dataset.say); return; }
+      const seg = e.target.closest('.seg button');
+      if (!seg) return;
+      seg.parentElement.querySelectorAll('button').forEach((x) => {
+        const on = x === seg;
+        x.classList.toggle('on', on);
+        x.setAttribute(x.dataset.tab ? 'aria-selected' : 'aria-checked', on);
+      });
+      if (seg.dataset.lang) {
+        $('lang-select').value = seg.dataset.lang;
+        $('lang-select').dispatchEvent(new Event('change'));
+      }
+      if (seg.dataset.tab) {
+        $('tab-chat').hidden = seg.dataset.tab !== 'chat';
+        $('tab-screen').hidden = seg.dataset.tab !== 'screen';
+      }
+    });
+    updateQuick();
 
     // Keep the bubble just above the caption card so it never covers Yes / No.
     const placeBubble = () => {
