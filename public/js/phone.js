@@ -280,7 +280,13 @@
   function showSms(text) {
     const sms = document.getElementById('sms');
     if (!sms) return;
-    sms.textContent = '💬 ' + text;
+    // Looks like a real notification banner. Tap it to close.
+    const cut = text.indexOf(': ');
+    sms.innerHTML = '<div class="sms-head"><span class="sms-app" aria-hidden="true">💬</span>Messages<span class="sms-time">now</span></div>' +
+      '<div class="sms-title"></div><div class="sms-body"></div>';
+    sms.querySelector('.sms-title').textContent = cut > 0 ? text.slice(0, cut) : 'Message';
+    sms.querySelector('.sms-body').textContent = cut > 0 ? text.slice(cut + 2) : text;
+    sms.onclick = () => { sms.hidden = true; };
     sms.hidden = false;
     clearTimeout(showSms.t);
     showSms.t = setTimeout(() => { sms.hidden = true; }, 15000);

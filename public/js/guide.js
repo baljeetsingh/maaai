@@ -165,10 +165,14 @@
   function labels() {
     $('btn-yes').textContent = tr('btn_yes');
     $('btn-no').textContent = tr('btn_no');
-    $('act-repeat').textContent = '🔁 ' + tr('btn_repeat');
-    $('act-where').textContent = '👀 ' + tr('btn_where');
-    $('act-stop').textContent = '✋ ' + tr('btn_stop');
-    $('act-type').textContent = '⌨️ ' + tr('btn_type');
+    // Icon on top, word below. The icon is hidden from screen readers.
+    [['act-repeat', '🔁', 'btn_repeat'], ['act-where', '👀', 'btn_where'], ['act-stop', '✋', 'btn_stop'], ['act-type', '⌨️', 'btn_type']]
+      .forEach(([id, icon, key]) => {
+        const b = $(id);
+        b.innerHTML = '<span class="ic" aria-hidden="true"></span><span></span>';
+        b.firstChild.textContent = icon;
+        b.lastChild.textContent = tr(key);
+      });
   }
 
   // Place the ring exactly on the target. The ring lives inside the phone frame, so we
@@ -194,7 +198,8 @@
   function fitTarget(el) {
     const screen = $('screen');
     const cap = $('caption');
-    screen.style.scrollPaddingBottom = (cap.hidden ? 20 : cap.offsetHeight + 20) + 'px';
+    const pill = $('privacy').hidden ? 0 : 48;   // the privacy pill sits just above the sheet
+    screen.style.scrollPaddingBottom = (cap.hidden ? 20 : cap.offsetHeight + 20 + pill) + 'px';
     screen.style.paddingBottom = (cap.hidden ? 0 : cap.offsetHeight) + 'px';
     el.scrollIntoView({ block: 'nearest' });
   }
@@ -853,12 +858,15 @@
     const placeBubble = () => {
       const cap = $('caption');
       const b = $('bubble');
-      b.style.bottom = (cap.hidden ? 70 : 58 + cap.offsetHeight - 7 - b.offsetHeight) + 'px';
+      const inner = b.offsetParent.clientHeight;
+      b.style.bottom = (cap.hidden ? 70 : inner - cap.offsetTop - 8 - b.offsetHeight) + 'px';
+      $('privacy').style.bottom = (cap.hidden ? 70 : inner - cap.offsetTop + 8) + 'px';
       const el = S.ringId && Phone.find(S.ringId);
       if (el) fitTarget(el);
     };
     if (window.ResizeObserver) new ResizeObserver(placeBubble).observe($('caption'));
     new MutationObserver(placeBubble).observe($('caption'), { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(placeBubble).observe($('privacy'), { attributes: true, attributeFilter: ['hidden'] });
 
     Phone.on(refreshTree);
     renderTree();
