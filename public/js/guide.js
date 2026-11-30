@@ -317,9 +317,14 @@
     return handle(r);
   }
 
+  // Speech recognition code -> reply language.
+  const REC_LANG = { 'en-IN': 'en', 'hi-IN': 'hi', 'gu-IN': 'gu' };
+
   // Names, dates and numbers say little about the language, so only requests and
   // commands (or Hindi script) switch the reply language.
   function updateLang(text) {
+    // Gujarati was picked by hand, and the parser cannot spot Gujarati yet: keep it.
+    if (S.lang === 'gu' && Voice.recLang && Voice.recLang() === 'gu-IN') { labels(); return; }
     const lang = P.detectLang(text);
     const freeSpeech = S.expect === 'task' || S.expect === 'command';
     if (lang === 'hi' || (freeSpeech && P.tokens(text).length >= 3)) S.lang = lang;
@@ -809,7 +814,7 @@
 
     $('lang-select').addEventListener('change', (e) => {
       Voice.setRecLang(e.target.value);
-      S.lang = e.target.value === 'hi-IN' ? 'hi' : 'en';
+      S.lang = REC_LANG[e.target.value] || 'en';
       labels();
     });
 

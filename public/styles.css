@@ -13,7 +13,7 @@
 html { background: var(--night); }
 body {
   margin: 0; min-height: 100vh; color: #fff;
-  font-family: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  font-family: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", sans-serif;
   background:
     radial-gradient(900px 600px at 80% -10%, rgba(123, 77, 255, .45), transparent 60%),
     radial-gradient(700px 500px at 0% 100%, rgba(255, 138, 61, .16), transparent 60%),
@@ -320,7 +320,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .stat span { font-size: 13px; color: var(--muted); }
 
 /* segmented control (Apple style) */
-.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.lang-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .seg { display: inline-flex; background: #efecf5; border-radius: 12px; padding: 3px; gap: 2px; }
 .seg button { border: 0; background: transparent; border-radius: 9px; padding: 7px 12px; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--muted); transition: background .2s, color .2s, box-shadow .2s; }
 .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(27, 23, 51, .15); }
