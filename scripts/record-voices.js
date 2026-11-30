@@ -132,11 +132,16 @@ function cutPoints(silences, n, duration, lengths) {
 }
 
 // Each clip should be about as long as its text. A clip far too short or long means a bad cut.
+// Every line costs a little time on top of its letters (a breath, the pause), so short lines
+// like "Okay." are not judged too strictly.
+const LINE_OVERHEAD = 0.3;
+
 function cutsLookRight(parts, lengths) {
   const total = parts.reduce((n, [a, b]) => n + (b - a), 0);
   const chars = lengths.reduce((n, c) => n + c, 0);
+  const perChar = Math.max(total - LINE_OVERHEAD * parts.length, 0.1) / chars;
   return parts.every(([a, b], i) => {
-    const want = (total * lengths[i]) / chars;
+    const want = LINE_OVERHEAD + perChar * lengths[i];
     const ratio = (b - a) / want;
     return ratio > 0.55 && ratio < 1.7;
   });
@@ -147,11 +152,11 @@ function cutsLookRight(parts, lengths) {
 // rows: [{ key, seconds, chars }] in recording order. Returns the keys to drop.
 function suspectClips(rows) {
   if (!rows.length) return [];
-  const rates = rows.map((r) => r.seconds / r.chars).sort((a, b) => a - b);
+  const rates = rows.map((r) => Math.max(r.seconds - LINE_OVERHEAD, 0.05) / r.chars).sort((a, b) => a - b);
   const median = rates[rates.length >> 1];
   const drop = new Set();
   rows.forEach((r, i) => {
-    const ratio = r.seconds / r.chars / median;
+    const ratio = r.seconds / (LINE_OVERHEAD + median * r.chars);
     if (ratio < 0.55 || ratio > 1.7) [i - 1, i, i + 1].forEach((j) => { if (rows[j]) drop.add(rows[j].key); });
   });
   return [...drop];
