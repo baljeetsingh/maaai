@@ -68,3 +68,21 @@ test('vercel transcribe function says key not set', async () => {
   assert.equal(status, 503);
   assert.equal(body.error, 'key not set');
 });
+
+test('netlify config function reports key not set', async () => {
+  delete process.env.OPENAI_API_KEY;
+  const { default: fn, config } = await import('../netlify/functions/config.mjs');
+  assert.equal(config.path, '/api/config');
+  const res = await fn();
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).whisper, false);
+});
+
+test('netlify transcribe function says key not set', async () => {
+  delete process.env.OPENAI_API_KEY;
+  const { default: fn, config } = await import('../netlify/functions/transcribe.mjs');
+  assert.equal(config.path, '/api/transcribe');
+  const res = await fn(new Request('http://x/api/transcribe', { method: 'POST', body: 'x' }));
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).error, 'key not set');
+});

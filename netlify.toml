@@ -1,0 +1,6 @@
+# Netlify: serve public/ as a static site. No build step.
+# The two functions in netlify/functions answer /api/config and /api/transcribe.
+[build]
+  publish = "public"
+  command = ""
+  functions = "netlify/functions"

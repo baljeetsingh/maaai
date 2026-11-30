@@ -40,7 +40,15 @@ npm install
 npm start
 ```
 
-## Live hosting (Vercel)
+## Live hosting (Netlify or Vercel)
+
+### Netlify
+
+- `netlify.toml` serves `public/` as a static site. There is no build step.
+- `netlify/functions/config.mjs` and `transcribe.mjs` answer `/api/config` and `/api/transcribe`. They reuse `lib/whisper.js`.
+- Add `OPENAI_API_KEY` in the Netlify site settings to turn on Whisper. Without it, the browser voice is used.
+
+### Vercel
 
 The same code also runs on Vercel with no server to manage:
 
