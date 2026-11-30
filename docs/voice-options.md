@@ -58,7 +58,7 @@ We did not add these. The app must work with no keys, and the deadline is tonigh
 
 | Option | Hindi quality (reported) | Hinglish | Price | Notes |
 |---|---|---|---|---|
-| **OpenAI gpt-4o-mini-tts** (in use) | Good with Devanagari input and Hindi instructions | Good once in Devanagari | About $0.015 a minute of speech | Same key as Whisper. Our key allows 10 voice calls a minute. |
+| **OpenAI gpt-4o-mini-tts** (in use) | Good with Devanagari input and Hindi instructions | Good once in Devanagari | About $0.015 a minute of speech | Same key as Whisper. Our key allows 10 calls a minute and only 50 a day per voice model. |
 | **Sarvam Bulbul** (v2, newer v3 and v4 Flash) | Built for Indian languages. Many Indian voices. Reviews rate it among the most natural for Hindi. | Built for code mixed Indian speech | About ₹15 for 10,000 characters (v2). v4 Flash about ₹20. | Needs a Sarvam key. Indian company, data in India. Best fit if we want a true Indian voice. |
 | **Google Cloud TTS, Chirp 3 HD** (hi-IN) | Very natural, modern voices | Needs Devanagari for best results | About $30 per million characters, after a free tier | Needs a Google Cloud project and key. |
 | **Google Cloud TTS, Neural2** (hi-IN) | Clear, a bit flatter than Chirp 3 HD | Needs Devanagari | About $16 per million characters | Older, cheaper. |
@@ -69,9 +69,13 @@ That is a few paise with any of these.
 ## Recommendation
 
 - **For tonight:** keep OpenAI with `shimmer` for Hindi and Hinglish. The built-in lines are pre-recorded, so judges hear the natural voice even with no key. The Devanagari fix is the big win.
-- **Watch the limit:** the current key allows only 10 voice calls a minute. A fast demo can hit it.
-  The app then falls back to the browser voice for that line, so record the demo at a calm pace.
+- **Watch the limit:** the current key allows only 10 voice calls a minute and **50 a day** for each
+  voice model. That is why the built-in lines are pre-recorded. Live calls are only for lines with the
+  user's own words (like a name). When the limit is hit, that line uses the device voice.
   Lines already spoken once are played from memory and cost nothing.
+- **Which model made the clips:** the limit forced a mix. Some clips are `gpt-4o-mini-tts`, some
+  `tts-1-hd` and the rest `tts-1` (see `model` in `public/voice/manifest.json`). When the limit allows,
+  `node --env-file=.env scripts/record-voices.js --redo` records them all again with the best model.
 - **After the hackathon:** try Sarvam Bulbul. It is made for Indian voices and is cheap.
   It would be one more small file next to `lib/tts.js`, behind its own optional key,
   with the same `speechText` input.

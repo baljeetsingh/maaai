@@ -1,0 +1,1005 @@
+{
+ "about": "Recorded MAAai lines. Made by scripts/record-voices.js.",
+ "clips": {
+  "en/f035fa08": {
+   "lang": "en",
+   "text": "For example: 10 March 1960.",
+   "spoken": "For example: 10 March 1960.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "c24bbc4e"
+  },
+  "en/ee73f898": {
+   "lang": "en",
+   "text": "Tell me your 10 digit mobile number.",
+   "spoken": "Tell me your 10 digit mobile number.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "8c92417e"
+  },
+  "en/0f8d993e": {
+   "lang": "en",
+   "text": "Where do you want to go?",
+   "spoken": "Where do you want to go?",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "9295d868"
+  },
+  "en/b6cc6395": {
+   "lang": "en",
+   "text": "Is that right?",
+   "spoken": "Is that right?",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "46cc53bd"
+  },
+  "en/abe0beb9": {
+   "lang": "en",
+   "text": "Okay, let's try again.",
+   "spoken": "Okay, let's try again.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "b71963d9"
+  },
+  "en/6219e1a7": {
+   "lang": "en",
+   "text": "Please say it once more.",
+   "spoken": "Please say it once more.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "f46d9f33"
+  },
+  "en/a3493443": {
+   "lang": "en",
+   "text": "I did not catch the name.",
+   "spoken": "I did not catch the name.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "c92d1ea7"
+  },
+  "en/b15d1bc6": {
+   "lang": "en",
+   "text": "Please say only your name.",
+   "spoken": "Please say only your name.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "3a818c60"
+  },
+  "en/d05339ea": {
+   "lang": "en",
+   "text": "I did not catch the date.",
+   "spoken": "I did not catch the date.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "de4711fc"
+  },
+  "en/69d78c89": {
+   "lang": "en",
+   "text": "Say the day, the month and the year.",
+   "spoken": "Say the day, the month and the year.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "6fcced49"
+  },
+  "en/42ab1ab1": {
+   "lang": "en",
+   "text": "Please look at the SMS and type it again.",
+   "spoken": "Please look at the SMS and type it again.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "7bba9441"
+  },
+  "en/2abe80ca": {
+   "lang": "en",
+   "text": "Everything is filled.",
+   "spoken": "Everything is filled.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "b80cb75c"
+  },
+  "en/1d39efe0": {
+   "lang": "en",
+   "text": "Shall I send the form?",
+   "spoken": "Shall I send the form?",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "a751ae16"
+  },
+  "en/df0cf223": {
+   "lang": "en",
+   "text": "Do you want to book it?",
+   "spoken": "Do you want to book it?",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "72faac87"
+  },
+  "en/30eb7e80": {
+   "lang": "en",
+   "text": "Okay, I did not do it.",
+   "spoken": "Okay, I did not do it.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "44ca2436"
+  },
+  "en/72084085": {
+   "lang": "en",
+   "text": "Tap the bubble if you need me.",
+   "spoken": "Tap the bubble if you need me.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "46ad8a4d"
+  },
+  "en/8fd2cfa7": {
+   "lang": "en",
+   "text": "Please say yes or no.",
+   "spoken": "Please say yes or no.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "36ac2933"
+  },
+  "en/37f2c558": {
+   "lang": "en",
+   "text": "You can also tap Yes or No below.",
+   "spoken": "You can also tap Yes or No below.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "5a075e3e"
+  },
+  "en/60cad413": {
+   "lang": "en",
+   "text": "Sorry, I missed that.",
+   "spoken": "Sorry, I missed that.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "c2086057"
+  },
+  "en/475cc43f": {
+   "lang": "en",
+   "text": "I am listening.",
+   "spoken": "I am listening.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "496fde5b"
+  },
+  "en/a763cd77": {
+   "lang": "en",
+   "text": "Tap the back arrow at the top left.",
+   "spoken": "Tap the back arrow at the top left.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "30e75663"
+  },
+  "en/bc350dbc": {
+   "lang": "en",
+   "text": "This is a different app.",
+   "spoken": "This is a different app.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "e8f0e8ba"
+  },
+  "en/a33fb559": {
+   "lang": "en",
+   "text": "Tap the round home button at the bottom.",
+   "spoken": "Tap the round home button at the bottom.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "a7d46179"
+  },
+  "en/b3e45cd1": {
+   "lang": "en",
+   "text": "Okay, I stopped.",
+   "spoken": "Okay, I stopped.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "02e32761"
+  },
+  "en/dab90ca6": {
+   "lang": "en",
+   "text": "Okay, I will speak slowly.",
+   "spoken": "Okay, I will speak slowly.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "2dd2c740"
+  },
+  "en/a432f63e": {
+   "lang": "en",
+   "text": "Please allow the microphone, or type instead.",
+   "spoken": "Please allow the microphone, or type instead.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "933a8f68"
+  },
+  "en/5ee995f2": {
+   "lang": "en",
+   "text": "Tell me: repeat, where, go back, or stop.",
+   "spoken": "Tell me: repeat, where, go back, or stop.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "22037214"
+  },
+  "en/1d92ac69": {
+   "lang": "en",
+   "text": "Step 1 of 8.",
+   "spoken": "Step 1 of 8.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "bf711ba9"
+  },
+  "en/26d581c4": {
+   "lang": "en",
+   "text": "Step 2 of 8.",
+   "spoken": "Step 2 of 8.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "90693d12"
+  },
+  "en/acdc5613": {
+   "lang": "en",
+   "text": "Step 3 of 8.",
+   "spoken": "Step 3 of 8.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "0d272657"
+  },
+  "en/2f9e7666": {
+   "lang": "en",
+   "text": "Step 4 of 8.",
+   "spoken": "Step 4 of 8.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "a62c4e00"
+  },
+  "en/16394a15": {
+   "lang": "en",
+   "text": "Step 5 of 8.",
+   "spoken": "Step 5 of 8.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "9e0c573d"
+  },
+  "en/24e2ef50": {
+   "lang": "en",
+   "text": "Step 6 of 8.",
+   "spoken": "Step 6 of 8.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "228f1e66"
+  },
+  "en/953b873f": {
+   "lang": "en",
+   "text": "Step 7 of 8.",
+   "spoken": "Step 7 of 8.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "c87b875b"
+  },
+  "en/0de1daf2": {
+   "lang": "en",
+   "text": "Step 8 of 8.",
+   "spoken": "Step 8 of 8.",
+   "voice": "coral",
+   "model": "tts-1",
+   "sig": "b445e114"
+  },
+  "hinglish/eb215de1": {
+   "lang": "hinglish",
+   "text": "Apna poora naam boliye.",
+   "spoken": "अपना पूरा नाम बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "c31750fe"
+  },
+  "hinglish/162d2744": {
+   "lang": "hinglish",
+   "text": "Apni janam tithi boliye.",
+   "spoken": "अपनी जन्म तिथि बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "e54128be"
+  },
+  "hinglish/bca5b8f0": {
+   "lang": "hinglish",
+   "text": "Jaise: das March unnees sau saath.",
+   "spoken": "जैसे: दस मार्च उन्नीस सौ साठ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "664a41f2"
+  },
+  "hinglish/b3557584": {
+   "lang": "hinglish",
+   "text": "Apna das ank ka mobile number boliye.",
+   "spoken": "अपना दस अंक का मोबाइल नंबर बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "1587d98f"
+  },
+  "hinglish/a878bea0": {
+   "lang": "hinglish",
+   "text": "Aapko kahan jaana hai?",
+   "spoken": "आपको कहाँ जाना है?",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "81b1fde7"
+  },
+  "hinglish/7c5f826c": {
+   "lang": "hinglish",
+   "text": "Koi baat nahin.",
+   "spoken": "कोई बात नहीं।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "dc772cbb"
+  },
+  "hinglish/14d2dbc2": {
+   "lang": "hinglish",
+   "text": "Phir se boliye.",
+   "spoken": "फिर से बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "d9ed827e"
+  },
+  "hinglish/8cf76bf0": {
+   "lang": "hinglish",
+   "text": "Naam samajh nahin aaya.",
+   "spoken": "नाम समझ नहीं आया।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "f91e8089"
+  },
+  "hinglish/89f33f6a": {
+   "lang": "hinglish",
+   "text": "Sirf apna naam boliye.",
+   "spoken": "सिर्फ़ अपना नाम बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "91c7e6ff"
+  },
+  "hinglish/19f9d861": {
+   "lang": "hinglish",
+   "text": "Tareekh samajh nahin aayi.",
+   "spoken": "तारीख़ समझ नहीं आई।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "16f78f86"
+  },
+  "hinglish/df7374c5": {
+   "lang": "hinglish",
+   "text": "Din, mahina aur saal boliye.",
+   "spoken": "दिन, महीना और साल बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "f54cc9e7"
+  },
+  "hinglish/2e3eefa3": {
+   "lang": "hinglish",
+   "text": "Mujhe das ank chahiye.",
+   "spoken": "मुझे दस अंक चाहिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "e9544506"
+  },
+  "hinglish/1b3b18ce": {
+   "lang": "hinglish",
+   "text": "Number dheere dheere boliye.",
+   "spoken": "नंबर धीरे धीरे बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "a864a9a9"
+  },
+  "hinglish/b6cad598": {
+   "lang": "hinglish",
+   "text": "Kahan jaana hai?",
+   "spoken": "कहाँ जाना है?",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "46985c95"
+  },
+  "hinglish/a07bdb24": {
+   "lang": "hinglish",
+   "text": "Station, mandir, market ya hospital boliye.",
+   "spoken": "स्टेशन, मंदिर, मार्केट या हॉस्पिटल बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "6bfc058b"
+  },
+  "hinglish/dfba55c2": {
+   "lang": "hinglish",
+   "text": "Sab bhar gaya.",
+   "spoken": "सब भर गया।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "4442472b"
+  },
+  "hinglish/8318749d": {
+   "lang": "hinglish",
+   "text": "Form bhej doon?",
+   "spoken": "फ़ॉर्म भेज दूँ?",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "afcf4cb1"
+  },
+  "hinglish/aab514bc": {
+   "lang": "hinglish",
+   "text": "Kya aap pakka book karna chahte hain?",
+   "spoken": "क्या आप पक्का बुक करना चाहते हैं?",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "f335e2c7"
+  },
+  "hinglish/0f68d17a": {
+   "lang": "hinglish",
+   "text": "Theek hai, maine nahin kiya.",
+   "spoken": "ठीक है, मैंने नहीं किया।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "a81452c5"
+  },
+  "hinglish/2eaf6ab0": {
+   "lang": "hinglish",
+   "text": "Zaroorat ho to bubble dabaiye.",
+   "spoken": "ज़रूरत हो तो बबल दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "733dcfd7"
+  },
+  "hinglish/23653505": {
+   "lang": "hinglish",
+   "text": "Haan ya nahin boliye.",
+   "spoken": "हाँ या नहीं बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "4304a879"
+  },
+  "hinglish/094b5494": {
+   "lang": "hinglish",
+   "text": "Aap neeche Haan ya Nahin bhi daba sakte hain.",
+   "spoken": "आप नीचे हाँ या नहीं भी दबा सकते हैं।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "5921580d"
+  },
+  "hinglish/f72c86ec": {
+   "lang": "hinglish",
+   "text": "Maaf kijiye, sunai nahin diya.",
+   "spoken": "माफ़ कीजिए, सुनाई नहीं दिया।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "ca6ca7e4"
+  },
+  "hinglish/482db758": {
+   "lang": "hinglish",
+   "text": "Ek baar phir boliye.",
+   "spoken": "एक बार फिर बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "1ce26c8f"
+  },
+  "hinglish/a9170032": {
+   "lang": "hinglish",
+   "text": "Main sun rahi hoon.",
+   "spoken": "मैं सुन रही हूँ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "964c9b92"
+  },
+  "hinglish/7423837b": {
+   "lang": "hinglish",
+   "text": "Aaram se boliye.",
+   "spoken": "आराम से बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "66697b44"
+  },
+  "hinglish/ca49eef6": {
+   "lang": "hinglish",
+   "text": "Jab tayyar hon, bubble dabaiye.",
+   "spoken": "जब तैयार हों, बबल दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "9b690655"
+  },
+  "hinglish/52c6363e": {
+   "lang": "hinglish",
+   "text": "Yahan thoda shor hai.",
+   "spoken": "यहाँ थोड़ा शोर है।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "dda3ba26"
+  },
+  "hinglish/394c11b2": {
+   "lang": "hinglish",
+   "text": "Phone paas laakar boliye.",
+   "spoken": "फ़ोन पास लाकर बोलिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "905559c6"
+  },
+  "hinglish/a44508cf": {
+   "lang": "hinglish",
+   "text": "Ya likh dijiye.",
+   "spoken": "या लिख दीजिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "db9ea3d0"
+  },
+  "hinglish/d29f337d": {
+   "lang": "hinglish",
+   "text": "Maaf kijiye, samajh nahin aaya.",
+   "spoken": "माफ़ कीजिए, समझ नहीं आया।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "ad3cacef"
+  },
+  "hinglish/506a9d56": {
+   "lang": "hinglish",
+   "text": "Ek baar aur boliye?",
+   "spoken": "एक बार और बोलिए?",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "690b8286"
+  },
+  "hinglish/55806148": {
+   "lang": "hinglish",
+   "text": "Neeche se chuniye, ya likh dijiye.",
+   "spoken": "नीचे से चुनिए, या लिख दीजिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "c731dc79"
+  },
+  "hinglish/7301b017": {
+   "lang": "hinglish",
+   "text": "Maaf kijiye.",
+   "spoken": "माफ़ कीजिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "96486df8"
+  },
+  "hinglish/8db32966": {
+   "lang": "hinglish",
+   "text": "Neeche se chuniye.",
+   "spoken": "नीचे से चुनिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "3142d477"
+  },
+  "hinglish/ccf82b20": {
+   "lang": "hinglish",
+   "text": "Ye doosra page khul gaya.",
+   "spoken": "ये दूसरा पेज खुल गया।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "d329975a"
+  },
+  "hinglish/21637607": {
+   "lang": "hinglish",
+   "text": "Upar baayein taraf teer ka nishaan dabaiye.",
+   "spoken": "ऊपर बाईं तरफ़ तीर का निशान दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "1a6a3afb"
+  },
+  "hinglish/16dbb120": {
+   "lang": "hinglish",
+   "text": "Ye doosra app hai.",
+   "spoken": "ये दूसरा ऐप है।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "0fd0a853"
+  },
+  "hinglish/502815e3": {
+   "lang": "hinglish",
+   "text": "Neeche gol home button dabaiye.",
+   "spoken": "नीचे गोल होम बटन दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "8789cfd6"
+  },
+  "hinglish/cb048448": {
+   "lang": "hinglish",
+   "text": "Theek hai, ruk gayi.",
+   "spoken": "ठीक है, रुक गई।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "d4758209"
+  },
+  "hinglish/285ae4c7": {
+   "lang": "hinglish",
+   "text": "Theek hai, dheere bolungi.",
+   "spoken": "ठीक है, धीरे बोलूँगी।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "85459eb5"
+  },
+  "hinglish/c2d4f784": {
+   "lang": "hinglish",
+   "text": "Koi jaldi nahin.",
+   "spoken": "कोई जल्दी नहीं।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "264ca8e6"
+  },
+  "hinglish/0c475fa7": {
+   "lang": "hinglish",
+   "text": "Ruk jaiye.",
+   "spoken": "रुक जाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "73985950"
+  },
+  "hinglish/4bb27e5d": {
+   "lang": "hinglish",
+   "text": "Bank ya company kabhi OTP nahin maangti.",
+   "spoken": "बैंक या कंपनी कभी ओटीपी नहीं माँगती।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "4cf2162c"
+  },
+  "hinglish/5a41520d": {
+   "lang": "hinglish",
+   "text": "Ye dhokha ho sakta hai.",
+   "spoken": "ये धोखा हो सकता है।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "8db6127c"
+  },
+  "hinglish/48fe71d2": {
+   "lang": "hinglish",
+   "text": "Kisi ko mat bataiye.",
+   "spoken": "किसी को मत बताइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "18437c3c"
+  },
+  "hinglish/08c2e1a2": {
+   "lang": "hinglish",
+   "text": "Sunne wali service abhi nahin chal rahi.",
+   "spoken": "सुनने वाली सर्विस अभी नहीं चल रही।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "3dca1426"
+  },
+  "hinglish/64da69bf": {
+   "lang": "hinglish",
+   "text": "Neeche likh dijiye.",
+   "spoken": "नीचे लिख दीजिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "7b6e1f2e"
+  },
+  "hinglish/2bd001ce": {
+   "lang": "hinglish",
+   "text": "Internet nahin chal raha.",
+   "spoken": "इंटरनेट नहीं चल रहा।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "6125ac0c"
+  },
+  "hinglish/d0623c78": {
+   "lang": "hinglish",
+   "text": "Thodi der baad try kijiye.",
+   "spoken": "थोड़ी देर बाद ट्राई कीजिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "8121423f"
+  },
+  "hinglish/a6a0f339": {
+   "lang": "hinglish",
+   "text": "Main sun nahin pa rahi.",
+   "spoken": "मैं सुन नहीं पा रही।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "b453b3c5"
+  },
+  "hinglish/958e5eee": {
+   "lang": "hinglish",
+   "text": "Microphone ki permission dijiye, ya likh dijiye.",
+   "spoken": "माइक्रोफ़ोन की परमिशन दीजिए, या लिख दीजिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "4565bb58"
+  },
+  "hinglish/3c20bd1e": {
+   "lang": "hinglish",
+   "text": "Boliye: phir se, kahan hai, peeche, ya ruko.",
+   "spoken": "बोलिए: फिर से, कहाँ है, पीछे, या रुको।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "18393906"
+  },
+  "hinglish/1d92ac69": {
+   "lang": "hinglish",
+   "text": "Step 1 of 8.",
+   "spoken": "स्टेप एक, कुल आठ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "cbf6cc35"
+  },
+  "hinglish/26d581c4": {
+   "lang": "hinglish",
+   "text": "Step 2 of 8.",
+   "spoken": "स्टेप दो, कुल आठ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "9449f03c"
+  },
+  "hinglish/acdc5613": {
+   "lang": "hinglish",
+   "text": "Step 3 of 8.",
+   "spoken": "स्टेप तीन, कुल आठ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "4c55ab89"
+  },
+  "hinglish/2f9e7666": {
+   "lang": "hinglish",
+   "text": "Step 4 of 8.",
+   "spoken": "स्टेप चार, कुल आठ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "b093c285"
+  },
+  "hinglish/16394a15": {
+   "lang": "hinglish",
+   "text": "Step 5 of 8.",
+   "spoken": "स्टेप पाँच, कुल आठ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "6b634880"
+  },
+  "hinglish/24e2ef50": {
+   "lang": "hinglish",
+   "text": "Step 6 of 8.",
+   "spoken": "स्टेप छह, कुल आठ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "31011395"
+  },
+  "hinglish/953b873f": {
+   "lang": "hinglish",
+   "text": "Step 7 of 8.",
+   "spoken": "स्टेप सात, कुल आठ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "8d1d588b"
+  },
+  "hinglish/0de1daf2": {
+   "lang": "hinglish",
+   "text": "Step 8 of 8.",
+   "spoken": "स्टेप आठ, कुल आठ।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "a956f353"
+  },
+  "hinglish/f595df9c": {
+   "lang": "hinglish",
+   "text": "Orange rang ka 'Pension Seva' wala dabba dabaiye.",
+   "spoken": "ऑरेंज रंग का Pension Seva वाला डब्बा दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "4ce491e2"
+  },
+  "hinglish/33feb89c": {
+   "lang": "hinglish",
+   "text": "Pehli line mein, beech mein.",
+   "spoken": "पहली लाइन में, बीच में।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "2414cd04"
+  },
+  "hinglish/4d5d47d3": {
+   "lang": "hinglish",
+   "text": "Orange rang.",
+   "spoken": "ऑरेंज रंग।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "e498e8d1"
+  },
+  "hinglish/a0e0e57c": {
+   "lang": "hinglish",
+   "text": "Bada hara button dabaiye.",
+   "spoken": "बड़ा हरा बटन दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "132d8bc1"
+  },
+  "hinglish/cc4e5cb2": {
+   "lang": "hinglish",
+   "text": "Us par 'Apply for Pension' likha hai.",
+   "spoken": "उस पर Apply for Pension लिखा है।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "ad523fb4"
+  },
+  "hinglish/19f8ff0b": {
+   "lang": "hinglish",
+   "text": "Ab neeche neela button 'Send OTP' dabaiye.",
+   "spoken": "अब नीचे नीला बटन Send OTP दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "5aa771ac"
+  },
+  "hinglish/91dff539": {
+   "lang": "hinglish",
+   "text": "Sabse neeche.",
+   "spoken": "सबसे नीचे।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "0e9e4f0c"
+  },
+  "hinglish/10356f98": {
+   "lang": "hinglish",
+   "text": "Neela rang.",
+   "spoken": "नीला रंग।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "9536eebb"
+  },
+  "hinglish/bc455afe": {
+   "lang": "hinglish",
+   "text": "Upar SMS mein 4 ank ka code aaya hai.",
+   "spoken": "ऊपर एसएमएस में चार अंक का कोड आया है।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "de9c0bb6"
+  },
+  "hinglish/4b159374": {
+   "lang": "hinglish",
+   "text": "Use dabbe mein likhiye.",
+   "spoken": "उसे डब्बे में लिखिए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "30fd1017"
+  },
+  "hinglish/eecfa515": {
+   "lang": "hinglish",
+   "text": "Hara 'Submit' button.",
+   "spoken": "हरा Submit बटन।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "6bb4638e"
+  },
+  "hinglish/7b72ecb8": {
+   "lang": "hinglish",
+   "text": "Step 1 of 5.",
+   "spoken": "स्टेप एक, कुल पाँच।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "65c3c0d6"
+  },
+  "hinglish/a8e1875d": {
+   "lang": "hinglish",
+   "text": "Step 2 of 5.",
+   "spoken": "स्टेप दो, कुल पाँच।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "7f796ceb"
+  },
+  "hinglish/2ae3d832": {
+   "lang": "hinglish",
+   "text": "Step 3 of 5.",
+   "spoken": "स्टेप तीन, कुल पाँच।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "5a920eda"
+  },
+  "hinglish/31ab457f": {
+   "lang": "hinglish",
+   "text": "Step 4 of 5.",
+   "spoken": "स्टेप चार, कुल पाँच।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "1dfb43e6"
+  },
+  "hinglish/7454218c": {
+   "lang": "hinglish",
+   "text": "Step 5 of 5.",
+   "spoken": "स्टेप पाँच, कुल पाँच।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "6e68452f"
+  },
+  "hinglish/c34e99ef": {
+   "lang": "hinglish",
+   "text": "Kaale rang ka 'RideNow' wala dabba dabaiye.",
+   "spoken": "काले रंग का RideNow वाला डब्बा दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "c871361b"
+  },
+  "hinglish/1c2b662f": {
+   "lang": "hinglish",
+   "text": "Pehli line mein, baayein taraf.",
+   "spoken": "पहली लाइन में, बाईं तरफ़।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "4eaa026e"
+  },
+  "hinglish/c88f6b7f": {
+   "lang": "hinglish",
+   "text": "Kaala rang.",
+   "spoken": "काला रंग।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "05a2b5e2"
+  },
+  "hinglish/f78d0423": {
+   "lang": "hinglish",
+   "text": "Upar 'Where to?",
+   "spoken": "ऊपर 'Where तो?",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "fbcfe842"
+  },
+  "hinglish/46bda2ad": {
+   "lang": "hinglish",
+   "text": "' likha hua safed dabba dabaiye.",
+   "spoken": "likha hua safed dabba dabaiye",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "743cf82d"
+  },
+  "hinglish/11807927": {
+   "lang": "hinglish",
+   "text": "Screen ke upar.",
+   "spoken": "स्क्रीन के ऊपर।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "6b4d46f9"
+  },
+  "hinglish/988b398a": {
+   "lang": "hinglish",
+   "text": "List mein 'Railway Station' dabaiye.",
+   "spoken": "लिस्ट में Railway Station दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "ae51e665"
+  },
+  "hinglish/0ee401ee": {
+   "lang": "hinglish",
+   "text": "List mein 'Shiv Mandir' dabaiye.",
+   "spoken": "लिस्ट में Shiv Mandir दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "fd00c479"
+  },
+  "hinglish/491b4e56": {
+   "lang": "hinglish",
+   "text": "List mein 'Main Market' dabaiye.",
+   "spoken": "लिस्ट में Main Market दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "e8a50a89"
+  },
+  "hinglish/ecbd672a": {
+   "lang": "hinglish",
+   "text": "List mein 'City Hospital' dabaiye.",
+   "spoken": "लिस्ट में City Hospital दबाइए।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "283f4845"
+  },
+  "hinglish/6faf4975": {
+   "lang": "hinglish",
+   "text": "Safed dabbe ke theek neeche.",
+   "spoken": "सफ़ेद डब्बे के ठीक नीचे।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "acd03e17"
+  },
+  "hinglish/2c4fcfc7": {
+   "lang": "hinglish",
+   "text": "Neeche hara 'Confirm Ride' button.",
+   "spoken": "नीचे हरा Confirm Ride बटन।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "b3549b7d"
+  },
+  "hinglish/9d7560d5": {
+   "lang": "hinglish",
+   "text": "Step 1 of 4.",
+   "spoken": "स्टेप एक, कुल चार।",
+   "voice": "shimmer",
+   "model": "tts-1-hd",
+   "sig": "32eafe7f"
+  }
+ }
+}
