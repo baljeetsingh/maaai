@@ -206,6 +206,11 @@
       hinglish: 'Ruk jaiye. Bank ya company kabhi OTP nahin maangti. Ye dhokha ho sakta hai. Kisi ko mat bataiye.',
       hi: 'रुक जाइए। बैंक या कंपनी कभी OTP नहीं माँगती। यह धोखा हो सकता है। किसी को मत बताइए।'
     },
+    speech_down: {
+      en: 'The listening service is not working right now. Please type below.',
+      hinglish: 'Sunne wali service abhi nahin chal rahi. Neeche likh dijiye.',
+      hi: 'सुनने वाली सेवा अभी नहीं चल रही। नीचे लिख दीजिए।'
+    },
     offline: {
       en: 'The internet is not working. Please try again in a little while.',
       hinglish: 'Internet nahin chal raha. Thodi der baad try kijiye.',

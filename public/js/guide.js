@@ -217,7 +217,7 @@
     if (r.error) return onListenError(r);
     const text = String(r.text || '').trim();
     if (!text) return onListenError({ error: 'no-speech' });
-    S.silences = 0;
+    S.silences = 0; S.netFails = 0;
     if (S.state === 'idle' || S.state === 'done') { S.state = 'asking'; S.expect = 'task'; }
     log('user', text, r);
     setHeard(text);
@@ -253,9 +253,16 @@
         showType();
         return sayId('noise');
       case 'offline':
-      case 'network':
         setBubble('error');
         return sayId('offline');
+      case 'network':
+        // The phone is online, but the speech service had a hiccup. Try again quietly once.
+        S.netFails = (S.netFails || 0) + 1;
+        if (S.netFails <= 1) { await sayId('voice_switch'); return listen(S.expect); }
+        S.netFails = 0;
+        setBubble('error');
+        showType();
+        return sayId('speech_down');
       case 'mic-blocked':
         showType();
         return sayId('mic_blocked');
