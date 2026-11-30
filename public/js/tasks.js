@@ -412,5 +412,116 @@
     return format(p[lang] || p.en, vars);
   }
 
-  root.MomTasks = { PHRASES, TASKS, PLACE_LABEL, PLACE_SPOKEN, phrase, format };
-})(self);
+  /* ---------- Speech text: what the voice says, not what the screen shows ----------
+   * Captions stay as they are. The voice gets a version written for speaking:
+   * Hinglish words go to Devanagari, so a Hindi voice says them the Hindi way
+   * (not "aap-ka" with an English accent). Numbers become Hindi words, the Indian way:
+   * 1960 is "उन्नीस सौ साठ", 1500 is "पंद्रह सौ", and phone digits are read one by one
+   * in two groups of five. Pure functions, no browser needed.
+   */
+
+  // Hinglish (Latin letters) to Devanagari, for every word MAAai says. English loan words
+  // are written the way people in India say them (फ़ॉर्म, स्टेशन, बटन).
+  const HINGLISH = {
+    aa: 'आ', aap: 'आप', aapka: 'आपका', aapki: 'आपकी', aapko: 'आपको', aaram: 'आराम', aaya: 'आया', aayi: 'आई',
+    ab: 'अब', abhi: 'अभी', accha: 'अच्छा', akshar: 'अक्षर', ank: 'अंक', apna: 'अपना', apni: 'अपनी', aur: 'और',
+    baad: 'बाद', baar: 'बार', baat: 'बात', baayein: 'बाईं', bada: 'बड़ा', bade: 'बड़े', bahut: 'बहुत',
+    bataiye: 'बताइए', beech: 'बीच', bhar: 'भर', bharna: 'भरना', bhej: 'भेज', bhi: 'भी', bindu: 'बिंदु',
+    boliye: 'बोलिए', bolungi: 'बोलूँगी', chahiye: 'चाहिए', chahte: 'चाहते', chal: 'चल', chala: 'चला',
+    chitra: 'चित्र', chuniye: 'चुनिए', daayein: 'दाईं', daba: 'दबा', dabaiye: 'दबाइए', dabba: 'डब्बा',
+    dabbe: 'डब्बे', das: 'दस', dekh: 'देख', dekhungi: 'देखूँगी', der: 'देर', dheere: 'धीरे', dhokha: 'धोखा',
+    dijiye: 'दीजिए', din: 'दिन', diya: 'दिया', doon: 'दूँ', doosra: 'दूसरा', doosri: 'दूसरी', ek: 'एक',
+    gaya: 'गया', gaye: 'गए', gayi: 'गई', ghera: 'घेरा', gol: 'गोल', haan: 'हाँ', hai: 'है', hain: 'हैं',
+    hara: 'हरा', ho: 'हो', hon: 'हों', hoon: 'हूँ', hua: 'हुआ', isse: 'इसे', jaana: 'जाना', jab: 'जब',
+    jaise: 'जैसे', jaiye: 'जाइए', jaldi: 'जल्दी', janam: 'जन्म', jo: 'जो', ka: 'का', kaala: 'काला',
+    kaale: 'काले', kabhi: 'कभी', kahan: 'कहाँ', kar: 'कर', karna: 'करना', karne: 'करने', karni: 'करनी',
+    ke: 'के', khiskaiye: 'खिसकाइए', khud: 'खुद', khul: 'खुल', ki: 'की', kijiye: 'कीजिए', kiraya: 'किराया',
+    kisi: 'किसी', kiya: 'किया', ko: 'को', koi: 'कोई', kya: 'क्या', laakar: 'लाकर', likh: 'लिख',
+    likha: 'लिखा', likhiye: 'लिखिए', liye: 'लिए', maaf: 'माफ़', maangti: 'माँगती', mahina: 'महीना',
+    main: 'मैं', maine: 'मैंने', mat: 'मत', mein: 'में', mujhe: 'मुझे', naam: 'नाम', nahin: 'नहीं',
+    neeche: 'नीचे', neela: 'नीला', nishaan: 'निशान', pa: 'पा', paas: 'पास', pakka: 'पक्का', par: 'पर',
+    peeche: 'पीछे', pehli: 'पहली', phir: 'फिर', poora: 'पूरा', raha: 'रहा', rahi: 'रही', rang: 'रंग',
+    ruk: 'रुक', ruko: 'रुको', rupaye: 'रुपये', saal: 'साल', saath: 'साठ', sab: 'सब', sabse: 'सबसे',
+    safed: 'सफ़ेद', sahi: 'सही', sakta: 'सकता', sakte: 'सकते', samajh: 'समझ', sau: 'सौ', se: 'से',
+    shor: 'शोर', sirf: 'सिर्फ़', sun: 'सुन', suna: 'सुना', sunai: 'सुनाई', sunne: 'सुनने', suraj: 'सूरज',
+    taraf: 'तरफ़', tareekh: 'तारीख़', tayyar: 'तैयार', teer: 'तीर', teesri: 'तीसरी', theek: 'ठीक',
+    thoda: 'थोड़ा', thodi: 'थोड़ी', tithi: 'तिथि', to: 'तो', unnees: 'उन्नीस', upar: 'ऊपर', us: 'उस',
+    use: 'उसे', uske: 'उसके', usme: 'उसमें', wala: 'वाला', wali: 'वाली', ya: 'या', yahan: 'यहाँ', ye: 'ये',
+    zaroorat: 'ज़रूरत',
+    // English words, said the Indian way
+    amount: 'अमाउंट', app: 'ऐप', bank: 'बैंक', book: 'बुक', bubble: 'बबल', button: 'बटन', code: 'कोड',
+    company: 'कंपनी', driver: 'ड्राइवर', form: 'फ़ॉर्म', gear: 'गियर', grey: 'ग्रे', home: 'होम',
+    hospital: 'हॉस्पिटल', internet: 'इंटरनेट', line: 'लाइन', list: 'लिस्ट', maaai: 'माँ एआई', mandir: 'मंदिर',
+    market: 'मार्केट', microphone: 'माइक्रोफ़ोन', mobile: 'मोबाइल', number: 'नंबर', of: 'ऑफ़', orange: 'ऑरेंज',
+    otp: 'ओटीपी', page: 'पेज', pension: 'पेंशन', permission: 'परमिशन', phone: 'फ़ोन', ride: 'राइड',
+    ridenow: 'राइड नाउ', screen: 'स्क्रीन', secret: 'सीक्रेट', service: 'सर्विस', sms: 'एसएमएस',
+    station: 'स्टेशन', step: 'स्टेप', total: 'टोटल', try: 'ट्राई',
+    // Months, for dates like "10 March 1960"
+    january: 'जनवरी', february: 'फ़रवरी', march: 'मार्च', april: 'अप्रैल', may: 'मई', june: 'जून',
+    july: 'जुलाई', august: 'अगस्त', september: 'सितंबर', october: 'अक्टूबर', november: 'नवंबर', december: 'दिसंबर'
+  };
+
+  // A few short English words that also appear in Hindi text (OTP, SMS, RideNow).
+  const IN_HINDI = { otp: 'ओटीपी', sms: 'एसएमएस', ridenow: 'राइड नाउ', maaai: 'माँ एआई' };
+
+  const HI_0_99 = ('शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस ' +
+    'बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस ' +
+    'छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस ' +
+    'उनचास पचास इक्यावन बावन तिरेपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरेसठ चौंसठ ' +
+    'पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर ' +
+    'उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे ' +
+    'तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे').split(' ');
+
+  // A number in Hindi words, the way people say it. 1100 to 1999 go by hundreds
+  // ("उन्नीस सौ साठ", "पंद्रह सौ"), which is how years and prices are spoken.
+  function hindiNumber(n) {
+    n = Math.floor(Number(n));
+    if (!(n >= 0) || n >= 1e7) return String(n);
+    if (n < 100) return HI_0_99[n];
+    const join = (head, rest) => (rest ? head + ' ' + hindiNumber(rest) : head);
+    if (n >= 1100 && n < 2000) return join(HI_0_99[Math.floor(n / 100)] + ' सौ', n % 100);
+    if (n < 1000) return join(HI_0_99[Math.floor(n / 100)] + ' सौ', n % 100);
+    if (n < 100000) return join(hindiNumber(Math.floor(n / 1000)) + ' हज़ार', n % 1000);
+    return join(hindiNumber(Math.floor(n / 100000)) + ' लाख', n % 100000);
+  }
+
+  const DIGITS = /(?:\d[ -]?){9}\d/g;   // a 10 digit phone number, with or without spaces
+
+  // Phone digits one by one, in two groups of five, so they are easy to check.
+  function phoneSpeech(digits, hindi) {
+    const d = digits.replace(/\D/g, '').split('');
+    const word = (x) => (hindi ? HI_0_99[Number(x)] : x);
+    return d.slice(0, 5).map(word).join(' ') + ', ' + d.slice(5).map(word).join(' ');
+  }
+
+  // Swap known Hinglish words for Devanagari. Words in 'quotes' are button names
+  // shown on screen, so they stay in English. Unknown words (like names) stay as they are.
+  function hinglishToDevanagari(text, table) {
+    return String(text).split(/('[^']*')/).map((part) => {
+      if (part.charAt(0) === "'") return part.slice(1, -1);
+      return part.replace(/[A-Za-z]+/g, (w) => {
+        const hit = table[w.toLowerCase()];
+        return hit === undefined ? w : hit;
+      });
+    }).join('');
+  }
+
+  // The text to speak for a line on screen. lang is 'en', 'hinglish' or 'hi'.
+  function speechText(text, lang) {
+    let t = String(text || '').trim();
+    if (!t) return '';
+    if (lang !== 'hi' && lang !== 'hinglish') return t.replace(DIGITS, (m) => phoneSpeech(m, false));
+    t = t.replace(DIGITS, (m) => phoneSpeech(m, true));
+    t = t.replace(/\bStep (\d+) of (\d+)/i, 'स्टेप $1, कुल $2');
+    t = hinglishToDevanagari(t, lang === 'hinglish' ? HINGLISH : IN_HINDI);
+    t = t.replace(/\d+/g, (m) => hindiNumber(Number(m)));
+    return t.replace(/(?<!\.)\.(?!\.)(\s|$)/g, '।$1').replace(/\s+/g, ' ').trim();
+  }
+
+  const api = {
+    PHRASES, TASKS, PLACE_LABEL, PLACE_SPOKEN, HINGLISH, phrase, format,
+    speechText, hindiNumber, phoneSpeech, hinglishToDevanagari
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.MomTasks = api;
+})(typeof self !== 'undefined' ? self : this);
