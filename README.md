@@ -48,6 +48,16 @@ npm start
 - `netlify/functions/config.mjs` and `transcribe.mjs` answer `/api/config` and `/api/transcribe`. They reuse `lib/whisper.js`.
 - Add `OPENAI_API_KEY` in the Netlify site settings to turn on Whisper. Without it, the browser voice is used.
 
+### Test the Netlify setup on your own computer
+
+Run this before any deploy. It serves the site and the two functions the same way Netlify does:
+
+```bash
+netlify dev --framework '#static' --dir public --functions netlify/functions --port 8888
+```
+
+Then open http://localhost:8888 in Chrome. Note: Netlify's AI Gateway adds its own `OPENAI_API_KEY` to functions. MAAai ignores that key, so the page should say "browser speech" unless you set your own key. If Whisper ever fails, MAAai switches to the browser voice and asks again.
+
 ### Vercel
 
 The same code also runs on Vercel with no server to manage:

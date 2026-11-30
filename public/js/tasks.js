@@ -139,6 +139,11 @@
       hinglish: 'Aap neeche Haan ya Nahin bhi daba sakte hain.',
       hi: 'आप नीचे हाँ या नहीं भी दबा सकते हैं।'
     },
+    voice_switch: {
+      en: 'Sorry, I missed that. Please say it once more.',
+      hinglish: 'Maaf kijiye, sunai nahin diya. Ek baar phir boliye.',
+      hi: 'माफ़ कीजिए, सुनाई नहीं दिया। एक बार फिर बोलिए।'
+    },
     silence: {
       en: 'I am listening. Take your time and speak.',
       hinglish: 'Main sun rahi hoon. Aaram se boliye.',

@@ -259,6 +259,11 @@
       case 'mic-blocked':
         showType();
         return sayId('mic_blocked');
+      case 'fallback':
+        // Whisper failed on the server. Voice has switched to browser speech; ask again.
+        setModeBadge(Voice.mode());
+        await sayId('voice_switch');
+        return listen(S.expect);
       case 'key':
         showType();
         setHeard('Whisper key not set');
@@ -650,27 +655,30 @@
     handle({ text, confidence: null, source: 'typed' });
   }
 
+  function setModeBadge(mode) {
+    const badge = $('mode-badge');
+    const note = $('mode-note');
+    if (mode === 'whisper') {
+      badge.textContent = '🎙️ Voice: OpenAI Whisper';
+      note.textContent = 'Whisper key is set. Speak in Hindi, Hinglish or English.';
+    } else if (mode === 'browser') {
+      badge.textContent = '🎙️ Voice: browser speech';
+      note.textContent = 'Using the browser\'s own speech (no Whisper). Works best in Chrome.';
+    } else {
+      badge.textContent = '⌨️ Typing mode';
+      note.textContent = 'This browser has no speech input. Open in Chrome, or type below.';
+    }
+    $('lang-row').hidden = mode !== 'browser';
+  }
+
   async function init() {
     Phone.init($('screen'));
     let cfg = { whisper: false };
     try { cfg = await (await fetch('api/config')).json(); } catch (e) { /* offline: browser mode */ }
     const mode = Voice.init(cfg);
 
-    const badge = $('mode-badge');
-    const note = $('mode-note');
-    if (mode === 'whisper') {
-      badge.textContent = '🎙️ Voice: OpenAI Whisper';
-      note.textContent = 'Whisper key is set. Speak in Hindi, Hinglish or English.';
-      $('lang-row').hidden = true;
-    } else if (mode === 'browser') {
-      badge.textContent = '🎙️ Voice: browser speech';
-      note.textContent = 'Whisper key not set. Using the browser\'s own speech. Works best in Chrome.';
-    } else {
-      badge.textContent = '⌨️ Typing mode';
-      note.textContent = 'Whisper key not set, and this browser has no speech input. Open in Chrome, or type below.';
-      $('lang-row').hidden = true;
-    }
-    if (!window.isSecureContext) note.textContent += ' The mic needs https or localhost.';
+    setModeBadge(mode);
+    if (!window.isSecureContext) $('mode-note').textContent += ' The mic needs https or localhost.';
 
     $('lang-select').addEventListener('change', (e) => {
       Voice.setRecLang(e.target.value);

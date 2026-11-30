@@ -135,7 +135,11 @@
             method: 'POST', headers: { 'Content-Type': blob.type }, body: blob, signal: ctrl.signal
           });
           const j = await res.json().catch(() => ({}));
-          if (!res.ok) return resolve({ error: j.error === 'key not set' ? 'key' : 'network', detail: j.message });
+          if (!res.ok) {
+            // Whisper is down or the key is bad: switch to the free browser voice for next time.
+            if (res.status !== 504 && SR) { mode = 'browser'; return resolve({ error: 'fallback', detail: j.message }); }
+            return resolve({ error: j.error === 'key not set' ? 'key' : 'network', detail: j.message });
+          }
           if (!j.text || (j.noSpeechProb > 0.5 && !info.spoke)) {
             return resolve({ error: info.noiseFloor > NOISE ? 'noise' : 'no-speech', noiseFloor: info.noiseFloor });
           }
