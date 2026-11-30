@@ -9,7 +9,7 @@ With MAAai, they tap a purple bubble and say what they want, like *"Mujhe pensio
 MAAai answers in the same language, circles the exact button in orange, and goes one step at a time.
 For forms, the user **speaks the answers** (name, date of birth, phone number). MAAai fills the box and reads it back.
 
-Theme: **Everyday access for all**. Built for the Build for Bharat hackathon, Round 2.
+Theme: **Everyday access for all**. Built for the India Runs on Voice hackathon by Wispr, Round 2.
 
 ## Run it (one command)
 

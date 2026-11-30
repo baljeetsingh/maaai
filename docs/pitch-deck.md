@@ -1,6 +1,6 @@
 # MAAai pitch deck
 
-Build for Bharat hackathon, Round 2. Theme: Everyday access for all.
+India Runs on Voice hackathon by Wispr, Round 2. Theme: Everyday access for all.
 
 The PDF version is `pitch-deck.pdf`. It is made from `pitch-deck.html` (same text, one slide per page).
 
