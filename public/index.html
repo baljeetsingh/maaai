@@ -14,9 +14,12 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand"><span class="logo">M</span> MAAai <small>Your patient helper for any app</small></div>
+    <div class="brand"><span class="logo">M</span> <span>MAA<span class="ai">ai</span></span> <small>Your patient helper for any app</small></div>
     <div class="badge" id="mode-badge">…</div>
   </header>
+  <div class="hero" aria-hidden="true">
+    <span>🗣️ Hindi · Hinglish · Indian English</span><span>📝 Fills forms by voice</span><span>🔒 Your OTP stays yours</span><span>🛡️ Scam warnings</span>
+  </div>
 
   <main class="stage">
     <section class="phone-wrap" aria-label="Demo phone">
@@ -34,8 +37,9 @@
         <div class="ring" id="ring" hidden></div>
         <div class="privacy" id="privacy" hidden></div>
         <div class="caption" id="caption" hidden aria-live="polite">
-          <div class="cap-step" id="cap-step"></div>
+          <div class="cap-top"><div class="cap-step" id="cap-step"></div><div class="cap-progress" id="cap-progress" hidden><i></i></div></div>
           <div class="cap-text" id="cap-text"></div>
+          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="cap-heard" id="cap-heard"></div>
           <div class="cap-yn" id="cap-yn" hidden>
             <button class="yn yes" id="btn-yes">Yes</button>
@@ -58,6 +62,7 @@
     </section>
 
     <aside class="panel">
+     <section class="pcard">
       <h2>Try it</h2>
       <ol class="howto">
         <li>Tap the purple <b>M</b> on the phone.</li>
@@ -71,7 +76,18 @@
           <option value="hi-IN">हिन्दी (Hindi)</option>
         </select>
       </label>
+     </section>
 
+     <section class="pcard">
+      <h3>Done with no help, this visit</h3>
+      <div class="stats">
+        <div class="stat"><b id="stat-tasks">0</b><span>tasks finished</span></div>
+        <div class="stat"><b id="stat-spoken">0</b><span>spoken answers</span></div>
+        <div class="stat"><b id="stat-calls">0</b><span>family calls saved</span></div>
+      </div>
+     </section>
+
+     <section class="pcard">
       <h3>No mic? Tap a line to say it</h3>
       <div class="say-chips">
         <button data-say="Mujhe pension ka form bharna hai">Mujhe pension ka form bharna hai</button>
@@ -92,15 +108,20 @@
         <input id="panel-input" placeholder="Or type anything…" autocomplete="off" aria-label="Type a line">
         <button type="submit">Say</button>
       </form>
+     </section>
 
+     <section class="pcard">
       <h3>What MAAai sees on screen</h3>
       <p class="tree-note">The accessibility tree: every button and box, with its role, label and position. On a real Android phone this comes from the AccessibilityService. Secret fields like the OTP are marked and their values are never sent.</p>
       <div class="tree-count" id="tree-count"></div>
       <ul class="tree" id="tree"></ul>
       <details class="tree-json-wrap"><summary>What the AI model would receive (JSON)</summary><pre id="tree-json"></pre></details>
+     </section>
 
+     <section class="pcard">
       <h3>What MAAai heard and said</h3>
       <ul class="log" id="log"></ul>
+     </section>
     </aside>
   </main>
 

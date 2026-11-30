@@ -60,9 +60,35 @@
   }
   function setStep(n, total) {
     $('cap-step').textContent = n ? `Step ${n} of ${total}` : '';
+    $('cap-progress').hidden = !n;
+    if (n) $('cap-progress').firstElementChild.style.width = Math.round((n / total) * 100) + '%';
   }
   function setBubble(state) {
     $('bubble').dataset.state = state;
+    $('caption').classList.toggle('listening', state === 'listening');
+  }
+
+  // Session score: shows how much MAAai did with no human help.
+  const stats = { tasks: 0, spoken: 0, calls: 0 };
+  function bump(key, n) {
+    stats[key] += n || 1;
+    const el = $('stat-' + key);
+    if (el) el.textContent = stats[key];
+  }
+  function confetti() {
+    const box = document.createElement('div');
+    box.className = 'confetti';
+    const colors = ['#ff8a3d', '#7b4dff', '#1fbf8f', '#ffc49b', '#9a74ff', '#ffffff'];
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElement('i');
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = 1.6 + Math.random() * 1.6 + 's';
+      c.style.animationDelay = Math.random() * .5 + 's';
+      box.appendChild(c);
+    }
+    $('phone').appendChild(box);
+    setTimeout(() => box.remove(), 4000);
   }
   function showYN(on) {
     $('cap-yn').hidden = !on;
@@ -98,25 +124,49 @@
     $('act-type').textContent = '⌨️ ' + tr('btn_type');
   }
 
+  // Place the ring exactly on the target. The ring lives inside the phone frame, so we
+  // measure from the frame's inner edge (clientLeft/Top skips its border), and keep the
+  // ring glued to the target every frame (scrolling, font size, screen changes).
+  let ringTrack = null;
+  function placeRing() {
+    const ring = $('ring');
+    const el = S.ringId && Phone.find(S.ringId);
+    if (!el || !el.isConnected) { ring.hidden = true; ringTrack = null; return; }
+    const phoneEl = $('phone');
+    const phone = phoneEl.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const pad = ring.classList.contains('big') ? 12 : 6;
+    const x = r.left - phone.left - phoneEl.clientLeft - pad;
+    const y = r.top - phone.top - phoneEl.clientTop - pad;
+    ring.style.transform = `translate(${x}px, ${y}px)`;
+    ring.style.width = r.width + pad * 2 + 'px';
+    ring.style.height = r.height + pad * 2 + 'px';
+    ringTrack = requestAnimationFrame(placeRing);
+  }
   function highlight(id, big) {
     const ring = $('ring');
     const el = id && Phone.find(id);
     if (!el) { ring.hidden = true; S.ringId = null; return false; }
+    // Keep the target above the caption card, not hidden behind it.
+    const screen = $('screen');
+    const cap = $('caption');
+    screen.style.scrollPaddingBottom = (cap.hidden ? 20 : cap.offsetHeight + 20) + 'px';
+    screen.style.paddingBottom = (cap.hidden ? 0 : cap.offsetHeight) + 'px';
     el.scrollIntoView({ block: 'nearest' });
-    const phone = $('phone').getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    const pad = big ? 16 : 8;
-    ring.style.left = r.left - phone.left - pad + 'px';
-    ring.style.top = r.top - phone.top - pad + 'px';
-    ring.style.width = r.width + pad * 2 + 'px';
-    ring.style.height = r.height + pad * 2 + 'px';
+    S.ringId = id;
     ring.classList.toggle('big', !!big);
     ring.hidden = false;
-    S.ringId = id;
+    if (ringTrack) cancelAnimationFrame(ringTrack);
+    placeRing();
     refreshTree();
     return true;
   }
-  function clearHighlight() { $('ring').hidden = true; S.ringId = null; refreshTree(); }
+  function clearHighlight() {
+    $('ring').hidden = true; S.ringId = null;
+    if (ringTrack) cancelAnimationFrame(ringTrack);
+    ringTrack = null;
+    refreshTree();
+  }
 
   /* ---------- what MAAai sees: the accessibility tree ---------- */
 
@@ -197,7 +247,11 @@
     setHeard(tr('listening'));
     const r = await Voice.listen({
       onPartial: (t) => setHeard(t),
-      onLevel: (lv) => $('bubble').style.setProperty('--lv', Math.min(1, lv * 12).toFixed(2))
+      onLevel: (lv) => {
+        const v = Math.min(1, lv * 12).toFixed(2);
+        $('bubble').style.setProperty('--lv', v);
+        $('caption').style.setProperty('--lv', v);
+      }
     });
     setBubble('waiting');
     if (r.error === 'cancelled') return;
@@ -220,6 +274,7 @@
     S.silences = 0; S.netFails = 0;
     if (S.state === 'idle' || S.state === 'done') { S.state = 'asking'; S.expect = 'task'; }
     log('user', text, r);
+    if (r.source !== 'typed') bump('spoken');
     setHeard(text);
     updateLang(text);
 
@@ -562,6 +617,9 @@
     S.state = 'done';
     S.task = null;
     setBubble('done');
+    bump('tasks');
+    bump('calls');
+    confetti();
     await sayId(t.done);
     setTimeout(() => { if (S.state === 'done') { S.state = 'idle'; setBubble('idle'); } }, 2500);
   }
@@ -715,7 +773,6 @@
       sendText(v);
     });
     document.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => sendText(b.dataset.say)));
-    window.addEventListener('resize', () => { if (S.ringId) highlight(S.ringId, $('ring').classList.contains('big')); });
 
     // Keep the bubble just above the caption card so it never covers Yes / No.
     const placeBubble = () => {
