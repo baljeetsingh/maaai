@@ -6,7 +6,7 @@ test('key check ignores blanks and placeholders', () => {
   assert.equal(W.isKeySet(''), false);
   assert.equal(W.isKeySet(undefined), false);
   assert.equal(W.isKeySet('your-openai-key-here'), false);
-  assert.equal(W.isKeySet('sk-proj-abcdefghijklmnopqrstuvwxyz123456'), true);
+  assert.equal(W.isKeySet('test-key-' + 'a'.repeat(30)), true);
 });
 
 test('summarizes verbose_json into confidence signals', () => {
