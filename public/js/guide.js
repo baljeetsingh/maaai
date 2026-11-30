@@ -77,31 +77,52 @@
   }
 
   // Quick replies: only the few answers that make sense right now (like smart replies).
-  const FIELD_REPLIES = {
-    name: [['Kamla Patel', 'Mera naam Kamla Patel hai']],
-    dob: [['10 March 1960', 'das March unnees sau saath'], ['10/03/1960', '10/03/1960']],
-    phone: [['98765 43210', 'nau aath saat chhe paanch chaar teen do ek shunya']],
-    place: [['Railway station', 'railway station'], ['Mandir', 'mandir'], ['Market', 'market']]
+  // Each chip shows and says words in the language picked at the top: [label, what it says].
+  const CHIP = {
+    yes: { en: ['✅ Yes', 'yes'], hinglish: ['✅ Haan', 'haan'], hi: ['✅ हाँ', 'हाँ'], gu: ['✅ હા', 'હા'] },
+    no: { en: ['❌ No', 'no'], hinglish: ['❌ Nahin', 'nahin'], hi: ['❌ नहीं', 'नहीं'], gu: ['❌ ના', 'ના'] },
+    again: { en: ['🔁 Say again', 'repeat'], hinglish: ['🔁 Phir se', 'phir se boliye'], hi: ['🔁 फिर से', 'फिर से बोलिए'], gu: ['🔁 ફરીથી', 'ફરીથી બોલો'] },
+    where: { en: ['👀 Where?', 'where is it'], hinglish: ['👀 Kahan hai?', 'kahan hai'], hi: ['👀 कहाँ है?', 'कहाँ है'], gu: ['👀 ક્યાં છે?', 'ક્યાં છે'] },
+    slow: { en: ['🐢 Slower', 'slowly please'], hinglish: ['🐢 Dheere', 'dheere boliye'], hi: ['🐢 धीरे', 'धीरे बोलिए'], gu: ['🐢 ધીમે', 'ધીમે બોલો'] },
+    stop: { en: ['✋ Stop', 'stop'], hinglish: ['✋ Ruko', 'ruko'], hi: ['✋ रुको', 'रुको'], gu: ['✋ રોકો', 'રોકો'] },
+    pension: { en: ['🏛️ Pension form', 'I want to fill the pension form'], hinglish: ['🏛️ Pension form', 'Mujhe pension ka form bharna hai'], hi: ['🏛️ पेंशन फॉर्म', 'मुझे पेंशन का फॉर्म भरना है'], gu: ['🏛️ પેન્શન ફોર્મ', 'મારે પેન્શન ફોર્મ ભરવું છે'] },
+    ride: { en: ['🛺 Ride to station', 'Book a ride to the station'], hinglish: ['🛺 Station jaana hai', 'Station ke liye gaadi book karni hai'], hi: ['🛺 स्टेशन जाना है', 'मुझे स्टेशन जाना है'], gu: ['🛺 સ્ટેશન જવું છે', 'મારે સ્ટેશન જવું છે'] },
+    font: { en: ['🔠 Bigger letters', 'Make the letters bigger'], hinglish: ['🔠 Bade akshar', 'Akshar bade karo'], hi: ['🔠 बड़े अक्षर', 'अक्षर बड़े करो'], gu: ['🔠 મોટા અક્ષર', 'અક્ષર મોટા કરો'] }
   };
+  const PLACE_CHIP = {
+    station: { en: 'Railway station', hi: 'स्टेशन', gu: 'સ્ટેશન' },
+    mandir: { en: 'Temple', hinglish: 'Mandir', hi: 'मंदिर', gu: 'મંદિર' },
+    market: { en: 'Market', hinglish: 'Bazaar', hi: 'बाज़ार', gu: 'બજાર' }
+  };
+  const FIELD_REPLIES = {
+    name: () => [['Kamla Patel', 'Mera naam Kamla Patel hai']],
+    dob: () => [['10 March 1960', 'das March unnees sau saath'], ['10/03/1960', '10/03/1960']],
+    phone: () => [['98765 43210', '98765 43210']],
+    place: (lang) => Object.keys(PLACE_CHIP).map((k) => {
+      const t = PLACE_CHIP[k][lang] || PLACE_CHIP[k].en;
+      return [t, t];
+    })
+  };
+  const chip = (id) => CHIP[id][S.lang] || CHIP[id].en;
   let quickKey = '';
   function updateQuick() {
     const box = $('quick');
     if (!box) return;
     let items, hint;
     if (S.yn) {
-      items = [['✅ Haan', 'haan'], ['❌ Nahin', 'nahin'], ['🔁 Phir se boliye', 'phir se boliye']];
+      items = [chip('yes'), chip('no'), chip('again')];
       hint = 'MAAai is asking yes or no';
     } else if (S.fieldStep && FIELD_REPLIES[S.fieldStep.field]) {
-      items = FIELD_REPLIES[S.fieldStep.field].concat([['🔁 Phir se', 'phir se boliye']]);
+      items = FIELD_REPLIES[S.fieldStep.field](S.lang).concat([chip('again')]);
       hint = 'Say your answer';
     } else if (S.state === 'guiding') {
-      items = [['👀 Kahan hai?', 'kahan hai'], ['🔁 Phir se', 'phir se boliye'], ['🐢 Dheere', 'dheere boliye'], ['✋ Ruko', 'ruko']];
+      items = [chip('where'), chip('again'), chip('slow'), chip('stop')];
       hint = 'While you tap';
     } else {
-      items = [['🏛️ Pension form', 'Mujhe pension ka form bharna hai'], ['🛺 Ride to station', 'Station ke liye gaadi book karni hai'], ['🔠 Bigger letters', 'Make the letters bigger']];
+      items = [chip('pension'), chip('ride'), chip('font')];
       hint = 'Tap to say it';
     }
-    const key = items.map((x) => x[1]).join('|');
+    const key = items.map((x) => x.join('=')).join('|');
     if (key === quickKey) return;
     quickKey = key;
     $('quick-hint').textContent = hint;
@@ -163,6 +184,7 @@
     $('privacy').textContent = '🔒 ' + tr('privacy');
   }
   function labels() {
+    $('type-input').placeholder = tr('type_placeholder');
     $('btn-yes').textContent = tr('btn_yes');
     $('btn-no').textContent = tr('btn_no');
     // Icon on top, word below. The icon is hidden from screen readers.
@@ -323,11 +345,11 @@
   // Names, dates and numbers say little about the language, so only requests and
   // commands (or Hindi script) switch the reply language.
   function updateLang(text) {
-    // Gujarati was picked by hand, and the parser cannot spot Gujarati yet: keep it.
-    if (S.lang === 'gu' && Voice.recLang && Voice.recLang() === 'gu-IN') { labels(); return; }
+    // Gujarati was picked at the top: keep it, unless the person switches to Hindi script.
+    if (S.lang === 'gu' && Voice.recLang && Voice.recLang() === 'gu-IN' && P.detectLang(text) !== 'hi') { labels(); return; }
     const lang = P.detectLang(text);
     const freeSpeech = S.expect === 'task' || S.expect === 'command';
-    if (lang === 'hi' || (freeSpeech && P.tokens(text).length >= 3)) S.lang = lang;
+    if (lang === 'hi' || lang === 'gu' || (freeSpeech && P.tokens(text).length >= 3)) S.lang = lang;
     labels();
   }
 
@@ -798,7 +820,7 @@
       badge.textContent = '⌨️ Typing mode';
       note.textContent = 'This browser has no speech input. Open in Chrome, or type below.';
     }
-    $('lang-row').hidden = mode !== 'browser';
+    // The language picker in the top bar stays on in every mode: it also sets the reply language.
     $('mode-dot').className = 'dot dot-' + mode;
     note.textContent += Voice.natural() ? ' Replies use a natural OpenAI voice.' : ' Replies use the device voice.';
   }
@@ -816,6 +838,7 @@
       Voice.setRecLang(e.target.value);
       S.lang = REC_LANG[e.target.value] || 'en';
       labels();
+      updateQuick();
     });
 
     $('bubble').addEventListener('click', onBubble);

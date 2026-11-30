@@ -18,6 +18,19 @@
     <div class="hero" aria-hidden="true">
       <span>🗣️ Hindi · Hinglish · English</span><span>📝 Fills forms by voice</span><span>🔒 OTP stays yours</span><span>🛡️ Scam warnings</span>
     </div>
+    <div class="top-lang" id="lang-row">
+      <span id="lang-label">I speak</span>
+      <div class="seg seg-glass" role="radiogroup" aria-labelledby="lang-label">
+        <button type="button" class="on" data-lang="en-IN" role="radio" aria-checked="true">English · Hinglish</button>
+        <button type="button" data-lang="hi-IN" role="radio" aria-checked="false" lang="hi">हिन्दी</button>
+        <button type="button" data-lang="gu-IN" role="radio" aria-checked="false" lang="gu">ગુજરાતી</button>
+      </div>
+      <select id="lang-select" hidden aria-hidden="true" tabindex="-1">
+        <option value="en-IN">English / Hinglish (India)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+      </select>
+    </div>
     <div class="badge" id="mode-badge">…</div>
   </header>
 
@@ -28,19 +41,6 @@
       <h2>Say it.<span class="hl">MAAai shows the way.</span></h2>
       <p class="sub">Tap the <b class="pill-mini"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MAA<span class="ai">ai</span></b> button and speak, or pick a task.</p>
       <div class="status-row"><span class="dot" id="mode-dot"></span><span id="mode-note"></span></div>
-      <div class="lang-row" id="lang-row">
-        <span>I speak</span>
-        <div class="seg" role="radiogroup" aria-label="Speech language">
-          <button type="button" class="on" data-lang="en-IN" role="radio" aria-checked="true">English · Hinglish</button>
-          <button type="button" data-lang="hi-IN" role="radio" aria-checked="false" lang="hi">हिन्दी</button>
-          <button type="button" data-lang="gu-IN" role="radio" aria-checked="false" lang="gu">ગુજરાતી</button>
-        </div>
-        <select id="lang-select" hidden>
-          <option value="en-IN">English / Hinglish (India)</option>
-          <option value="hi-IN">हिन्दी (Hindi)</option>
-          <option value="gu-IN">ગુજરાતી (Gujarati)</option>
-        </select>
-      </div>
      </section>
 
      <section class="pcard settings" id="settings-card" hidden aria-labelledby="settings-title">

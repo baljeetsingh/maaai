@@ -267,3 +267,28 @@ test('helpers: edit distance and sound key', () => {
   assert.equal(P.soundKey('stashan'), P.soundKey('station'));
   assert.equal(P.fuzzyWord('na', 'nai'), false);
 });
+
+test('Gujarati: yes, no and the language', () => {
+  assert.equal(P.yesNo('હા'), 'yes');
+  assert.equal(P.yesNo('હા, બરાબર'), 'yes');
+  assert.equal(P.yesNo('ના'), 'no');
+  assert.equal(P.yesNo('સાચું નથી'), 'no');
+  // "ના" inside "નામ" (name) is not a no.
+  assert.equal(P.yesNo('મારું નામ કમલા છે'), null);
+  assert.equal(P.detectLang('મારે સ્ટેશન જવું છે'), 'gu');
+  assert.equal(P.detectLang('मुझे स्टेशन जाना है'), 'hi');
+});
+
+test('Gujarati: commands, tasks, places and digits', () => {
+  assert.equal(P.matchCommand('ક્યાં છે'), 'where');
+  assert.equal(P.matchCommand('ફરીથી બોલો'), 'repeat');
+  assert.equal(P.matchCommand('ધીમે બોલો'), 'slow');
+  assert.equal(P.matchCommand('રોકો'), 'stop');
+  assert.equal(P.matchCommand('અટકો'), 'stop');
+  assert.equal(P.matchCommand('થઈ ગયું'), 'done');
+  assert.equal(P.matchIntent('મારે પેન્શન ફોર્મ ભરવું છે').task, 'pension');
+  assert.equal(P.matchIntent('મારે સ્ટેશન જવું છે').task, 'ride');
+  assert.equal(P.matchIntent('અક્ષર મોટા કરો').task, 'font');
+  assert.equal(P.extractPlace('મંદિર જવું છે'), 'mandir');
+  assert.equal(P.extractPhone('૯૮૭૬૫ ૪૩૨૧૦'), '9876543210');
+});

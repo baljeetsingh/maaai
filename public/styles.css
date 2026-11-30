@@ -57,6 +57,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 }
 .hero { display: flex; gap: 8px; flex-wrap: wrap; }
 .hero span { border: 1px solid var(--glass-line); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: #e9e4ff; white-space: nowrap; }
+/* Language picker in the top bar: a glass segmented control, always in reach. */
+.top-lang { display: flex; align-items: center; gap: 10px; margin-left: auto; color: var(--lav2); font-size: 13px; font-weight: 600; }
+.top .top-lang + .badge { margin-left: 0; }
+.top .seg-glass { background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(8px); }
+.top .seg-glass button { color: #e9e4ff; min-height: 40px; font-size: 14px; }
+.top .seg-glass button.on { background: #fff; color: var(--ink); }
+.top .seg-glass button:not(.on):hover { background: rgba(255, 255, 255, .1); }
 
 .stage {
   --ph: clamp(620px, calc(100vh - 110px), 820px);   /* phone height: fits the window */
@@ -368,6 +375,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .pref-no-right .stage { grid-template-columns: minmax(280px, 1fr) auto minmax(0, 1fr); }
 
 /* laptop: phone + one column (left panel moves under) */
+/* The language picker needs the room more than the feature chips do. */
+@media (max-width: 1560px) {
+  .hero { display: none; }
+}
 @media (max-width: 1180px) {
   .stage { grid-template-columns: auto minmax(300px, 1fr); }
   .panel-left { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
@@ -388,6 +399,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   .phone { border-width: 8px; border-radius: 34px; min-width: 0; width: 100%; }
   .cap-text { font-size: 18px; }
   .hero { display: none; }
+  .top-lang { width: 100%; margin-left: 0; justify-content: space-between; }
+  .top-lang .seg { flex: 1; }
+  .top-lang .seg button { flex: 1; padding: 7px 6px; }
 }
 
 /* accessibility tree view */

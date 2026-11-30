@@ -31,12 +31,14 @@
   ]);
 
   /**
-   * Turn Devanagari digits (०-९) into ASCII digits (0-9).
+   * Turn Devanagari (०-९) and Gujarati (૦-૯) digits into ASCII digits (0-9).
    * @param {string} text
    * @returns {string}
    */
   function asciiDigits(text) {
-    return String(text || '').replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x0966));
+    return String(text || '')
+      .replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x0966))
+      .replace(/[૦-૯]/g, (c) => String(c.charCodeAt(0) - 0x0AE6));
   }
 
   /**
@@ -91,12 +93,18 @@
     return countAny(text, list) > 0;
   }
 
+  // Hindi keywords, and Gujarati ones of 4+ letters, may match inside a word ("પેન્શનનું").
+  // Short Gujarati words like "હા" and "ના" must stand alone, so "નામ" is never a no.
+  function inside(k) {
+    return DEV.test(k) || (GUJ.test(k) && k.length >= 4);
+  }
+
   function countAny(text, list) {
     const n = ' ' + normalize(text) + ' ';
     const sq = squash(n);
     let count = 0;
     for (const k of list) {
-      if (DEV.test(k) ? n.includes(k) : (n.includes(' ' + k + ' ') || sq.includes(' ' + squash(k) + ' '))) count++;
+      if (inside(k) ? n.includes(k) : (n.includes(' ' + k + ' ') || sq.includes(' ' + squash(k) + ' '))) count++;
     }
     return count;
   }
@@ -169,7 +177,7 @@
     }
     const used = new Set();
     for (const k of list) {
-      if (k.includes(' ') || DEV.test(k) || exact.includes(squash(k))) continue;
+      if (k.includes(' ') || DEV.test(k) || GUJ.test(k) || exact.includes(squash(k))) continue;
       const hit = toks.find((t) => !used.has(t) && !exact.includes(squash(t)) && fuzzyWord(t, k));
       if (hit) { used.add(hit); score += 0.5; fuzzy = true; words.push(hit); }
     }
@@ -179,11 +187,12 @@
   /**
    * Which language the person spoke.
    * @param {string} text
-   * @returns {'hi'|'hinglish'|'en'} 'hi' for Devanagari or Gujarati script,
+   * @returns {'hi'|'gu'|'hinglish'|'en'} 'hi' for Devanagari, 'gu' for Gujarati script,
    *   'hinglish' for Hindi words in Latin script, else 'en'.
    */
   function detectLang(text) {
-    if (DEV.test(text) || GUJ.test(text)) return 'hi';
+    if (GUJ.test(text)) return 'gu';
+    if (DEV.test(text)) return 'hi';
     const hits = tokens(text).filter((w) => HINGLISH_WORDS.has(w)).length;
     return hits >= 1 ? 'hinglish' : 'en';
   }
@@ -191,18 +200,21 @@
   const INTENTS = {
     pension: ['pension', 'pention', 'pensioner', 'form', 'apply', 'aavedan', 'avedan', 'vridha', 'vriddha', 'old age',
       'budhapa', 'budhape', 'retirement', 'retired', 'senior citizen', 'yojana', 'scheme', 'sarkari paisa',
-      'पेंशन', 'पैंशन', 'फॉर्म', 'फार्म', 'फ़ॉर्म', 'आवेदन', 'वृद्धा', 'वृद्धावस्था', 'बुढ़ापा', 'बुढ़ापे', 'योजना'],
+      'पेंशन', 'पैंशन', 'फॉर्म', 'फार्म', 'फ़ॉर्म', 'आवेदन', 'वृद्धा', 'वृद्धावस्था', 'बुढ़ापा', 'बुढ़ापे', 'योजना',
+      'પેન્શન', 'પેંશન', 'ફોર્મ', 'અરજી', 'યોજના', 'વૃદ્ધ'],
     ride: ['ride', 'cab', 'taxi', 'auto', 'gaadi', 'gadi', 'car', 'book', 'station', 'mandir', 'temple',
       'market', 'bazaar', 'bazar', 'hospital', 'jana', 'jaana', 'chalo', 'rickshaw', 'riksha', 'rikshaw',
       'uber', 'ola', 'airport', 'bus stand', 'le chalo', 'pahuncha', 'pahunchna', 'pahunchao', 'chhod do',
       'gaadi bulao', 'drop',
       'जाना', 'चलो', 'गाड़ी', 'गाड़ी', 'गाडी', 'टैक्सी', 'ऑटो', 'कैब', 'राइड', 'स्टेशन', 'मंदिर', 'बाजार', 'बाज़ार',
-      'अस्पताल', 'बुक', 'रिक्शा', 'पहुंचा', 'पहुँचा', 'छोड़'],
+      'अस्पताल', 'बुक', 'रिक्शा', 'पहुंचा', 'पहुँचा', 'छोड़',
+      'ગાડી', 'રિક્ષા', 'રીક્ષા', 'ટેક્સી', 'સ્ટેશન', 'મંદિર', 'બજાર', 'હોસ્પિટલ', 'દવાખાન', 'જવું', 'જવુ', 'જાવું', 'બુક', 'પહોંચ'],
     font: ['font', 'letters', 'letter', 'text', 'akshar', 'bada', 'bade', 'badi', 'mota', 'size', 'bigger',
       'zoom', 'padh', 'dikhta', 'dikhai', 'chhote', 'chhota', 'larger', 'large', 'enlarge', 'magnify',
       'likhai', 'chashma', 'nazar', 'aankh', 'aankhen',
       'अक्षर', 'बड़ा', 'बड़ा', 'बड़े', 'बड़े', 'बडा', 'मोटा', 'पढ़', 'पढ़', 'फॉन्ट', 'साइज़', 'साइज', 'छोटे',
-      'लिखाई', 'चश्मा', 'नज़र', 'नजर', 'आँख', 'आंख']
+      'लिखाई', 'चश्मा', 'नज़र', 'नजर', 'आँख', 'आंख',
+      'અક્ષર', 'મોટા', 'મોટું', 'મોટુ', 'વાંચ', 'ચશ્મા', 'ફોન્ટ', 'સાઇઝ', 'આંખ']
   };
 
   /**
@@ -232,12 +244,15 @@
   }
 
   const COMMANDS = {
-    stop: ['stop', 'ruko', 'ruk jao', 'ruk jaiye', 'bas', 'band karo', 'cancel', 'रुको', 'रुक जाओ', 'रुकिए', 'बस', 'बंद करो'],
-    back: ['back', 'go back', 'peeche', 'piche', 'wapas', 'wapis', 'पीछे', 'वापस'],
-    repeat: ['repeat', 'again', 'phir se', 'fir se', 'dobara', 'dubara', 'ek baar aur', 'kya bola', 'pardon', 'फिर से', 'दोबारा', 'क्या बोला', 'एक बार और'],
-    slow: ['slow', 'slowly', 'dheere', 'dhire', 'aaram se', 'धीरे', 'आराम से'],
-    where: ['where', 'kahan', 'kaha', 'kidhar', 'dikh nahi', 'dikh nahin', 'nahi dikh', 'cant see', 'cannot see', 'कहाँ', 'कहां', 'किधर', 'दिख नहीं', 'नहीं दिख'],
-    done: ['done', 'i did it', 'did it', 'ho gaya', 'ho gya', 'hogaya', 'kar diya', 'kar liya', 'हो गया', 'कर दिया', 'कर लिया']
+    stop: ['stop', 'ruko', 'ruk jao', 'ruk jaiye', 'bas', 'band karo', 'cancel', 'रुको', 'रुक जाओ', 'रुकिए', 'बस', 'बंद करो',
+      'રોકો', 'અટકો', 'થોભો', 'બંધ કરો', 'ઊભા રહો'],
+    back: ['back', 'go back', 'peeche', 'piche', 'wapas', 'wapis', 'पीछे', 'वापस', 'પાછળ', 'પાછા'],
+    repeat: ['repeat', 'again', 'phir se', 'fir se', 'dobara', 'dubara', 'ek baar aur', 'kya bola', 'pardon', 'फिर से', 'दोबारा', 'क्या बोला', 'एक बार और',
+      'ફરીથી', 'ફરી', 'ફરી બોલો'],
+    slow: ['slow', 'slowly', 'dheere', 'dhire', 'aaram se', 'धीरे', 'आराम से', 'ધીમે', 'ધીરે'],
+    where: ['where', 'kahan', 'kaha', 'kidhar', 'dikh nahi', 'dikh nahin', 'nahi dikh', 'cant see', 'cannot see', 'कहाँ', 'कहां', 'किधर', 'दिख नहीं', 'नहीं दिख',
+      'ક્યાં', 'દેખાતું નથી', 'દેખાતુ નથી'],
+    done: ['done', 'i did it', 'did it', 'ho gaya', 'ho gya', 'hogaya', 'kar diya', 'kar liya', 'हो गया', 'कर दिया', 'कर लिया', 'થઈ ગયું', 'થઇ ગયું', 'કરી દીધું']
   };
 
   /**
@@ -263,10 +278,12 @@
         'share', 'bata', 'batao', 'bank', 'फोन', 'फ़ोन', 'कॉल', 'माँग', 'मांग', 'बता', 'बैंक']);
   }
 
-  const NO = ['no', 'nope', 'nahin', 'nahi', 'nai', 'na', 'nhi', 'naa', 'nahi ji', 'mat karo', 'cancel karo', 'galat', 'wrong', 'mat', 'नहीं', 'नही', 'ना', 'गलत', 'मत'];
+  const NO = ['no', 'nope', 'nahin', 'nahi', 'nai', 'na', 'nhi', 'naa', 'nahi ji', 'mat karo', 'cancel karo', 'galat', 'wrong', 'mat', 'नहीं', 'नही', 'ना', 'गलत', 'मत',
+    'ના', 'નહીં', 'નહિ', 'નથી', 'ખોટું', 'ખોટુ'];
   const YES = ['yes', 'yeah', 'yep', 'ya', 'haan', 'han', 'haa', 'ha', 'ji', 'theek', 'thik', 'sahi', 'ok', 'okay',
     'correct', 'right', 'bilkul', 'haanji', 'hanji', 'sure', 'achha', 'acha', 'chalega', 'go ahead', 'kar do', 'bhej do', 'book karo', 'confirm',
-    'हाँ', 'हां', 'हा', 'जी', 'ठीक', 'सही', 'बिल्कुल', 'भेज दो', 'कर दो', 'ओके'];
+    'हाँ', 'हां', 'हा', 'जी', 'ठीक', 'सही', 'बिल्कुल', 'भेज दो', 'कर दो', 'ओके',
+    'હા', 'હાં', 'હાજી', 'જી', 'બરાબર', 'સાચું', 'સાચુ', 'ઠીક', 'ઓકે'];
 
   /**
    * Read a yes or a no. "No" wins, so "sahi nahi hai" is a no.
@@ -579,10 +596,10 @@
   }
 
   const PLACES = {
-    station: ['station', 'railway', 'stesan', 'स्टेशन', 'रेलवे'],
-    mandir: ['mandir', 'temple', 'मंदिर'],
-    market: ['market', 'bazaar', 'bazar', 'baazar', 'बाजार', 'बाज़ार', 'मार्केट'],
-    hospital: ['hospital', 'aspatal', 'haspatal', 'अस्पताल', 'हॉस्पिटल']
+    station: ['station', 'railway', 'stesan', 'स्टेशन', 'रेलवे', 'સ્ટેશન', 'રેલવે'],
+    mandir: ['mandir', 'temple', 'मंदिर', 'મંદિર'],
+    market: ['market', 'bazaar', 'bazar', 'baazar', 'बाजार', 'बाज़ार', 'मार्केट', 'બજાર', 'માર્કેટ'],
+    hospital: ['hospital', 'aspatal', 'haspatal', 'अस्पताल', 'हॉस्पिटल', 'હોસ્પિટલ', 'દવાખાન']
   };
 
   /**
