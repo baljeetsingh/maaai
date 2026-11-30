@@ -1,5 +1,5 @@
 /*
- * MOM.ai guide engine: the voice flow, step by step guidance and every "something went wrong" path.
+ * MAAai guide engine: the voice flow, step by step guidance and every "something went wrong" path.
  * States: idle -> asking -> (confirm) -> guiding -> done. Answers are expected as:
  *   task | yesno | field | command
  */
@@ -118,7 +118,7 @@
   }
   function clearHighlight() { $('ring').hidden = true; S.ringId = null; refreshTree(); }
 
-  /* ---------- what MOM.ai sees: the accessibility tree ---------- */
+  /* ---------- what MAAai sees: the accessibility tree ---------- */
 
   const ROLE_ICON = { button: '🔘', textbox: '✏️', password: '🔒', slider: '🎚️', text: '🔤' };
   let treeTimer = null;
@@ -159,7 +159,7 @@
     if (meta && meta.source) bits.push(meta.source);
     if (meta && typeof meta.confidence === 'number') bits.push('conf ' + Math.round(meta.confidence * 100) + '%');
     if (meta && meta.lang) bits.push(meta.lang);
-    li.innerHTML = `<b>${who === 'mom' ? 'MOM.ai' : who === 'user' ? 'You' : 'System'}</b> <span></span>` +
+    li.innerHTML = `<b>${who === 'mom' ? 'MAAai' : who === 'user' ? 'You' : 'System'}</b> <span></span>` +
       (bits.length ? ` <small>${bits.join(' · ')}</small>` : '');
     li.querySelector('span').textContent = text;
     const list = $('log');
@@ -440,7 +440,7 @@
     if (token === S.token) startNoTapTimer();
   }
 
-  // After a clear yes, MOM.ai presses the button inside our own mock app.
+  // After a clear yes, MAAai presses the button inside our own mock app.
   function pressFor(step, id) {
     S.tapped = id;
     Phone.press(id);
@@ -653,7 +653,7 @@
   async function init() {
     Phone.init($('screen'));
     let cfg = { whisper: false };
-    try { cfg = await (await fetch('/api/config')).json(); } catch (e) { /* offline: browser mode */ }
+    try { cfg = await (await fetch('api/config')).json(); } catch (e) { /* offline: browser mode */ }
     const mode = Voice.init(cfg);
 
     const badge = $('mode-badge');

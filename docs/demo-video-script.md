@@ -1,4 +1,4 @@
-# MOM.ai demo video script
+# MAAai demo video script
 
 For the teammate who records the video. Total length: **2 minutes 55 seconds**. Hard limit is 3 minutes.
 
@@ -11,11 +11,11 @@ For the teammate who records the video. Total length: **2 minutes 55 seconds**. 
 ### Get the app running
 
 ```bash
-git clone https://github.com/baljeetsingh/mom-ai.git
+git clone https://github.com/baljeetsingh/maaai.git
 ```
 
 ```bash
-cd mom-ai
+cd maaai
 ```
 
 ```bash
@@ -27,7 +27,7 @@ Wait until the terminal says the server is running on port 3000.
 ### Optional: better speech with OpenAI Whisper
 
 The app works with no key. It uses free browser speech by default.
-To switch to OpenAI Whisper, make a file called `.env` in the `mom-ai` folder with this one line:
+To switch to OpenAI Whisper, make a file called `.env` in the `maaai` folder with this one line:
 
 ```
 OPENAI_API_KEY=your key here
@@ -41,12 +41,12 @@ Never show the `.env` file or the key on screen.
 1. Open **Google Chrome** (not Safari, not Firefox). Browser speech works best in Chrome.
 2. Go to **http://localhost:3000**
 3. When Chrome asks to use the microphone, click **Allow**.
-4. Turn the computer volume up. MOM.ai speaks out loud.
+4. Turn the computer volume up. MAAai speaks out loud.
 
 ### Recording tips
 
 - Record in a quiet room. Use a headset or a good mic.
-- Use OBS (free) so you capture the screen, your voice and MOM.ai's voice together. QuickTime on a Mac does not record the computer's own sound.
+- Use OBS (free) so you capture the screen, your voice and MAAai's voice together. QuickTime on a Mac does not record the computer's own sound.
 - Zoom Chrome so the phone frame fills most of the screen (Cmd and plus).
 - Speak slowly and clearly, like an older user would. Pause after each answer.
 - Use only the **fake test data** below. Never use a real name, phone number or OTP.
@@ -65,31 +65,31 @@ Never show the `.env` file or the key on screen.
 
 ## 2. Shot list
 
-Lines in **bold quotes** are what you say. Lines marked *MOM.ai* are what the app should say back (roughly).
+Lines in **bold quotes** are what you say. Lines marked *MAAai* are what the app should say back (roughly).
 
 ### Shot 1. Hook: the problem (0:00 to 0:15, 15 seconds)
 
-**Screen:** Title card "MOM.ai" with the purple M bubble. Or the app home screen.
+**Screen:** Title card "MAAai" with the purple M bubble. Or the app home screen.
 
 **Voice over (you):**
-> "India has about 150 million people over 60. Many have a smartphone. But apps speak app English, with tiny boxes and confusing buttons. So they call their children, or hand their phone and OTP to a stranger. MOM.ai fixes that, by voice, in their own language."
+> "India has about 150 million people over 60. Many have a smartphone. But apps speak app English, with tiny boxes and confusing buttons. So they call their children, or hand their phone and OTP to a stranger. MAAai fixes that, by voice, in their own language."
 
 ---
 
-### Shot 2. Meet MOM.ai (0:15 to 0:25, 10 seconds)
+### Shot 2. Meet MAAai (0:15 to 0:25, 10 seconds)
 
 **Screen:** The phone frame with the purple "M" bubble and the caption bar.
 
 **Voice over:**
-> "This is MOM.ai. Tap the bubble and just talk. Hindi, Hinglish or English."
+> "This is MAAai. Tap the bubble and just talk. Hindi, Hinglish or English."
 
 ---
 
 ### Shot 3. Hero flow: pension form by voice (0:25 to 1:25, 60 seconds)
 
-**Screen:** The phone home screen. Start from here. MOM.ai will guide you into the app.
+**Screen:** The phone home screen. Start from here. MAAai will guide you into the app.
 
-| Time | You do | You say | MOM.ai (expect) |
+| Time | You do | You say | MAAai (expect) |
 |---|---|---|---|
 | 0:25 | Tap the M bubble | **"Mujhe pension ka form bharna hai."** | "Aapko pension ka form bharna hai. Sahi hai?" |
 | 0:31 | | **"Haan."** | Ring on the orange 'Pension Seva' box. "Step 1 of 8..." |
@@ -101,12 +101,12 @@ Lines in **bold quotes** are what you say. Lines marked *MOM.ai* are what the ap
 | 1:02 | | **"Haan ji."** | "Apna das ank ka mobile number boliye." |
 | 1:05 | | **"Nau aath saat chhe paanch, chaar teen do ek shunya."** | Fills the number. Reads it back digit by digit. "Sahi hai?" |
 | 1:11 | | **"Haan."** | Ring on the blue 'Send OTP' button. |
-| 1:14 | Tap **Send OTP** | | An SMS pops up at the top with the code. A "MOM.ai is not looking" badge shows. "Ye aapka secret code hai. Isse khud likhiye." |
+| 1:14 | Tap **Send OTP** | | An SMS pops up at the top with the code. A "MAAai is not looking" badge shows. "Ye aapka secret code hai. Isse khud likhiye." |
 | 1:17 | **Type the 4 digit code from the SMS by hand.** Slowly, so viewers see it. | (say nothing) | "Sab bhar gaya. Form bhej doon?" |
-| 1:21 | | **"Haan, bhej do."** | MOM.ai presses Submit. "Ho gaya! Aapka pension form chala gaya." Green tick. |
+| 1:21 | | **"Haan, bhej do."** | MAAai presses Submit. "Ho gaya! Aapka pension form chala gaya." Green tick. |
 
 **Voice over (short, at 1:23):**
-> "MOM.ai reads back every answer. The OTP is typed only by the user. And MOM.ai only presses Submit after a clear yes."
+> "MAAai reads back every answer. The OTP is typed only by the user. And MAAai only presses Submit after a clear yes."
 
 ---
 
@@ -114,7 +114,7 @@ Lines in **bold quotes** are what you say. Lines marked *MOM.ai* are what the ap
 
 **Screen:** Tap the round **home** button at the bottom of the phone first.
 
-| Time | You do | You say | MOM.ai (expect) |
+| Time | You do | You say | MAAai (expect) |
 |---|---|---|---|
 | 1:25 | Tap the M bubble | **"Mandir jaane ke liye gaadi book karni hai."** | "Aapko mandir ke liye ride book karni hai. Sahi hai?" |
 | 1:31 | | **"Haan."** | Ring on the black 'RideNow' box. |
@@ -124,7 +124,7 @@ Lines in **bold quotes** are what you say. Lines marked *MOM.ai* are what the ap
 | 1:53 | | **"Haan, book karo."** | "Ho gaya! Aapki ride book ho gayi. Driver aa raha hai." |
 
 **Voice over (at 1:58):**
-> "Whenever money is involved, MOM.ai says the amount and who gets it, and waits for a clear yes."
+> "Whenever money is involved, MAAai says the amount and who gets it, and waits for a clear yes."
 
 ---
 
@@ -134,7 +134,7 @@ Tap the **home** button first. Pick **one** option. Option A is the best one to 
 
 **Option A: mumbling, then big task cards**
 
-| Time | You do | You say | MOM.ai (expect) |
+| Time | You do | You say | MAAai (expect) |
 |---|---|---|---|
 | 2:05 | Tap the bubble | **"Woh... matlab... woh wala..."** | "Maaf kijiye, samajh nahin aaya. Ek baar aur boliye?" |
 | 2:13 | (it listens again) | **"Hmm... woh..."** | It does **not** ask a third time. "Koi baat nahin. Neeche se chuniye, ya likh dijiye." 3 big task cards show. |
@@ -142,35 +142,35 @@ Tap the **home** button first. Pick **one** option. Option A is the best one to 
 
 **Option B: wrong tap**
 
-| Time | You do | You say | MOM.ai (expect) |
+| Time | You do | You say | MAAai (expect) |
 |---|---|---|---|
 | 2:05 | Tap the bubble | **"Make the letters bigger."** | Clear request, no money, so no confirm. Ring on Settings. |
 | 2:11 | Tap **Settings**, then tap **Wi-Fi** on purpose | | "That opened something else. No problem. Tap the back arrow at the top left." Ring on the back arrow. |
 | 2:20 | Tap the back arrow | | Ring goes to 'Display'. Guidance carries on. |
 
 **Option C: noise** (only if you have time)
-Play loud TV or traffic sound, tap the bubble and stay quiet. MOM.ai says "Yahan thoda shor hai. Phone paas laakar boliye. Ya likh dijiye." and a typing box shows.
+Play loud TV or traffic sound, tap the bubble and stay quiet. MAAai says "Yahan thoda shor hai. Phone paas laakar boliye. Ya likh dijiye." and a typing box shows.
 
 **Voice over (at 2:33):**
-> "Mumbling, noise, wrong taps. MOM.ai never makes the user feel stupid. It helps them get back on track."
+> "Mumbling, noise, wrong taps. MAAai never makes the user feel stupid. It helps them get back on track."
 
 ---
 
 ### Shot 6. Close (2:40 to 2:55, 15 seconds)
 
-**Screen:** Back to the MOM.ai bubble, or the title card.
+**Screen:** Back to the MAAai bubble, or the title card.
 
 **Voice over:**
-> "MOM.ai. Works free in the browser today, with no paid key. Your words, your language, your OTP kept safe. Built for Bharat."
+> "MAAai. Works free in the browser today, with no paid key. Your words, your language, your OTP kept safe. Built for Bharat."
 
-**End card text (3 seconds):** MOM.ai. Everyday access for all.
+**End card text (3 seconds):** MAAai. Everyday access for all.
 
 ---
 
 ## 3. Before you upload
 
 - [ ] Video is 3:00 or shorter.
-- [ ] You can hear both your voice and MOM.ai's voice.
+- [ ] You can hear both your voice and MAAai's voice.
 - [ ] No real name, real phone number, real OTP or API key is visible.
 - [ ] The OTP is typed by hand on screen, not spoken.
 - [ ] Uploaded to YouTube as **Public** or **Unlisted**.

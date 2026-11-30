@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MOM.ai</title>
-  <meta name="description" content="MOM.ai: speak in Hindi, Hinglish or English and get guided through any app, one step at a time.">
+  <title>MAAai</title>
+  <meta name="description" content="MAAai: speak in Hindi, Hinglish or English and get guided through any app, one step at a time.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%237B4FD6'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>">
+  <script>
+    // Served under a sub-path like sucharia.com/maaai (no trailing slash)? Point relative links at it.
+    if (!/\/$|\.html$/.test(location.pathname)) document.write('<base href="' + location.pathname + '/">');
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand"><span class="logo">M</span> MOM.ai <small>Your patient helper for any app</small></div>
+    <div class="brand"><span class="logo">M</span> MAAai <small>Your patient helper for any app</small></div>
     <div class="badge" id="mode-badge">…</div>
   </header>
 
@@ -26,7 +30,7 @@
           <button data-id="nav-recent" aria-label="Recent apps">■</button>
         </div>
 
-        <!-- MOM.ai floating layer -->
+        <!-- MAAai floating layer -->
         <div class="ring" id="ring" hidden></div>
         <div class="privacy" id="privacy" hidden></div>
         <div class="caption" id="caption" hidden aria-live="polite">
@@ -39,7 +43,7 @@
           </div>
           <div class="cap-cards" id="cap-cards" hidden></div>
           <form class="type-form" id="type-form" hidden>
-            <input id="type-input" autocomplete="off" aria-label="Type to MOM.ai">
+            <input id="type-input" autocomplete="off" aria-label="Type to MAAai">
             <button type="submit">➤</button>
           </form>
           <div class="cap-actions">
@@ -49,7 +53,7 @@
             <button id="act-type">Type</button>
           </div>
         </div>
-        <button class="bubble" id="bubble" aria-label="Talk to MOM.ai" data-state="idle">M</button>
+        <button class="bubble" id="bubble" aria-label="Talk to MAAai" data-state="idle">M</button>
       </div>
     </section>
 
@@ -89,13 +93,13 @@
         <button type="submit">Say</button>
       </form>
 
-      <h3>What MOM.ai sees on screen</h3>
+      <h3>What MAAai sees on screen</h3>
       <p class="tree-note">The accessibility tree: every button and box, with its role, label and position. On a real Android phone this comes from the AccessibilityService. Secret fields like the OTP are marked and their values are never sent.</p>
       <div class="tree-count" id="tree-count"></div>
       <ul class="tree" id="tree"></ul>
       <details class="tree-json-wrap"><summary>What the AI model would receive (JSON)</summary><pre id="tree-json"></pre></details>
 
-      <h3>What MOM.ai heard and said</h3>
+      <h3>What MAAai heard and said</h3>
       <ul class="log" id="log"></ul>
     </aside>
   </main>

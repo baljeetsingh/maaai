@@ -45,6 +45,6 @@ app.post('/api/transcribe', express.raw({ type: () => true, limit: '10mb' }), as
 });
 
 app.listen(PORT, () => {
-  console.log(`MOM.ai is running on http://localhost:${PORT}`);
+  console.log(`MAAai is running on http://localhost:${PORT}`);
   console.log(WHISPER_ON ? 'Voice: OpenAI Whisper' : 'Voice: browser speech (Whisper key not set)');
 });

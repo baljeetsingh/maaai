@@ -131,7 +131,7 @@
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 12000);
         try {
-          const res = await fetch('/api/transcribe', {
+          const res = await fetch('api/transcribe', {
             method: 'POST', headers: { 'Content-Type': blob.type }, body: blob, signal: ctrl.signal
           });
           const j = await res.json().catch(() => ({}));

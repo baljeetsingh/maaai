@@ -48,3 +48,23 @@ test('transcribe sends the audio and maps errors', async () => {
     (e) => e.status === 401
   );
 });
+
+test('vercel config function reports key not set', () => {
+  delete process.env.OPENAI_API_KEY;
+  const fn = require('../api/config.js');
+  let status, body;
+  const res = { setHeader() {}, status(s) { status = s; return this; }, json(b) { body = b; } };
+  fn({}, res);
+  assert.equal(status, 200);
+  assert.equal(body.whisper, false);
+});
+
+test('vercel transcribe function says key not set', async () => {
+  delete process.env.OPENAI_API_KEY;
+  const fn = require('../api/transcribe.js');
+  let status, body;
+  const res = { status(s) { status = s; return this; }, json(b) { body = b; } };
+  await fn({ method: 'POST', headers: {}, body: Buffer.from('x') }, res);
+  assert.equal(status, 503);
+  assert.equal(body.error, 'key not set');
+});

@@ -1,6 +1,6 @@
 /*
  * The mock phone: a home screen and three small apps (RideNow, Pension Seva, Settings).
- * Every tappable thing has a data-id so MOM.ai can find it, circle it and watch for taps.
+ * Every tappable thing has a data-id so MAAai can find it, circle it and watch for taps.
  * It emits events: tap, navigate, input, change.
  */
 (function (root) {
@@ -267,7 +267,7 @@
     if (fresh) { fresh.classList.add('filled'); setTimeout(() => fresh.classList.remove('filled'), 900); }
   }
 
-  // MOM.ai presses a button for the user, only after a clear spoken yes.
+  // MAAai presses a button for the user, only after a clear spoken yes.
   function press(id) {
     const el = find(id);
     if (el) el.click();

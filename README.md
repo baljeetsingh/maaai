@@ -1,13 +1,13 @@
-# MOM.ai
+# MAAai
 
-**Speak in your own language. MOM.ai guides you through any app, one step at a time.**
+**Speak in your own language. MAAai guides you through any app, one step at a time.**
 
 Many people in India get stuck on apps: older adults, first time smartphone users, anyone trying a new app.
 They don't know which button to press. They call a son or daughter, or hand their phone (and OTP) to a stranger.
 
-With MOM.ai, they tap a purple bubble and say what they want, like *"Mujhe pension ka form bharna hai"*.
-MOM.ai answers in the same language, circles the exact button in orange, and goes one step at a time.
-For forms, the user **speaks the answers** (name, date of birth, phone number). MOM.ai fills the box and reads it back.
+With MAAai, they tap a purple bubble and say what they want, like *"Mujhe pension ka form bharna hai"*.
+MAAai answers in the same language, circles the exact button in orange, and goes one step at a time.
+For forms, the user **speaks the answers** (name, date of birth, phone number). MAAai fills the box and reads it back.
 
 Theme: **Everyday access for all**. Built for the Build for Bharat hackathon, Round 2.
 
@@ -20,8 +20,8 @@ docker compose up --build
 Open **http://localhost:3000** in **Chrome** and allow the microphone.
 
 - No keys are needed. The app starts and works with no `.env` file.
-- Without a key, MOM.ai uses the browser's own speech recognition (best in Chrome).
-- With an OpenAI key, MOM.ai uses **OpenAI Whisper** for speech to text instead.
+- Without a key, MAAai uses the browser's own speech recognition (best in Chrome).
+- With an OpenAI key, MAAai uses **OpenAI Whisper** for speech to text instead.
 
 ### Optional: turn on Whisper
 
@@ -40,22 +40,38 @@ npm install
 npm start
 ```
 
+## Live hosting (Vercel)
+
+The same code also runs on Vercel with no server to manage:
+
+- `public/` is served as a static site (`vercel.json`).
+- `api/config.js` and `api/transcribe.js` are small Vercel functions. They reuse `lib/whisper.js`.
+- Add `OPENAI_API_KEY` in the Vercel project settings to turn on Whisper. Without it, the browser voice is used.
+
+The page also works under a sub-path, like `sucharia.com/maaai`, through a rewrite on the host site. To check this locally:
+
+```bash
+node scripts/subpath-preview.js
+```
+
+Then open http://localhost:3100/maaai
+
 ## What to try
 
 The demo phone has three apps. Tap the purple **M**, then speak.
 
 | Say this | What happens |
 |---|---|
-| "Mujhe pension ka form bharna hai" | **Main flow.** Confirm, open Pension Seva, then speak your name, date of birth and phone number. MOM.ai fills each box and reads it back. You type the OTP yourself. MOM.ai sends the form after a clear "haan". |
+| "Mujhe pension ka form bharna hai" | **Main flow.** Confirm, open Pension Seva, then speak your name, date of birth and phone number. MAAai fills each box and reads it back. You type the OTP yourself. MAAai sends the form after a clear "haan". |
 | "मुझे पेंशन का फॉर्म भरना है" | Same flow, all replies in Hindi. |
-| "Station ke liye gaadi book karni hai" | Ride booking. MOM.ai fills in the place, reads out the fare and waits for a clear yes before booking. |
+| "Station ke liye gaadi book karni hai" | Ride booking. MAAai fills in the place, reads out the fare and waits for a clear yes before booking. |
 | "Make the letters bigger" | Guides through Settings, Display, Font size. No confirm step because the request is clear and has no money in it. |
 
 No mic? The side panel has lines you can tap to "say", and a box to type in.
 
 ### Things you can say at any time
 
-| Say | MOM.ai does |
+| Say | MAAai does |
 |---|---|
 | "phir se" / "repeat" | Says the step again, slower |
 | "kahan hai?" / "where?" | Says where the button is and makes the circle bigger |
@@ -65,7 +81,7 @@ No mic? The side panel has lines you can tap to "say", and a box to type in.
 
 ## When things go wrong
 
-| Problem | What MOM.ai does |
+| Problem | What MAAai does |
 |---|---|
 | Silence for 6 seconds | "Main sun rahi hoon, aaram se boliye." After 3 silences it stops and waits for a tap. |
 | Noisy room | Measures background noise. Says "Yahan thoda shor hai..." and shows a typing box. |
@@ -80,7 +96,7 @@ No mic? The side panel has lines you can tap to "say", and a box to type in.
 | No internet / speech service down | "Internet nahin chal raha." Red dot on the bubble. |
 | Mic blocked | Asks for mic permission and offers typing. |
 | "Someone is asking for my OTP" | Scam warning: banks never ask for your OTP. |
-| OTP screen | MOM.ai never fills or reads the OTP. A "MOM.ai is not looking" badge shows. |
+| OTP screen | MAAai never fills or reads the OTP. A "MAAai is not looking" badge shows. |
 | Money | Reads the amount and who gets it, and waits for a clear yes. |
 
 ## How it works
@@ -98,17 +114,17 @@ Mic ──► Whisper (server, if key set) or browser speech ──► text + co
 - `server.js`: Express. Serves the page, `/api/config` and `/api/transcribe` (Whisper proxy). The key never reaches the browser.
 - `lib/whisper.js`: Whisper call and confidence signals (`avg_logprob`, `no_speech_prob`).
 - `public/js/parse.js`: pure parsing for Indian English, Hindi and Hinglish (spoken dates like "dus March unnees sau saath", phone numbers like "nau aath...", "double five").
-- `public/js/tasks.js`: everything MOM.ai says, in 3 languages, plus the task steps.
+- `public/js/tasks.js`: everything MAAai says, in 3 languages, plus the task steps.
 - `public/js/guide.js`: the voice flow and error handling.
 - `public/js/voice.js`: recording, silence and noise detection, speech in and out.
 - `public/js/phone.js`: the demo phone and its three apps.
 - `public/js/a11y.js`: builds an accessibility tree of the screen (role, label, clickable, position), like Android's AccessibilityService. Secret fields are flagged and their values are never included.
 
-### What MOM.ai sees
+### What MAAai sees
 
 The side panel shows the live **accessibility tree**: every button and box on the phone screen, with its role, label and position. The current target is marked. Open "What the AI model would receive" to see the exact JSON (goal, language, step history and screen nodes) the full product sends to the model for each step. The OTP shows as `[hidden]`.
 
-In this prototype the task steps are written by hand, and MOM.ai finds each step's target in the tree. In the full Android product, the tree comes from the AccessibilityService and an AI model picks the target, so it works on any app.
+In this prototype the task steps are written by hand, and MAAai finds each step's target in the tree. In the full Android product, the tree comes from the AccessibilityService and an AI model picks the target, so it works on any app.
 
 ## Tests
 

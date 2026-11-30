@@ -1,8 +1,8 @@
 {
-  "name": "mom-ai",
+  "name": "maaai",
   "version": "0.1.0",
   "private": true,
-  "description": "MOM.ai: a voice-first helper that guides people through phone apps in Hindi, Hinglish and Indian English.",
+  "description": "MAAai: a voice-first helper that guides people through phone apps in Hindi, Hinglish and Indian English.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

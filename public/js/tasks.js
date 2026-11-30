@@ -1,5 +1,5 @@
 /*
- * Everything MOM.ai says, in English, Hinglish and Hindi, plus the step lists for each task.
+ * Everything MAAai says, in English, Hinglish and Hindi, plus the step lists for each task.
  * Button names stay in English quotes, exactly as they appear on screen.
  */
 (function (root) {
@@ -224,7 +224,7 @@
     btn_stop: { en: 'Stop', hinglish: 'Ruko', hi: 'रुको' },
     btn_type: { en: 'Type instead', hinglish: 'Likhiye', hi: 'लिखिए' },
     type_placeholder: { en: 'Type what you want...', hinglish: 'Yahan likhiye...', hi: 'यहाँ लिखिए...' },
-    privacy: { en: 'MOM.ai is not looking', hinglish: 'MOM.ai nahin dekh rahi', hi: 'MOM.ai नहीं देख रही' }
+    privacy: { en: 'MAAai is not looking', hinglish: 'MAAai nahin dekh rahi', hi: 'MAAai नहीं देख रही' }
   };
 
   const PLACE_LABEL = { station: 'Railway Station', mandir: 'Shiv Mandir', market: 'Main Market', hospital: 'City Hospital' };

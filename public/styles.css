@@ -101,7 +101,7 @@ button { font: inherit; cursor: pointer; }
 .slider-row .small { font-size: 14px; } .slider-row .large { font-size: 26px; }
 .font-preview { font-size: 1em; }
 
-/* ---------- MOM.ai overlay ---------- */
+/* ---------- MAAai overlay ---------- */
 .ring {
   position: absolute; z-index: 5; pointer-events: none; border-radius: 16px;
   border: 5px solid var(--ring);

@@ -1,4 +1,4 @@
-# MOM.ai pitch deck
+# MAAai pitch deck
 
 Build for Bharat hackathon, Round 2. Theme: Everyday access for all.
 
@@ -8,9 +8,9 @@ Numbers marked **(est.)** are rough estimates, not measured facts.
 
 ---
 
-## Slide 1. MOM.ai
+## Slide 1. MAAai
 
-**Say it in your own words. MOM.ai shows you the way.**
+**Say it in your own words. MAAai shows you the way.**
 
 - A voice helper for older adults and first time smartphone users in India.
 - It listens in Hindi, Hinglish or Indian English. Gujarati is next.
@@ -34,14 +34,14 @@ Numbers marked **(est.)** are rough estimates, not measured facts.
 
 ## Slide 3. The solution
 
-**Tap the bubble. Speak. MOM.ai guides you, one step at a time.**
+**Tap the bubble. Speak. MAAai guides you, one step at a time.**
 
 1. Tap the purple "M" bubble and speak: "Mujhe pension ka form bharna hai."
-2. MOM.ai answers in the same language. Hinglish in, Hinglish out.
+2. MAAai answers in the same language. Hinglish in, Hinglish out.
 3. It asks for each field. You say your name, date of birth and phone number.
 4. It fills the box and reads it back: "Aapka naam Kamla Patel. Sahi hai?"
 5. It circles the next button and waits for you.
-6. OTP? "Isse khud likhiye." You type it yourself. MOM.ai never hears or sends it.
+6. OTP? "Isse khud likhiye." You type it yourself. MAAai never hears or sends it.
 7. Money? It says the amount and who gets it, then waits for a clear "haan".
 
 ---
@@ -51,8 +51,8 @@ Numbers marked **(est.)** are rough estimates, not measured facts.
 **A phone frame in the browser with three mock apps and a voice helper on top.**
 
 - **Pension Seva form (hero flow).** Name, date of birth and phone filled by voice. Read back after each field. OTP typed by hand. Then Submit.
-- **RideNow.** Book a ride by voice in Hinglish. MOM.ai speaks the fare and waits for a yes before booking.
-- **Settings.** "Make the letters bigger." MOM.ai walks you to the font size slider.
+- **RideNow.** Book a ride by voice in Hinglish. MAAai speaks the fare and waits for a yes before booking.
+- **Settings.** "Make the letters bigger." MAAai walks you to the font size slider.
 - **Voice in:** free browser speech recognition (no key). Add an OpenAI key and it switches to OpenAI Whisper.
 - **Voice out:** free browser text to speech in hi-IN or en-IN, spoken slowly.
 - **Understanding:** built in keyword and number rules. No paid AI model is needed to run the demo.
@@ -70,7 +70,7 @@ Numbers marked **(est.)** are rough estimates, not measured facts.
 - **Not sure what it heard:** it always reads back and asks "Sahi hai?"
 - **Two misses in a row:** it never asks a third time by voice. It shows big task cards instead.
 - **Wrong tap:** "Koi baat nahin." It points to the back arrow and plans again.
-- **OTP scam warning:** if anyone asks for your OTP, MOM.ai warns you not to share it.
+- **OTP scam warning:** if anyone asks for your OTP, MAAai warns you not to share it.
 - **Money:** amount and receiver spoken out loud. Nothing moves without a clear yes.
 - **Repeat, Stop, Type instead:** three big buttons, always on screen.
 
@@ -103,7 +103,7 @@ Numbers marked **(est.)** are rough estimates, not measured facts.
 | Understanding | Built in keyword and number rules | Free | Misses unusual phrasing | Small model later, only for hard cases. Rules stay as the safe default |
 | Hosting | Small Node server in Docker | About ₹500 to ₹2,000 a month for a pilot (est.) | Downtime, traffic spikes | Any cloud or Indian host. Static parts can run fully in the browser |
 
-**Key point:** the free mode runs with no paid key at all. If any paid service gets costly or stops, MOM.ai still works.
+**Key point:** the free mode runs with no paid key at all. If any paid service gets costly or stops, MAAai still works.
 
 ---
 
@@ -111,11 +111,11 @@ Numbers marked **(est.)** are rough estimates, not measured facts.
 
 **Reach older users through the people and places they already trust.**
 
-1. **Family first.** A son or daughter installs MOM.ai on a parent's phone. Short "set up for Mummy" guide.
+1. **Family first.** A son or daughter installs MAAai on a parent's phone. Short "set up for Mummy" guide.
 2. **Senior citizen groups.** Live demos at senior clubs, temples, gurdwaras and community halls.
 3. **NGOs.** Partner with groups like HelpAge India that already run digital literacy classes for elders.
-4. **Pension offices and CSC centres.** Common Service Centres (about 5 lakh across India, est.) help people fill forms every day. MOM.ai lets people do it themselves next time.
-5. **WhatsApp sharing.** A 30 second Hindi video and a link that opens straight to MOM.ai. Older users already live on WhatsApp.
+4. **Pension offices and CSC centres.** Common Service Centres (about 5 lakh across India, est.) help people fill forms every day. MAAai lets people do it themselves next time.
+5. **WhatsApp sharing.** A 30 second Hindi video and a link that opens straight to MAAai. Older users already live on WhatsApp.
 6. **Android first.** Most older and new users in India are on low cost Android phones.
 
 **Pilot plan:** 100 users, three tasks (ride, form, setting), one city, with one NGO partner.
@@ -131,25 +131,25 @@ Numbers marked **(est.)** are rough estimates, not measured facts.
 | Tasks done alone, no family call | about 30% | 70% or more |
 | Misheard requests fixed within 2 tries | not tracked | 80% or more, in every language |
 | Users who come back within 7 days | not tracked | 50% or more |
-| Users who later do the task without MOM.ai | not tracked | 30% or more |
+| Users who later do the task without MAAai | not tracked | 30% or more |
 
-**Main risk: wrong guidance at a high stakes moment.** If MOM.ai points to the wrong button on a payment screen, a user could lose money and trust.
+**Main risk: wrong guidance at a high stakes moment.** If MAAai points to the wrong button on a payment screen, a user could lose money and trust.
 
-- MOM.ai only presses a button after a clear spoken yes. The user can always tap it themselves.
+- MAAai only presses a button after a clear spoken yes. The user can always tap it themselves.
 - Before any payment it reads out the amount and who gets it, and waits for a clear yes.
 - It says "I'm not sure" instead of guessing.
 - Speech tools miss more words in regional accents. So it always reads back before acting.
 
 ---
 
-## Slide 10. Why MOM.ai, and what is next
+## Slide 10. Why MAAai, and what is next
 
 **Independence, in your own language, with your OTP kept safe.**
 
 - **Her own language.** Hindi, Hinglish, Indian English. Gujarati next.
 - **Independence.** No waiting for family. No handing the phone to a stranger.
 - **Safety.** OTP and PIN typed by the user only. Scam warnings. Money confirm.
-- **Confidence.** Users learn the app and need MOM.ai less over time.
+- **Confidence.** Users learn the app and need MAAai less over time.
 
 **Next steps**
 

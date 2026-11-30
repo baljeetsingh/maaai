@@ -1,5 +1,5 @@
 /*
- * MOM.ai speech parsing. Pure functions only: text in, values out.
+ * MAAai speech parsing. Pure functions only: text in, values out.
  * Works in the browser (window.MomParse) and in Node (require) for tests.
  * Handles Indian English, Hindi (Devanagari) and Hinglish (Hindi in Latin script).
  */
