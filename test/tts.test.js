@@ -49,4 +49,5 @@ test('voice can be chosen, unknown voices fall back to the default', () => {
   assert.equal(T.speechRequest('hi', 'en', false, 'sage').voice, 'sage');
   assert.equal(T.speechRequest('hi', 'en', false, 'robot').voice, T.TTS_VOICE);
   assert.equal(T.speechRequest('hi', 'en').voice, T.TTS_VOICE);
+  assert.equal(T.speechRequest('नमस्ते', 'hinglish').voice, T.HINDI_VOICE);
 });
