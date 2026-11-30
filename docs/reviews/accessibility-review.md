@@ -102,3 +102,20 @@ Order is logical: left panel, then phone, then right panel. Nothing traps focus.
 6. **Bubble says what it is doing** (R1, U1). Label changes with state, and the button looks like a mic.
 7. **Name the send button and raise tiny text** (U3, P4).
 8. Nice to have: `lang="hi"`, tab panels, emoji hidden from screen readers.
+
+## Fixed on branch `claude/ui-toggles-a11y-c8abe4`
+
+| Finding | What changed |
+|---------|--------------|
+| O1 focus ring | Two tone ring: dark purple outline plus saffron halo. Shows on light and dark. |
+| O2 tap size | Every control is now 44px or more (scan finds 0 smaller at 1440x900). |
+| P1 to P3 contrast | Headings, system lines, tree notes and placeholder use `#6c6788` (5.3:1). |
+| P4 tiny text | Smallest label is now 13px; card headings 14px. |
+| O3 motion | `prefers-reduced-motion` respected; switches for ring motion and confetti start off when the OS asks. |
+| O5 auto listen | "Listen by itself" switch. When off, the mic turns on only when you tap MAAai. |
+| R1, U1 bubble | New MAAai pill with a sound wave mark. Its label changes with state ("MAAai is listening..."). Shows "Listening" and "Done" in words. |
+| U3 send button | `aria-label="Send"`. |
+| P7, O4 | `lang="hi"` on Hindi text; tabs have `tabpanel` and `aria-controls`. |
+| P6 dimming | "Dim the screen" switch. |
+
+Still open: emoji read aloud by screen readers in guide labels (U2), live VoiceOver / TalkBack test.

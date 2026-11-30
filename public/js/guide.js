@@ -10,6 +10,8 @@
   const T = window.MomTasks;
   const A = window.MomA11y;
   const $ = (id) => document.getElementById(id);
+  // On/off switches from the Settings card (settings.js). Missing = everything on.
+  const pref = (k) => !window.MAAprefs || window.MAAprefs.get(k) !== false;
 
   const S = {
     state: 'idle',
@@ -63,8 +65,13 @@
     $('cap-progress').hidden = !n;
     if (n) $('cap-progress').firstElementChild.style.width = Math.round((n / total) * 100) + '%';
   }
+  const BUBBLE_LABEL = {
+    idle: 'Talk to MAAai', waiting: 'Tap to talk to MAAai', listening: 'MAAai is listening. Tap when you finish.',
+    speaking: 'MAAai is speaking. Tap to talk.', done: 'Task done. Tap to talk again.', error: 'Something went wrong. Tap to try again.'
+  };
   function setBubble(state) {
     $('bubble').dataset.state = state;
+    $('bubble').setAttribute('aria-label', BUBBLE_LABEL[state] || BUBBLE_LABEL.idle);
     $('caption').classList.toggle('listening', state === 'listening');
     updateQuick();
   }
@@ -115,6 +122,7 @@
     if (el) el.textContent = stats[key];
   }
   function confetti() {
+    if (!pref('confetti')) return;
     const box = document.createElement('div');
     box.className = 'confetti';
     const colors = ['#ff8a3d', '#7b4dff', '#1fbf8f', '#ffc49b', '#9a74ff', '#ffffff'];
@@ -182,16 +190,19 @@
     ring.style.height = r.height + pad * 2 + 'px';
     ringTrack = requestAnimationFrame(placeRing);
   }
-  function highlight(id, big) {
-    const ring = $('ring');
-    const el = id && Phone.find(id);
-    if (!el) { ring.hidden = true; S.ringId = null; return false; }
-    // Keep the target above the caption card, not hidden behind it.
+  // Keep the target above the caption card, not hidden behind it. Runs again when the caption grows.
+  function fitTarget(el) {
     const screen = $('screen');
     const cap = $('caption');
     screen.style.scrollPaddingBottom = (cap.hidden ? 20 : cap.offsetHeight + 20) + 'px';
     screen.style.paddingBottom = (cap.hidden ? 0 : cap.offsetHeight) + 'px';
     el.scrollIntoView({ block: 'nearest' });
+  }
+  function highlight(id, big) {
+    const ring = $('ring');
+    const el = id && Phone.find(id);
+    if (!el) { ring.hidden = true; S.ringId = null; return false; }
+    fitTarget(el);
     S.ringId = id;
     ring.classList.toggle('big', !!big);
     ring.hidden = false;
@@ -263,6 +274,7 @@
     if (!text) return;
     setMom(text);
     log('mom', text);
+    if (!pref('speak')) return;   // captions and the log still show the words
     setBubble('speaking');
     await Voice.speak(text, S.lang, opts);
     if ($('bubble').dataset.state === 'speaking') setBubble(S.state === 'idle' ? 'idle' : 'waiting');
@@ -280,9 +292,11 @@
     S.timers.push(setTimeout(() => { if (quiet()) sayId('paused'); }, 24000));
   }
 
-  async function listen(expect) {
+  // manual = the user tapped MAAai. With "Listen by itself" off, only a tap turns the mic on.
+  async function listen(expect, manual) {
     S.expect = expect;
     if (Voice.mode() === 'typing') { setBubble('waiting'); showType(); return; }
+    if (!manual && !pref('autoListen')) { setBubble('waiting'); setHeard(''); return; }
     setBubble('listening');
     setHeard(tr('listening'));
     const r = await Voice.listen({
@@ -379,13 +393,13 @@
 
   /* ---------- understanding the request ---------- */
 
-  async function startConversation() {
+  async function startConversation(manual) {
     resetTask();
     S.state = 'asking';
     Voice.chime();
     await sayId(S.greeted ? 'greet_short' : 'greet');
     S.greeted = true;
-    if (S.state === 'asking') return listen('task');
+    if (S.state === 'asking') return listen('task', manual);
   }
 
   function confirmTaskText() {
@@ -744,11 +758,11 @@
   function onBubble() {
     if (Voice.isListening()) { Voice.finish(); return; }
     if (Voice.isSpeaking()) Voice.cancelSpeech();
-    if (S.state === 'idle' || S.state === 'done') return startConversation();
-    if (S.yn) return listen('yesno');
-    if (S.fieldStep) return listen('field');
-    if (S.state === 'asking') return listen('task');
-    return listen('command');
+    if (S.state === 'idle' || S.state === 'done') return startConversation(true);
+    if (S.yn) return listen('yesno', true);
+    if (S.fieldStep) return listen('field', true);
+    if (S.state === 'asking') return listen('task', true);
+    return listen('command', true);
   }
 
   function sendText(text) {
@@ -834,10 +848,14 @@
     });
     updateQuick();
 
-    // Keep the bubble just above the caption card so it never covers Yes / No.
+    // Dock the MAAai pill inside the caption card's top right corner, so it never covers
+    // the app, the ringed target, Yes / No or the form fields. (Caption sits 58px from the bottom.)
     const placeBubble = () => {
       const cap = $('caption');
-      $('bubble').style.bottom = (cap.hidden ? 150 : cap.offsetHeight + 52 - 40) + 'px';
+      const b = $('bubble');
+      b.style.bottom = (cap.hidden ? 70 : 58 + cap.offsetHeight - 7 - b.offsetHeight) + 'px';
+      const el = S.ringId && Phone.find(S.ringId);
+      if (el) fitTarget(el);
     };
     if (window.ResizeObserver) new ResizeObserver(placeBubble).observe($('caption'));
     new MutationObserver(placeBubble).observe($('caption'), { attributes: true, attributeFilter: ['hidden'] });
@@ -845,7 +863,7 @@
     Phone.on(refreshTree);
     renderTree();
     labels();
-    setMom('Tap the purple M and tell me what you want to do.');
+    setMom('Tap MAAai and tell me what you want to do.');
     setBubble('idle');
   }
 

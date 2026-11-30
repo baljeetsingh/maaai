@@ -5,7 +5,7 @@
 Many people in India get stuck on apps: older adults, first time smartphone users, anyone trying a new app.
 They don't know which button to press. They call a son or daughter, or hand their phone (and OTP) to a stranger.
 
-With MAAai, they tap a purple bubble and say what they want, like *"Mujhe pension ka form bharna hai"*.
+With MAAai, they tap the MAAai button and say what they want, like *"Mujhe pension ka form bharna hai"*.
 MAAai answers in the same language, circles the exact button in orange, and goes one step at a time.
 For forms, the user **speaks the answers** (name, date of birth, phone number). MAAai fills the box and reads it back.
 
@@ -80,7 +80,7 @@ Then open http://localhost:3100/maaai
 
 ## What to try
 
-The demo phone has three apps. Tap the purple **M**, then speak.
+The demo phone has three apps. Tap the **MAAai** button, then speak. The ⚙️ Settings button turns dimming, motion, confetti, auto listen, spoken replies and the side panel on or off.
 
 | Say this | What happens |
 |---|---|
