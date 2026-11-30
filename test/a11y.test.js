@@ -49,3 +49,68 @@ test('labels drop emoji like an Android content description', () => {
   assert.equal(A.cleanLabel('  ☀️  Display '), 'Display');
   assert.equal(A.cleanLabel('Apply for Pension'), 'Apply for Pension');
 });
+
+/* ---------- robustness ---------- */
+
+// A tiny stand-in for a DOM element, enough for isHidden().
+function el(attrs, parent, extra) {
+  return Object.assign({ parentElement: parent || null, getAttribute: (k) => (k in attrs ? attrs[k] : null) }, extra);
+}
+
+test('isHidden skips aria-hidden, hidden and inert, on the node or a parent', () => {
+  const noStyle = () => null;
+  const page = el({});
+  assert.equal(A.isHidden(el({}, page), noStyle), false);
+  assert.equal(A.isHidden(el({ 'aria-hidden': 'true' }, page), noStyle), true);
+  assert.equal(A.isHidden(el({ 'aria-hidden': 'false' }, page), noStyle), false);
+  assert.equal(A.isHidden(el({}, el({}, null, { hidden: true })), noStyle), true);
+  assert.equal(A.isHidden(el({}, el({ inert: '' })), noStyle), true);
+});
+
+test('isHidden reads display none and visibility hidden', () => {
+  const box = el({});
+  const styles = new Map([[box, { display: 'none' }]]);
+  assert.equal(A.isHidden(el({}, box), (n) => styles.get(n) || null), true);
+  styles.set(box, { visibility: 'hidden' });
+  assert.equal(A.isHidden(box, (n) => styles.get(n) || null), true);
+  styles.set(box, { display: 'block', visibility: 'visible' });
+  assert.equal(A.isHidden(box, (n) => styles.get(n) || null), false);
+});
+
+test('prune drops nodes marked hidden, repeated ids and broken bounds', () => {
+  const extra = [
+    { ...raw[0] },
+    { ...raw[1], id: 'gone', hidden: true },
+    { ...raw[1], id: 'nobounds', bounds: undefined },
+    null
+  ];
+  const ids = A.prune(raw.concat(extra)).map((n) => n.id);
+  assert.deepEqual(ids, ['btn-apply', 'btn-status', 'in-otp', 'in-name']);
+});
+
+test('prune can sort in reading order, top to bottom then left to right', () => {
+  const ids = A.prune(raw, { order: 'reading' }).map((n) => n.id);
+  assert.deepEqual(ids, ['in-name', 'in-otp', 'btn-apply', 'btn-status']);
+  const row = [
+    { ...raw[0], id: 'right', bounds: [200, 10, 50, 50] },
+    { ...raw[0], id: 'left', bounds: [10, 10, 50, 50] },
+    { ...raw[0], id: 'left-twin', bounds: [10, 10, 50, 50] }
+  ];
+  assert.deepEqual(A.prune(row, { order: 'reading' }).map((n) => n.id), ['left', 'left-twin', 'right']);
+});
+
+test('prune options object still caps the count', () => {
+  const many = Array.from({ length: 30 }, (_, i) => ({ ...raw[0], id: 'b' + i }));
+  assert.equal(A.prune(many, { max: 5 }).length, 5);
+});
+
+test('findByLabel prefers a clickable node, then the closest label, on a tie', () => {
+  const nodes = [
+    { id: 'title', role: 'text', label: 'Pension Seva home', clickable: false },
+    { id: 'open', role: 'button', label: 'Pension Seva', clickable: true },
+    { id: 'long', role: 'button', label: 'Pension Seva help and support', clickable: true }
+  ];
+  assert.equal(A.findByLabel(nodes, 'pension').id, 'open');
+  assert.equal(A.findByLabel(nodes, ''), null);
+  assert.equal(A.findByLabel(null, 'pension'), null);
+});

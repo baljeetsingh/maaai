@@ -10,6 +10,8 @@
   const T = window.MomTasks;
   const A = window.MomA11y;
   const $ = (id) => document.getElementById(id);
+  // On/off switches from the Settings card (settings.js). Missing = everything on.
+  const pref = (k) => !window.MAAprefs || window.MAAprefs.get(k) !== false;
 
   const S = {
     state: 'idle',
@@ -36,7 +38,12 @@
   const tr = (id, vars) => T.phrase(id, S.lang, vars);
   const task = () => (S.task ? T.TASKS[S.task] : null);
   const currentStep = () => (task() ? task().steps[S.i] : null);
-  const ctx = () => ({ place: S.place || Phone.place() });
+  const ctx = () => ({ place: S.place || Phone.place(), contact: S.contact || Phone.contact() });
+  // The name of the person a message goes to, in the reply language.
+  const contactName = () => {
+    const n = T.CONTACT_NAME[S.contact || Phone.contact() || 'rahul'];
+    return n[S.lang] || n.en;
+  };
   const targetOf = (step) => (typeof step.target === 'function' ? step.target(ctx()) : step.target);
   const backId = () => (Phone.find('app-back') ? 'app-back' : 'nav-back');
 
@@ -63,38 +70,71 @@
     $('cap-progress').hidden = !n;
     if (n) $('cap-progress').firstElementChild.style.width = Math.round((n / total) * 100) + '%';
   }
+  const BUBBLE_LABEL = {
+    idle: 'Talk to MAAai', waiting: 'Tap to talk to MAAai', listening: 'MAAai is listening. Tap when you finish.',
+    speaking: 'MAAai is speaking. Tap to talk.', done: 'Task done. Tap to talk again.', error: 'Something went wrong. Tap to try again.'
+  };
   function setBubble(state) {
     $('bubble').dataset.state = state;
+    $('bubble').setAttribute('aria-label', BUBBLE_LABEL[state] || BUBBLE_LABEL.idle);
     $('caption').classList.toggle('listening', state === 'listening');
     updateQuick();
   }
 
   // Quick replies: only the few answers that make sense right now (like smart replies).
-  const FIELD_REPLIES = {
-    name: [['Kamla Patel', 'Mera naam Kamla Patel hai']],
-    dob: [['10 March 1960', 'das March unnees sau saath'], ['10/03/1960', '10/03/1960']],
-    phone: [['98765 43210', 'nau aath saat chhe paanch chaar teen do ek shunya']],
-    place: [['Railway station', 'railway station'], ['Mandir', 'mandir'], ['Market', 'market']]
+  // Each chip shows and says words in the language picked at the top: [label, what it says].
+  const CHIP = {
+    yes: { en: ['✅ Yes', 'yes'], hinglish: ['✅ Haan', 'haan'], hi: ['✅ हाँ', 'हाँ'], gu: ['✅ હા', 'હા'] },
+    no: { en: ['❌ No', 'no'], hinglish: ['❌ Nahin', 'nahin'], hi: ['❌ नहीं', 'नहीं'], gu: ['❌ ના', 'ના'] },
+    again: { en: ['🔁 Say again', 'repeat'], hinglish: ['🔁 Phir se', 'phir se boliye'], hi: ['🔁 फिर से', 'फिर से बोलिए'], gu: ['🔁 ફરીથી', 'ફરીથી બોલો'] },
+    where: { en: ['👀 Where?', 'where is it'], hinglish: ['👀 Kahan hai?', 'kahan hai'], hi: ['👀 कहाँ है?', 'कहाँ है'], gu: ['👀 ક્યાં છે?', 'ક્યાં છે'] },
+    slow: { en: ['🐢 Slower', 'slowly please'], hinglish: ['🐢 Dheere', 'dheere boliye'], hi: ['🐢 धीरे', 'धीरे बोलिए'], gu: ['🐢 ધીમે', 'ધીમે બોલો'] },
+    stop: { en: ['✋ Stop', 'stop'], hinglish: ['✋ Ruko', 'ruko'], hi: ['✋ रुको', 'रुको'], gu: ['✋ રોકો', 'રોકો'] },
+    pension: { en: ['🏛️ Pension form', 'I want to fill the pension form'], hinglish: ['🏛️ Pension form', 'Mujhe pension ka form bharna hai'], hi: ['🏛️ पेंशन फॉर्म', 'मुझे पेंशन का फॉर्म भरना है'], gu: ['🏛️ પેન્શન ફોર્મ', 'મારે પેન્શન ફોર્મ ભરવું છે'] },
+    ride: { en: ['🛺 Ride to station', 'Book a ride to the station'], hinglish: ['🛺 Station jaana hai', 'Station ke liye gaadi book karni hai'], hi: ['🛺 स्टेशन जाना है', 'मुझे स्टेशन जाना है'], gu: ['🛺 સ્ટેશન જવું છે', 'મારે સ્ટેશન જવું છે'] },
+    chat: { en: ['💬 Message my son', 'Send a message to my son'], hinglish: ['💬 Beta ko message', 'Beta ko message bhejna hai'], hi: ['💬 बेटे को मैसेज', 'बेटे को मैसेज भेजना है'], gu: ['💬 દીકરાને મેસેજ', 'દીકરાને મેસેજ મોકલવો છે'] },
+    font: { en: ['🔠 Bigger letters', 'Make the letters bigger'], hinglish: ['🔠 Bade akshar', 'Akshar bade karo'], hi: ['🔠 बड़े अक्षर', 'अक्षर बड़े करो'], gu: ['🔠 મોટા અક્ષર', 'અક્ષર મોટા કરો'] }
   };
+  const PLACE_CHIP = {
+    station: { en: 'Railway station', hi: 'स्टेशन', gu: 'સ્ટેશન' },
+    mandir: { en: 'Temple', hinglish: 'Mandir', hi: 'मंदिर', gu: 'મંદિર' },
+    market: { en: 'Market', hinglish: 'Bazaar', hi: 'बाज़ार', gu: 'બજાર' }
+  };
+  const FIELD_REPLIES = {
+    name: () => [['Kamla Patel', 'Mera naam Kamla Patel hai']],
+    dob: () => [['10 March 1960', 'das March unnees sau saath'], ['10/03/1960', '10/03/1960']],
+    phone: () => [['98765 43210', '98765 43210']],
+    msg: (lang) => [({
+      en: "I am fine, don't worry",
+      hinglish: 'Main theek hoon, chinta mat karo',
+      hi: 'मैं ठीक हूँ, चिंता मत करो',
+      gu: 'હું મજામાં છું, ચિંતા ના કરશો'
+    })[lang] || "I am fine, don't worry"].map((t) => [t, t]),
+    place: (lang) => Object.keys(PLACE_CHIP).map((k) => {
+      const t = PLACE_CHIP[k][lang] || PLACE_CHIP[k].en;
+      return [t, t];
+    })
+  };
+  const chip = (id) => CHIP[id][S.lang] || CHIP[id].en;
   let quickKey = '';
   function updateQuick() {
     const box = $('quick');
     if (!box) return;
     let items, hint;
     if (S.yn) {
-      items = [['✅ Haan', 'haan'], ['❌ Nahin', 'nahin'], ['🔁 Phir se boliye', 'phir se boliye']];
+      items = [chip('yes'), chip('no'), chip('again')];
       hint = 'MAAai is asking yes or no';
     } else if (S.fieldStep && FIELD_REPLIES[S.fieldStep.field]) {
-      items = FIELD_REPLIES[S.fieldStep.field].concat([['🔁 Phir se', 'phir se boliye']]);
+      items = FIELD_REPLIES[S.fieldStep.field](S.lang).concat([chip('again')]);
       hint = 'Say your answer';
     } else if (S.state === 'guiding') {
-      items = [['👀 Kahan hai?', 'kahan hai'], ['🔁 Phir se', 'phir se boliye'], ['🐢 Dheere', 'dheere boliye'], ['✋ Ruko', 'ruko']];
+      items = [chip('where'), chip('again'), chip('slow'), chip('stop')];
       hint = 'While you tap';
     } else {
-      items = [['🏛️ Pension form', 'Mujhe pension ka form bharna hai'], ['🛺 Ride to station', 'Station ke liye gaadi book karni hai'], ['🔠 Bigger letters', 'Make the letters bigger']];
+      items = [chip('pension'), chip('ride'), chip('chat'), chip('font')];
       hint = 'Tap to say it';
     }
-    const key = items.map((x) => x[1]).join('|');
+    const key = items.map((x) => x.join('=')).join('|');
     if (key === quickKey) return;
     quickKey = key;
     $('quick-hint').textContent = hint;
@@ -115,6 +155,7 @@
     if (el) el.textContent = stats[key];
   }
   function confetti() {
+    if (!pref('confetti')) return;
     const box = document.createElement('div');
     box.className = 'confetti';
     const colors = ['#ff8a3d', '#7b4dff', '#1fbf8f', '#ffc49b', '#9a74ff', '#ffffff'];
@@ -155,12 +196,17 @@
     $('privacy').textContent = '🔒 ' + tr('privacy');
   }
   function labels() {
+    $('type-input').placeholder = tr('type_placeholder');
     $('btn-yes').textContent = tr('btn_yes');
     $('btn-no').textContent = tr('btn_no');
-    $('act-repeat').textContent = '🔁 ' + tr('btn_repeat');
-    $('act-where').textContent = '👀 ' + tr('btn_where');
-    $('act-stop').textContent = '✋ ' + tr('btn_stop');
-    $('act-type').textContent = '⌨️ ' + tr('btn_type');
+    // Icon on top, word below. The icon is hidden from screen readers.
+    [['act-repeat', '🔁', 'btn_repeat'], ['act-where', '👀', 'btn_where'], ['act-stop', '✋', 'btn_stop'], ['act-type', '⌨️', 'btn_type']]
+      .forEach(([id, icon, key]) => {
+        const b = $(id);
+        b.innerHTML = '<span class="ic" aria-hidden="true"></span><span></span>';
+        b.firstChild.textContent = icon;
+        b.lastChild.textContent = tr(key);
+      });
   }
 
   // Place the ring exactly on the target. The ring lives inside the phone frame, so we
@@ -182,16 +228,20 @@
     ring.style.height = r.height + pad * 2 + 'px';
     ringTrack = requestAnimationFrame(placeRing);
   }
+  // Keep the target above the caption card, not hidden behind it. Runs again when the caption grows.
+  function fitTarget(el) {
+    const screen = $('screen');
+    const cap = $('caption');
+    const pill = $('privacy').hidden ? 0 : 48;   // the privacy pill sits just above the sheet
+    screen.style.scrollPaddingBottom = (cap.hidden ? 20 : cap.offsetHeight + 20 + pill) + 'px';
+    screen.style.paddingBottom = (cap.hidden ? 0 : cap.offsetHeight) + 'px';
+    el.scrollIntoView({ block: 'nearest' });
+  }
   function highlight(id, big) {
     const ring = $('ring');
     const el = id && Phone.find(id);
     if (!el) { ring.hidden = true; S.ringId = null; return false; }
-    // Keep the target above the caption card, not hidden behind it.
-    const screen = $('screen');
-    const cap = $('caption');
-    screen.style.scrollPaddingBottom = (cap.hidden ? 20 : cap.offsetHeight + 20) + 'px';
-    screen.style.paddingBottom = (cap.hidden ? 0 : cap.offsetHeight) + 'px';
-    el.scrollIntoView({ block: 'nearest' });
+    fitTarget(el);
     S.ringId = id;
     ring.classList.toggle('big', !!big);
     ring.hidden = false;
@@ -263,6 +313,7 @@
     if (!text) return;
     setMom(text);
     log('mom', text);
+    if (!pref('speak')) return;   // captions and the log still show the words
     setBubble('speaking');
     await Voice.speak(text, S.lang, opts);
     if ($('bubble').dataset.state === 'speaking') setBubble(S.state === 'idle' ? 'idle' : 'waiting');
@@ -280,9 +331,11 @@
     S.timers.push(setTimeout(() => { if (quiet()) sayId('paused'); }, 24000));
   }
 
-  async function listen(expect) {
+  // manual = the user tapped MAAai. With "Listen by itself" off, only a tap turns the mic on.
+  async function listen(expect, manual) {
     S.expect = expect;
     if (Voice.mode() === 'typing') { setBubble('waiting'); showType(); return; }
+    if (!manual && !pref('autoListen')) { setBubble('waiting'); setHeard(''); return; }
     setBubble('listening');
     setHeard(tr('listening'));
     const r = await Voice.listen({
@@ -298,12 +351,17 @@
     return handle(r);
   }
 
+  // Speech recognition code -> reply language.
+  const REC_LANG = { 'en-IN': 'en', 'hi-IN': 'hi', 'gu-IN': 'gu' };
+
   // Names, dates and numbers say little about the language, so only requests and
   // commands (or Hindi script) switch the reply language.
   function updateLang(text) {
+    // Gujarati was picked at the top: keep it, unless the person switches to Hindi script.
+    if (S.lang === 'gu' && Voice.recLang && Voice.recLang() === 'gu-IN' && P.detectLang(text) !== 'hi') { labels(); return; }
     const lang = P.detectLang(text);
     const freeSpeech = S.expect === 'task' || S.expect === 'command';
-    if (lang === 'hi' || (freeSpeech && P.tokens(text).length >= 3)) S.lang = lang;
+    if (lang === 'hi' || lang === 'gu' || (freeSpeech && P.tokens(text).length >= 3)) S.lang = lang;
     labels();
   }
 
@@ -319,7 +377,9 @@
     updateLang(text);
 
     if (P.isScam(text)) { clearTimers(); return sayId('scam'); }
-    const cmd = P.matchCommand(text);
+    // A spoken message ("Beta, tum kahan ho?") is not a command, unless it is only a word or two.
+    const saying = S.expect === 'field' && S.fieldStep && S.fieldStep.field === 'msg' && P.tokens(text).length > 2;
+    const cmd = saying ? null : P.matchCommand(text);
     if (cmd === 'stop') return stop();
     const level = P.confidenceLevel(r.confidence);
     if (level === 'verylow' && r.noiseFloor > Voice.NOISE) return onListenError({ error: 'noise' });
@@ -379,13 +439,13 @@
 
   /* ---------- understanding the request ---------- */
 
-  async function startConversation() {
+  async function startConversation(manual) {
     resetTask();
     S.state = 'asking';
     Voice.chime();
     await sayId(S.greeted ? 'greet_short' : 'greet');
     S.greeted = true;
-    if (S.state === 'asking') return listen('task');
+    if (S.state === 'asking') return listen('task', manual);
   }
 
   function confirmTaskText() {
@@ -393,6 +453,7 @@
       const to = S.place ? T.PLACE_SPOKEN[S.place][S.lang] : '';
       return tr('confirm_ride', { to });
     }
+    if (S.task === 'chat') return tr('confirm_chat', { name: contactName() });
     return tr('confirm_' + S.task);
   }
 
@@ -406,6 +467,8 @@
     S.history = [];
     S.place = P.extractPlace(text);
     if (S.place) Phone.setPlace(S.place);
+    S.contact = S.task === 'chat' ? (P.extractContact(text) || 'rahul') : null;
+    if (S.contact) Phone.setContact(S.contact);
     // Clear, simple, no money: skip the confirm step.
     if (level === 'high' && S.task === 'font') return beginTask();
     const msg = level === 'low' ? tr('low_conf_readback', { t: text }) : confirmTaskText();
@@ -468,7 +531,7 @@
     hideCards();
     showPrivacy(false);
     setStep(0);
-    S.task = null; S.i = 0; S.fails = 0; S.fieldFails = 0; S.filled = {}; S.yn = null; S.fieldStep = null; S.tapped = null;
+    S.task = null; S.contact = null; S.i = 0; S.fails = 0; S.fieldFails = 0; S.filled = {}; S.yn = null; S.fieldStep = null; S.tapped = null;
   }
 
   async function beginTask() {
@@ -534,7 +597,9 @@
 
     if (step.kind === 'confirm') {
       const fare = (Phone.PLACES[S.place || Phone.place() || 'station'] || {}).fare;
-      return askYesNo(pre + ' ' + tr(step.confirm, { amount: fare }), () => pressFor(step, id), async () => {
+      const vars = { amount: fare, v: Phone.fields().msg, name: contactName() };
+      return askYesNo(pre + ' ' + tr(step.confirm, vars), () => pressFor(step, id), async () => {
+        if (step.redoOnNo) return redoField();
         clearHighlight();
         await sayId('not_sent');
         S.state = 'idle';
@@ -563,6 +628,19 @@
     }, 500);
   }
 
+  // "No, don't send that": clear the box and ask for the words again.
+  async function redoField() {
+    const t = task();
+    let j = S.i - 1;
+    while (j >= 0 && t.steps[j].kind !== 'fill') j--;
+    if (j < 0) return plan();
+    Phone.setField(t.steps[j].target, '');
+    S.filled[t.steps[j].field] = false;
+    S.i = j;
+    await sayId('retry_field');
+    return plan();
+  }
+
   async function askField(step, pre) {
     S.fieldStep = step;
     S.fieldFails = 0;
@@ -583,6 +661,7 @@
     if (field === 'name') { const v = P.extractName(text); return v && { value: v, spoken: v }; }
     if (field === 'dob') { const d = P.extractDate(text); return d && { value: d.display, spoken: P.spokenDate(d, S.lang) }; }
     if (field === 'phone') { const v = P.extractPhone(text); return v && { value: v, spoken: v.split('').join(' ') }; }
+    if (field === 'msg') { const v = P.extractMessage(text); return v && { value: v, spoken: v }; }
     if (field === 'place') {
       const p = P.extractPlace(text);
       if (!p) return null;
@@ -612,11 +691,12 @@
       return listen('field');
     }
     Phone.setField(step.target, got.value);
-    if (step.field === 'place') {
-      S.filled.place = true;
+    // The place needs no read back, and the message is read back by the Send step.
+    if (step.field === 'place' || step.field === 'msg') {
+      S.filled[step.field] = true;
       S.fieldStep = null;
       S.i++;
-      await sayId('good');
+      if (step.field === 'place') await sayId('good');
       return plan();
     }
     return askYesNo(tr('readback_' + step.field, { v: got.spoken }), async () => {
@@ -660,7 +740,7 @@
     bump('tasks');
     bump('calls');
     confetti();
-    await sayId(t.done);
+    await sayId(t.done, { name: contactName() });
     setTimeout(() => { if (S.state === 'done') { S.state = 'idle'; setBubble('idle'); } }, 2500);
   }
 
@@ -680,6 +760,7 @@
     if (field === 'dob') return !!P.extractDate(value);
     if (field === 'phone') return !!P.extractPhone(value);
     if (field === 'place') return value.trim().length >= 2;
+    if (field === 'msg') return value.trim().length >= 1;
     return false;
   }
 
@@ -744,11 +825,11 @@
   function onBubble() {
     if (Voice.isListening()) { Voice.finish(); return; }
     if (Voice.isSpeaking()) Voice.cancelSpeech();
-    if (S.state === 'idle' || S.state === 'done') return startConversation();
-    if (S.yn) return listen('yesno');
-    if (S.fieldStep) return listen('field');
-    if (S.state === 'asking') return listen('task');
-    return listen('command');
+    if (S.state === 'idle' || S.state === 'done') return startConversation(true);
+    if (S.yn) return listen('yesno', true);
+    if (S.fieldStep) return listen('field', true);
+    if (S.state === 'asking') return listen('task', true);
+    return listen('command', true);
   }
 
   function sendText(text) {
@@ -774,7 +855,7 @@
       badge.textContent = '⌨️ Typing mode';
       note.textContent = 'This browser has no speech input. Open in Chrome, or type below.';
     }
-    $('lang-row').hidden = mode !== 'browser';
+    // The language picker in the top bar stays on in every mode: it also sets the reply language.
     $('mode-dot').className = 'dot dot-' + mode;
     note.textContent += Voice.natural() ? ' Replies use a natural OpenAI voice.' : ' Replies use the device voice.';
   }
@@ -790,8 +871,9 @@
 
     $('lang-select').addEventListener('change', (e) => {
       Voice.setRecLang(e.target.value);
-      S.lang = e.target.value === 'hi-IN' ? 'hi' : 'en';
+      S.lang = REC_LANG[e.target.value] || 'en';
       labels();
+      updateQuick();
     });
 
     $('bubble').addEventListener('click', onBubble);
@@ -834,18 +916,25 @@
     });
     updateQuick();
 
-    // Keep the bubble just above the caption card so it never covers Yes / No.
+    // Dock the MAAai pill inside the caption card's top right corner, so it never covers
+    // the app, the ringed target, Yes / No or the form fields. (Caption sits 58px from the bottom.)
     const placeBubble = () => {
       const cap = $('caption');
-      $('bubble').style.bottom = (cap.hidden ? 150 : cap.offsetHeight + 52 - 40) + 'px';
+      const b = $('bubble');
+      const inner = b.offsetParent.clientHeight;
+      b.style.bottom = (cap.hidden ? 70 : inner - cap.offsetTop - 8 - b.offsetHeight) + 'px';
+      $('privacy').style.bottom = (cap.hidden ? 70 : inner - cap.offsetTop + 8) + 'px';
+      const el = S.ringId && Phone.find(S.ringId);
+      if (el) fitTarget(el);
     };
     if (window.ResizeObserver) new ResizeObserver(placeBubble).observe($('caption'));
     new MutationObserver(placeBubble).observe($('caption'), { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(placeBubble).observe($('privacy'), { attributes: true, attributeFilter: ['hidden'] });
 
     Phone.on(refreshTree);
     renderTree();
     labels();
-    setMom('Tap the purple M and tell me what you want to do.');
+    setMom('Tap MAAai and tell me what you want to do.');
     setBubble('idle');
   }
 

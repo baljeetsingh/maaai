@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MAAai</title>
   <meta name="description" content="MAAai: speak in Hindi, Hinglish or English and get guided through any app, one step at a time.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%237B4FD6'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%235631d6'/><g fill='white'><rect x='11' y='25' width='9' height='14' rx='4.5'/><rect x='22' y='16' width='9' height='32' rx='4.5'/><rect x='33' y='10' width='9' height='44' rx='4.5' fill='%23ff8a3d'/><rect x='44' y='21' width='9' height='22' rx='4.5'/></g></svg>">
   <script>
     // Served under a sub-path like sucharia.com/maaai (no trailing slash)? Point relative links at it.
     if (!/\/$|\.html$/.test(location.pathname)) document.write('<base href="' + location.pathname + '/">');
@@ -14,9 +14,22 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand"><span class="logo">M</span> <span>MAA<span class="ai">ai</span></span> <small>Your patient helper for any app</small></div>
+    <div class="brand"><span class="mark logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="word">MAA<span class="ai">ai</span></span> <small>Your patient helper for any app</small></div>
     <div class="hero" aria-hidden="true">
       <span>🗣️ Hindi · Hinglish · English</span><span>📝 Fills forms by voice</span><span>🔒 OTP stays yours</span><span>🛡️ Scam warnings</span>
+    </div>
+    <div class="top-lang" id="lang-row">
+      <span id="lang-label">I speak</span>
+      <div class="seg seg-glass" role="radiogroup" aria-labelledby="lang-label">
+        <button type="button" class="on" data-lang="en-IN" role="radio" aria-checked="true">English · Hinglish</button>
+        <button type="button" data-lang="hi-IN" role="radio" aria-checked="false" lang="hi">हिन्दी</button>
+        <button type="button" data-lang="gu-IN" role="radio" aria-checked="false" lang="gu">ગુજરાતી</button>
+      </div>
+      <select id="lang-select" hidden aria-hidden="true" tabindex="-1">
+        <option value="en-IN">English / Hinglish (India)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+      </select>
     </div>
     <div class="badge" id="mode-badge">…</div>
   </header>
@@ -24,20 +37,24 @@
   <main class="stage">
     <aside class="panel panel-left">
      <section class="pcard intro">
+      <button type="button" class="gear" id="open-settings" aria-expanded="false" aria-controls="settings-card"><span aria-hidden="true">⚙️</span> Settings</button>
       <h2>Say it.<span class="hl">MAAai shows the way.</span></h2>
-      <p class="sub">Tap the purple <b>M</b> and speak, or pick a task.</p>
+      <p class="sub">Tap the <b class="pill-mini"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MAA<span class="ai">ai</span></b> button and speak, or pick a task.</p>
       <div class="status-row"><span class="dot" id="mode-dot"></span><span id="mode-note"></span></div>
-      <div class="lang-row" id="lang-row">
-        <span>I speak</span>
-        <div class="seg" role="radiogroup" aria-label="Speech language">
-          <button type="button" class="on" data-lang="en-IN" role="radio" aria-checked="true">English · Hinglish</button>
-          <button type="button" data-lang="hi-IN" role="radio" aria-checked="false">हिन्दी</button>
-        </div>
-        <select id="lang-select" hidden>
-          <option value="en-IN">English / Hinglish (India)</option>
-          <option value="hi-IN">हिन्दी (Hindi)</option>
-        </select>
+     </section>
+
+     <section class="pcard settings" id="settings-card" hidden aria-labelledby="settings-title">
+      <div class="h-row"><h3 id="settings-title">Settings</h3><button type="button" class="done-btn" id="close-settings">Done</button></div>
+      <p class="sw-note">Turn things on or off. MAAai remembers your choice on this device.</p>
+      <div class="sw-list" id="sw-list">
+        <button type="button" class="sw" role="switch" aria-checked="true" data-pref="dim"><span><b>Dim the screen</b><small>Darken around the orange ring</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="sw" role="switch" aria-checked="true" data-pref="ripple"><span><b>Moving ring</b><small>Ripple on the ring, glow on MAAai</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="sw" role="switch" aria-checked="true" data-pref="confetti"><span><b>Confetti</b><small>A small party when a task is done</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="sw" role="switch" aria-checked="true" data-pref="autoListen"><span><b>Listen by itself</b><small>Mic turns on after MAAai speaks</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="sw" role="switch" aria-checked="true" data-pref="speak"><span><b>Speak replies</b><small>Words always show on screen too</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="sw" role="switch" aria-checked="true" data-pref="rightPanel"><span><b>Side panel</b><small>Chat and "What MAAai sees"</small></span><i aria-hidden="true"></i></button>
       </div>
+      <p class="sw-note" id="motion-note" hidden>Your device asks for less motion, so moving things start off.</p>
      </section>
 
      <section class="pcard">
@@ -45,6 +62,7 @@
       <div class="task-tiles">
         <button class="tt" data-say="Mujhe pension ka form bharna hai"><span class="tt-i" style="background:#fff0e4">🏛️</span><span><b>Fill a pension form</b><small>"Mujhe pension ka form bharna hai"</small></span></button>
         <button class="tt" data-say="Station ke liye gaadi book karni hai"><span class="tt-i" style="background:#efe9ff">🛺</span><span><b>Book a ride</b><small>"Station ke liye gaadi book karni hai"</small></span></button>
+        <button class="tt" data-say="Beta ko message bhejna hai"><span class="tt-i" style="background:#e3f6e9">💬</span><span><b>Message family</b><small>"Beta ko message bhejna hai"</small></span></button>
         <button class="tt" data-say="Make the letters bigger"><span class="tt-i" style="background:#e3f8f1">🔠</span><span><b>Make letters bigger</b><small>"Make the letters bigger"</small></span></button>
       </div>
      </section>
@@ -59,7 +77,7 @@
       <details class="more">
         <summary>Try a tricky one</summary>
         <div class="say-chips">
-          <button data-say="मुझे पेंशन का फॉर्म भरना है">हिन्दी में पेंशन</button>
+          <button data-say="मुझे पेंशन का फॉर्म भरना है" lang="hi">हिन्दी में पेंशन</button>
           <button data-say="hmm blah">Mumble</button>
           <button data-say="Someone on the phone is asking for my OTP">Someone wants my OTP</button>
           <button data-say="kahan hai">Kahan hai?</button>
@@ -80,7 +98,14 @@
 
     <section class="phone-wrap" aria-label="Demo phone">
       <div class="phone" id="phone">
-        <div class="statusbar"><span>10:30</span><span>📶 🔋 82%</span></div>
+        <div class="statusbar">
+          <span class="js-time">10:30</span>
+          <span class="sb-icons" aria-label="Signal full, Wi-Fi on, battery 82 percent">
+            <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path fill="currentColor" d="M8 12 5.6 9.4a3.4 3.4 0 0 1 4.8 0zM2.9 6.6a7.3 7.3 0 0 1 10.2 0l-1.4 1.5a5.3 5.3 0 0 0-7.4 0zM0 3.8a11.4 11.4 0 0 1 16 0l-1.4 1.4a9.4 9.4 0 0 0-13.2 0z"/></svg>
+            <span class="sb-batt"><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".45"/></svg>82</span>
+          </span>
+        </div>
         <div class="sms" id="sms" hidden></div>
         <div class="screen" id="screen"></div>
         <div class="navbar">
@@ -104,7 +129,7 @@
           <div class="cap-cards" id="cap-cards" hidden></div>
           <form class="type-form" id="type-form" hidden>
             <input id="type-input" autocomplete="off" aria-label="Type to MAAai">
-            <button type="submit">➤</button>
+            <button type="submit" aria-label="Send">➤</button>
           </form>
           <div class="cap-actions">
             <button id="act-repeat">Repeat</button>
@@ -113,7 +138,7 @@
             <button id="act-type">Type</button>
           </div>
         </div>
-        <button class="bubble" id="bubble" aria-label="Talk to MAAai" data-state="idle">M</button>
+        <button class="bubble" id="bubble" aria-label="Talk to MAAai" data-state="idle"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="b-name" aria-hidden="true">MAA<span class="ai">ai</span></span><span class="b-state" aria-hidden="true"></span></button>
       </div>
     </section>
 
@@ -121,13 +146,13 @@
     <aside class="panel panel-right">
      <section class="pcard tabs-card">
       <div class="seg seg-wide" role="tablist">
-        <button type="button" class="on" role="tab" data-tab="chat" aria-selected="true">💬 Conversation</button>
-        <button type="button" role="tab" data-tab="screen" aria-selected="false">🧭 What MAAai sees</button>
+        <button type="button" class="on" role="tab" data-tab="chat" aria-selected="true" aria-controls="tab-chat" id="tabbtn-chat">💬 Conversation</button>
+        <button type="button" role="tab" data-tab="screen" aria-selected="false" aria-controls="tab-screen" id="tabbtn-screen">🧭 What MAAai sees</button>
       </div>
-      <div class="tab" id="tab-chat">
-        <ul class="log" id="log"></ul>
+      <div class="tab" id="tab-chat" role="tabpanel" aria-labelledby="tabbtn-chat">
+        <ul class="log" id="log" data-empty="MAAai's replies show up here."></ul>
       </div>
-      <div class="tab" id="tab-screen" hidden>
+      <div class="tab" id="tab-screen" role="tabpanel" aria-labelledby="tabbtn-screen" hidden>
         <p class="tree-note">Like Android's accessibility service, MAAai reads every button and box: its role, label and position. Secret fields like the OTP are marked, and their values are never sent.</p>
         <div class="tree-count" id="tree-count"></div>
         <ul class="tree" id="tree"></ul>
@@ -142,6 +167,8 @@
   <script src="js/a11y.js"></script>
   <script src="js/phone.js"></script>
   <script src="js/voice.js"></script>
+  <script src="js/prefs.js"></script>
+  <script src="js/settings.js"></script>
   <script src="js/guide.js"></script>
 </body>
 </html>

@@ -23,6 +23,31 @@
       hinglish: 'Aapko{to} ride book karni hai. Sahi hai?',
       hi: 'आपको{to} गाड़ी बुक करनी है। सही है?'
     },
+    confirm_chat: {
+      en: 'You want to send a message to {name}. Right?',
+      hinglish: 'Aapko {name} ko message bhejna hai. Sahi hai?',
+      hi: 'आपको {name} को मैसेज भेजना है। सही है?'
+    },
+    done_chat: {
+      en: 'Done! Your message is sent. {name} has seen it.',
+      hinglish: 'Ho gaya! Aapka message chala gaya. {name} ne dekh bhi liya.',
+      hi: 'हो गया! आपका मैसेज चला गया। {name} ने देख भी लिया।'
+    },
+    ask_msg: {
+      en: 'What should I write? Say your message.',
+      hinglish: 'Kya likhna hai? Apna message boliye.',
+      hi: 'क्या लिखना है? अपना मैसेज बोलिए।'
+    },
+    field_fail_msg: {
+      en: 'I did not catch the message. Please say it again.',
+      hinglish: 'Message samajh nahin aaya. Ek baar phir boliye.',
+      hi: 'मैसेज समझ नहीं आया। एक बार फिर बोलिए।'
+    },
+    send_confirm: {
+      en: "I wrote: '{v}'. Shall I send it to {name}?",
+      hinglish: "Maine likha: '{v}'. {name} ko bhej doon?",
+      hi: "मैंने लिखा: '{v}'। {name} को भेज दूँ?"
+    },
     confirm_font: {
       en: 'You want to make the letters bigger. Right?',
       hinglish: 'Aapko akshar bade karne hain. Sahi hai?',
@@ -245,6 +270,14 @@
     hospital: { en: ' to the hospital', hinglish: ' hospital ke liye', hi: ' अस्पताल के लिए' }
   };
 
+  // Who the message goes to, said in each language.
+  const CONTACT_NAME = {
+    rahul: { en: 'Rahul', hinglish: 'Rahul', hi: 'राहुल', gu: 'રાહુલ' },
+    priya: { en: 'Priya', hinglish: 'Priya', hi: 'प्रिया', gu: 'પ્રિયા' },
+    sunita: { en: 'Sunita Didi', hinglish: 'Sunita Didi', hi: 'सुनीता दीदी', gu: 'સુનીતા દીદી' }
+  };
+  const CONTACT_LABEL = { rahul: 'Rahul (Beta)', priya: 'Priya (Beti)', sunita: 'Sunita Didi' };
+
   const BOX_WHERE = {
     en: 'It is the white box I circled in orange.',
     hinglish: 'Jo safed dabba maine orange rang se ghera hai.',
@@ -360,6 +393,58 @@
       ]
     },
 
+    chat: {
+      app: 'chat',
+      icon: '💬',
+      label: { en: 'Message family', hinglish: 'Ghar walon ko message', hi: 'घर वालों को मैसेज', gu: 'ઘરના લોકોને મેસેજ' },
+      done: 'done_chat',
+      steps: [
+        {
+          screen: 'home', kind: 'tap', target: 'app-chat',
+          say: {
+            en: "Tap the green box that says 'Chat'.",
+            hinglish: "Hare rang ka 'Chat' wala dabba dabaiye.",
+            hi: "हरे रंग का 'Chat' वाला डिब्बा दबाइए।",
+            gu: "લીલા રંગનું 'Chat' વાળું ખાનું દબાવો."
+          },
+          where: {
+            en: 'Second row, on the right. Green colour.',
+            hinglish: 'Doosri line mein, daayein taraf. Hara rang.',
+            hi: 'दूसरी लाइन में, दाईं तरफ़। हरा रंग।',
+            gu: 'બીજી લાઈનમાં, જમણી બાજુ. લીલો રંગ.'
+          }
+        },
+        {
+          screen: 'chat-home', kind: 'tap', target: (ctx) => 'contact-' + (ctx.contact || 'rahul'),
+          say: (ctx) => {
+            const label = CONTACT_LABEL[ctx.contact || 'rahul'];
+            return {
+              en: `Tap '${label}' in the list.`,
+              hinglish: `List mein '${label}' dabaiye.`,
+              hi: `लिस्ट में '${label}' दबाइए।`,
+              gu: `લિસ્ટમાં '${label}' દબાવો.`
+            };
+          },
+          where: {
+            en: 'In the list, with the round photo.',
+            hinglish: 'List mein, gol photo ke saath.',
+            hi: 'लिस्ट में, गोल फ़ोटो के साथ।',
+            gu: 'લિસ્ટમાં, ગોળ ફોટા સાથે.'
+          }
+        },
+        { screen: 'chat-thread', kind: 'fill', field: 'msg', target: 'in-msg', ask: 'ask_msg', where: BOX_WHERE },
+        {
+          screen: 'chat-thread', kind: 'confirm', target: 'btn-send-msg', confirm: 'send_confirm', redoOnNo: true,
+          where: {
+            en: 'The round green button on the right.',
+            hinglish: 'Daayein taraf gol hara button.',
+            hi: 'दाईं तरफ़ गोल हरा बटन।',
+            gu: 'જમણી બાજુ ગોળ લીલું બટન.'
+          }
+        }
+      ]
+    },
+
     font: {
       app: 'settings',
       icon: '🔠',
@@ -419,6 +504,11 @@
     done_pension: 'થઈ ગયું! તમારું પેન્શન ફોર્મ મોકલાઈ ગયું.',
     done_ride: 'થઈ ગયું! તમારી ગાડી બુક થઈ ગઈ. ડ્રાઈવર આવે છે.',
     done_font: 'થઈ ગયું! હવે અક્ષર મોટા થઈ ગયા.',
+    confirm_chat: 'તમારે {name} ને મેસેજ મોકલવો છે. બરાબર?',
+    done_chat: 'થઈ ગયું! તમારો મેસેજ પહોંચી ગયો. {name} એ જોઈ પણ લીધો.',
+    ask_msg: 'શું લખવું છે? તમારો મેસેજ બોલો.',
+    field_fail_msg: 'મેસેજ સમજાયો નહીં. એક વાર ફરી બોલો.',
+    send_confirm: "મેં લખ્યું: '{v}'. {name} ને મોકલી દઉં?",
     ask_name: 'તમારું પૂરું નામ બોલો.',
     ask_dob: 'તમારી જન્મ તારીખ બોલો. જેમ કે: દસ માર્ચ ઓગણીસો સાઠ.',
     ask_phone: 'તમારો દસ આંકડાનો મોબાઈલ નંબર બોલો.',
@@ -553,7 +643,8 @@
     taraf: 'तरफ़', tareekh: 'तारीख़', tayyar: 'तैयार', teer: 'तीर', teesri: 'तीसरी', theek: 'ठीक',
     thoda: 'थोड़ा', thodi: 'थोड़ी', tithi: 'तिथि', to: 'तो', unnees: 'उन्नीस', upar: 'ऊपर', us: 'उस',
     use: 'उसे', uske: 'उसके', usme: 'उसमें', wala: 'वाला', wali: 'वाली', ya: 'या', yahan: 'यहाँ', ye: 'ये',
-    zaroorat: 'ज़रूरत',
+    zaroorat: 'ज़रूरत', hare: 'हरे', bhejna: 'भेजना', likhna: 'लिखना', ne: 'ने', liya: 'लिया',
+    photo: 'फ़ोटो', ghar: 'घर', walon: 'वालों', chat: 'चैट', message: 'मैसेज', rahul: 'राहुल', priya: 'प्रिया',
     // English words, said the Indian way
     amount: 'अमाउंट', app: 'ऐप', bank: 'बैंक', book: 'बुक', bubble: 'बबल', button: 'बटन', code: 'कोड',
     company: 'कंपनी', driver: 'ड्राइवर', form: 'फ़ॉर्म', gear: 'गियर', grey: 'ग्रे', home: 'होम',
@@ -634,7 +725,7 @@
   }
 
   const api = {
-    PHRASES, TASKS, PLACE_LABEL, PLACE_SPOKEN, HINGLISH, phrase, format,
+    PHRASES, TASKS, PLACE_LABEL, PLACE_SPOKEN, CONTACT_NAME, CONTACT_LABEL, HINGLISH, phrase, format,
     speechText, hindiNumber, phoneSpeech, hinglishToDevanagari
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

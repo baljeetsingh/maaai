@@ -1,5 +1,5 @@
 /*
- * The mock phone: a home screen and three small apps (RideNow, Pension Seva, Settings).
+ * The mock phone: a home screen and four small apps (RideNow, Pension Seva, Settings, Chat).
  * Every tappable thing has a data-id so MAAai can find it, circle it and watch for taps.
  * It emits events: tap, navigate, input, change.
  */
@@ -14,10 +14,17 @@
     market: { label: 'Main Market', sub: 'Sadar Bazaar', fare: 70 },
     hospital: { label: 'City Hospital', sub: 'Ring Road', fare: 110 }
   };
+  // Family in the Chat app. The last line is what shows under the name.
+  const CONTACTS = {
+    rahul: { label: 'Rahul (Beta)', avatar: '👨', color: '#5631d6', last: 'Maa, khana kha liya?' },
+    priya: { label: 'Priya (Beti)', avatar: '👩', color: '#e85d75', last: 'Call karna jab free ho 🙏' },
+    sunita: { label: 'Sunita Didi', avatar: '👵', color: '#f07c1b', last: 'Kal mandir chalenge?' }
+  };
   const APP_OF = {
     'pension-home': 'pension', 'pension-form': 'pension', 'pension-otp': 'pension', 'pension-status': 'pension', 'pension-done': 'pension',
     'ride-home': 'ride', 'ride-search': 'ride', 'ride-offers': 'ride', 'ride-confirm': 'ride', 'ride-done': 'ride',
     settings: 'settings', display: 'settings', font: 'settings', wifi: 'settings', sound: 'settings',
+    'chat-home': 'chat', 'chat-thread': 'chat', 'chat-sent': 'chat',
     other: 'other', home: 'home'
   };
 
@@ -25,8 +32,9 @@
     screen: 'home',
     stack: [],
     font: 0,
-    fields: { name: '', dob: '', phone: '', otp: '', search: '' },
+    fields: { name: '', dob: '', phone: '', otp: '', search: '', msg: '' },
     place: null,
+    contact: null,
     otherApp: ''
   };
   const listeners = [];
@@ -43,20 +51,53 @@
   const SCREENS = {
     home: () => `
       <div class="home">
-        <div class="home-clock">10:30</div>
-        <div class="home-date">Monday, 30 November</div>
+        <div class="home-clock js-time">${clock()}</div>
+        <div class="home-date js-date">${today()}</div>
         <div class="tiles">
           <button class="tile" data-id="app-ride" data-go="ride-home"><span class="tile-icon" style="background:#111">🚕</span>RideNow</button>
           <button class="tile" data-id="app-pension" data-go="pension-home"><span class="tile-icon" style="background:#f07c1b">🏛️</span>Pension Seva</button>
           <button class="tile" data-id="app-settings" data-go="settings"><span class="tile-icon" style="background:#8a8f98">⚙️</span>Settings</button>
           <button class="tile" data-id="app-camera" data-go="other" data-app="Camera"><span class="tile-icon" style="background:#3b4252">📷</span>Camera</button>
           <button class="tile" data-id="app-photos" data-go="other" data-app="Photos"><span class="tile-icon" style="background:#e85d75">🖼️</span>Photos</button>
-          <button class="tile" data-id="app-chat" data-go="other" data-app="Chat"><span class="tile-icon" style="background:#25a35a">💬</span>Chat</button>
+          <button class="tile" data-id="app-chat" data-go="chat-home"><span class="tile-icon" style="background:#25a35a">💬</span>Chat</button>
         </div>
       </div>`,
 
     other: () => `${bar(esc(state.otherApp || 'App'), '#3b4252')}
       <div class="pad center muted">This is the ${esc(state.otherApp)} app.</div>`,
+
+    'chat-home': () => `${bar('Chat', '#25a35a')}
+      <div class="list chats">
+        ${Object.keys(CONTACTS).map((k) => {
+          const c = CONTACTS[k];
+          return `<button class="row chat-row" data-id="contact-${k}" data-go="chat-thread" data-contact="${k}">
+            <span class="avatar" style="background:${c.color}" aria-hidden="true">${c.avatar}</span>
+            <span class="chat-meta"><b>${c.label}</b><small>${esc(c.last)}</small></span></button>`;
+        }).join('')}
+      </div>`,
+
+    'chat-thread': () => {
+      const c = CONTACTS[state.contact || 'rahul'];
+      return `${bar(c.label, '#25a35a')}
+        <div class="thread">
+          <div class="msg in">${esc(c.last)}</div>
+        </div>
+        <div class="composer">
+          <input class="input" data-id="in-msg" data-field="msg" placeholder="Message" value="${esc(state.fields.msg)}" autocomplete="off">
+          <button class="send" data-id="btn-send-msg" data-go="chat-sent" data-guard="msg" aria-label="Send">➤</button>
+        </div>
+        <div class="form-error pad" id="form-error"></div>`;
+    },
+
+    'chat-sent': () => {
+      const c = CONTACTS[state.contact || 'rahul'];
+      return `${bar(c.label, '#25a35a')}
+        <div class="thread">
+          <div class="msg in">${esc(c.last)}</div>
+          <div class="msg out">${esc(state.fields.msg)}<span class="ticks" aria-label="Seen">✓✓</span></div>
+          <div class="msg in typing">❤️ Theek hai Maa. Dhyan rakhna.</div>
+        </div>`;
+    },
 
     'ride-home': () => `${bar('RideNow', '#111')}
       <div class="map"><div class="map-pin">📍</div><div class="map-label">You are here</div></div>
@@ -170,8 +211,32 @@
     listeners.forEach((fn) => { try { fn(ev); } catch (e) { console.error(e); } });
   }
 
+  // The phone's own clock, so the time on screen is the real time.
+  function clock() {
+    const d = new Date();
+    return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function today() {
+    return new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+  function tick() {
+    document.querySelectorAll('.phone .js-time').forEach((el) => { el.textContent = clock(); });
+    document.querySelectorAll('.phone .js-date').forEach((el) => { el.textContent = today(); });
+  }
+
+  let openFrom = null;   // where the tapped app icon was, so the app zooms open from it
   function render() {
     screenEl.innerHTML = SCREENS[state.screen]();
+    const phoneEl = screenEl.closest('.phone');
+    if (phoneEl) phoneEl.classList.toggle('on-home', state.screen === 'home');
+    screenEl.classList.remove('app-open');
+    if (openFrom) {
+      screenEl.style.setProperty('--ox', openFrom.x + 'px');
+      screenEl.style.setProperty('--oy', openFrom.y + 'px');
+      void screenEl.offsetWidth;   // restart the animation
+      screenEl.classList.add('app-open');
+      openFrom = null;
+    }
     screenEl.style.setProperty('--fs', FONT_SCALES[state.font]);
     screenEl.scrollTop = 0;
   }
@@ -210,6 +275,7 @@
       if (!f.name || !f.dob || !f.phone) msg = 'Please fill all three boxes.';
     }
     if (kind === 'otp' && state.fields.otp !== OTP_CODE) msg = 'The code is not right. Check the SMS.';
+    if (kind === 'msg' && !state.fields.msg.trim()) msg = 'Write a message first.';
     if (errEl) errEl.textContent = msg;
     return !msg;
   }
@@ -220,13 +286,33 @@
     const id = el.dataset.id;
     if (el.tagName === 'INPUT' && el.type !== 'range') { emit({ type: 'tap', id }); return; }
     if (el.type === 'range') return;
+    ripple(el, e);
+    if (el.classList.contains('tile')) {
+      const a = el.getBoundingClientRect();
+      const b = screenEl.getBoundingClientRect();
+      openFrom = { x: Math.round(a.left + a.width / 2 - b.left), y: Math.round(a.top + a.height / 2 - b.top) };
+    }
     emit({ type: 'tap', id });
     if (id === 'app-back' || id === 'nav-back' || el.dataset.back) return back();
     if (id === 'nav-home') return home();
     if (el.dataset.guard && !guardOk(el.dataset.guard)) return;
     if (el.dataset.place) state.place = el.dataset.place;
     if (el.dataset.app) state.otherApp = el.dataset.app;
+    if (el.dataset.contact) { state.contact = el.dataset.contact; state.fields.msg = ''; }
     if (el.dataset.go) go(el.dataset.go);
+  }
+
+  // A soft circle where the finger landed, like Android.
+  function ripple(el, e) {
+    const phoneEl = screenEl.closest('.phone');
+    if (!phoneEl || !e.clientX) return;
+    const p = phoneEl.getBoundingClientRect();
+    const r = document.createElement('span');
+    r.className = 'tap-ripple';
+    r.style.left = (e.clientX - p.left - phoneEl.clientLeft) + 'px';
+    r.style.top = (e.clientY - p.top - phoneEl.clientTop) + 'px';
+    phoneEl.appendChild(r);
+    setTimeout(() => r.remove(), 500);
   }
 
   function onInput(e) {
@@ -280,7 +366,13 @@
   function showSms(text) {
     const sms = document.getElementById('sms');
     if (!sms) return;
-    sms.textContent = '💬 ' + text;
+    // Looks like a real notification banner. Tap it to close.
+    const cut = text.indexOf(': ');
+    sms.innerHTML = '<div class="sms-head"><span class="sms-app" aria-hidden="true">💬</span>Messages<span class="sms-time">now</span></div>' +
+      '<div class="sms-title"></div><div class="sms-body"></div>';
+    sms.querySelector('.sms-title').textContent = cut > 0 ? text.slice(0, cut) : 'Message';
+    sms.querySelector('.sms-body').textContent = cut > 0 ? text.slice(cut + 2) : text;
+    sms.onclick = () => { sms.hidden = true; };
     sms.hidden = false;
     clearTimeout(showSms.t);
     showSms.t = setTimeout(() => { sms.hidden = true; }, 15000);
@@ -293,6 +385,8 @@
     el.addEventListener('input', onInput);
     el.addEventListener('change', onChange);
     render();
+    tick();
+    setInterval(tick, 15000);
   }
 
   root.Phone = {
@@ -303,7 +397,9 @@
     fontLevel: () => state.font,
     place: () => state.place,
     setPlace: (p) => { state.place = p; },
+    contact: () => state.contact,
+    setContact: (c) => { state.contact = c; },
     fields: () => Object.assign({}, state.fields),
-    PLACES, OTP_CODE
+    PLACES, CONTACTS, OTP_CODE
   };
 })(self);
