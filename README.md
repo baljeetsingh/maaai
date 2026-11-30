@@ -102,6 +102,13 @@ Mic ──► Whisper (server, if key set) or browser speech ──► text + co
 - `public/js/guide.js`: the voice flow and error handling.
 - `public/js/voice.js`: recording, silence and noise detection, speech in and out.
 - `public/js/phone.js`: the demo phone and its three apps.
+- `public/js/a11y.js`: builds an accessibility tree of the screen (role, label, clickable, position), like Android's AccessibilityService. Secret fields are flagged and their values are never included.
+
+### What MOM.ai sees
+
+The side panel shows the live **accessibility tree**: every button and box on the phone screen, with its role, label and position. The current target is marked. Open "What the AI model would receive" to see the exact JSON (goal, language, step history and screen nodes) the full product sends to the model for each step. The OTP shows as `[hidden]`.
+
+In this prototype the task steps are written by hand, and MOM.ai finds each step's target in the tree. In the full Android product, the tree comes from the AccessibilityService and an AI model picks the target, so it works on any app.
 
 ## Tests
 
@@ -113,7 +120,7 @@ Covers language detection, task matching, yes/no, scam phrases, spoken phone num
 
 ## Limits of this prototype
 
-- The apps are mock apps inside a demo phone. The real product would be an Android overlay that reads the screen of any app.
+- The apps are mock apps inside a demo phone, and the steps are written by hand. The real product is an Android overlay that reads any app's accessibility tree and lets an AI model choose the step.
 - Speech quality depends on the browser or Whisper. Gujarati and other languages are a stretch goal.
 - The microphone only works on `localhost` or `https`.
 

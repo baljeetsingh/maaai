@@ -8,6 +8,7 @@
 
   const P = window.MomParse;
   const T = window.MomTasks;
+  const A = window.MomA11y;
   const $ = (id) => document.getElementById(id);
 
   const S = {
@@ -27,7 +28,9 @@
     ringId: null,
     timers: [],
     token: 0,
-    greeted: false
+    greeted: false,
+    goal: '',
+    history: []
   };
 
   const tr = (id, vars) => T.phrase(id, S.lang, vars);
@@ -72,7 +75,7 @@
       const b = document.createElement('button');
       b.className = 'task-card';
       b.innerHTML = `<span>${t.icon}</span>${t.label[S.lang] || t.label.en}`;
-      b.onclick = () => { log('user', '(tapped card) ' + t.label.en); hideCards(); S.task = key; beginTask(); };
+      b.onclick = () => { log('user', '(tapped card) ' + t.label.en); hideCards(); S.task = key; S.goal = t.label.en; S.history = []; beginTask(); };
       box.appendChild(b);
     });
     box.hidden = false;
@@ -110,9 +113,44 @@
     ring.classList.toggle('big', !!big);
     ring.hidden = false;
     S.ringId = id;
+    refreshTree();
     return true;
   }
-  function clearHighlight() { $('ring').hidden = true; S.ringId = null; }
+  function clearHighlight() { $('ring').hidden = true; S.ringId = null; refreshTree(); }
+
+  /* ---------- what MOM.ai sees: the accessibility tree ---------- */
+
+  const ROLE_ICON = { button: '🔘', textbox: '✏️', password: '🔒', slider: '🎚️', text: '🔤' };
+  let treeTimer = null;
+
+  function seeScreen() {
+    return A.prune(A.snapshot($('phone')));
+  }
+
+  function refreshTree() {
+    clearTimeout(treeTimer);
+    treeTimer = setTimeout(renderTree, 80);
+  }
+
+  function renderTree() {
+    const nodes = seeScreen();
+    $('tree-count').textContent = `${nodes.length} nodes on screen "${Phone.current()}"`;
+    const ul = $('tree');
+    ul.innerHTML = '';
+    nodes.forEach((n) => {
+      const li = document.createElement('li');
+      if (n.id === S.ringId) li.className = 'tree-target';
+      if (n.sensitive) li.classList.add('tree-secret');
+      const val = n.value !== undefined && n.value !== '' ? ` = "${n.value}"` : '';
+      li.textContent = `${ROLE_ICON[n.role] || '•'} ${n.role} "${n.label}"${val}`;
+      const small = document.createElement('small');
+      small.textContent = ` [${n.bounds.join(', ')}]` + (n.id === S.ringId ? '  ⭕ target' : '') + (n.sensitive ? '  not sent' : '');
+      li.appendChild(small);
+      ul.appendChild(li);
+    });
+    $('tree-json').textContent = JSON.stringify(
+      A.toModelInput({ goal: S.goal, language: S.lang, history: S.history, nodes }), null, 1);
+  }
 
   function log(who, text, meta) {
     const li = document.createElement('li');
@@ -256,6 +294,8 @@
     if (!intent) return failTask();
     S.fails = 0;
     S.task = intent.task;
+    S.goal = text;
+    S.history = [];
     S.place = P.extractPlace(text);
     if (S.place) Phone.setPlace(S.place);
     // Clear, simple, no money: skip the confirm step.
@@ -375,7 +415,11 @@
     const token = S.token;
     setStep(S.i + 1, t.steps.length);
     showPrivacy(!!step.sensitive);
-    highlight(id);
+    // Look at the screen the way the Android app will: find the target in the accessibility tree.
+    const nodes = seeScreen();
+    const node = nodes.find((n) => n.id === id) || (step.label && A.findByLabel(nodes, step.label));
+    log('sys', node ? `Saw ${nodes.length} nodes. Target: ${node.role} "${node.label}"` : `Saw ${nodes.length} nodes. Target not on screen.`);
+    highlight(node ? node.id : id);
     const pre = tr('step_prefix', { n: S.i + 1, total: t.steps.length });
 
     if (step.kind === 'fill') return askField(step, pre);
@@ -551,7 +595,7 @@
       const hit = S.tapped && S.tapped === tid;
       S.tapped = null;
       Voice.cancelSpeech();
-      if (hit) { S.i++; await sayId('good'); }
+      if (hit) { S.history.push('tapped ' + tid); S.i++; await sayId('good'); }
       return plan();
     }
 
@@ -664,6 +708,8 @@
     if (window.ResizeObserver) new ResizeObserver(placeBubble).observe($('caption'));
     new MutationObserver(placeBubble).observe($('caption'), { attributes: true, attributeFilter: ['hidden'] });
 
+    Phone.on(refreshTree);
+    renderTree();
     labels();
     setMom('Tap the purple M and tell me what you want to do.');
     setBubble('idle');

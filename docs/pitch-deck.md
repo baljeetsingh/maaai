@@ -56,6 +56,7 @@ Numbers marked **(est.)** are rough estimates, not measured facts.
 - **Voice in:** free browser speech recognition (no key). Add an OpenAI key and it switches to OpenAI Whisper.
 - **Voice out:** free browser text to speech in hi-IN or en-IN, spoken slowly.
 - **Understanding:** built in keyword and number rules. No paid AI model is needed to run the demo.
+- **Sees the screen like Android does:** a live accessibility tree (role, label, position of every button and box). Secret fields like the OTP are flagged and never sent.
 - Runs with one command: `docker compose up`.
 
 ---

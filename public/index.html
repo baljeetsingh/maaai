@@ -89,6 +89,12 @@
         <button type="submit">Say</button>
       </form>
 
+      <h3>What MOM.ai sees on screen</h3>
+      <p class="tree-note">The accessibility tree: every button and box, with its role, label and position. On a real Android phone this comes from the AccessibilityService. Secret fields like the OTP are marked and their values are never sent.</p>
+      <div class="tree-count" id="tree-count"></div>
+      <ul class="tree" id="tree"></ul>
+      <details class="tree-json-wrap"><summary>What the AI model would receive (JSON)</summary><pre id="tree-json"></pre></details>
+
       <h3>What MOM.ai heard and said</h3>
       <ul class="log" id="log"></ul>
     </aside>
@@ -96,6 +102,7 @@
 
   <script src="js/parse.js"></script>
   <script src="js/tasks.js"></script>
+  <script src="js/a11y.js"></script>
   <script src="js/phone.js"></script>
   <script src="js/voice.js"></script>
   <script src="js/guide.js"></script>

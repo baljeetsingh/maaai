@@ -180,3 +180,14 @@ button { font: inherit; cursor: pointer; }
   .phone { height: 720px; border-width: 6px; border-radius: 28px; }
   .cap-text { font-size: 18px; }
 }
+
+/* accessibility tree view */
+.tree-note { font-size: 13px; color: var(--muted); margin: 0 0 6px; line-height: 1.4; }
+.tree-count { font-size: 13px; font-weight: 700; color: var(--mom-dark); margin-bottom: 4px; }
+.tree { list-style: none; padding: 8px 10px; margin: 0; max-height: 220px; overflow-y: auto; font: 12px/1.6 ui-monospace, Menlo, monospace; background: #faf8fe; border: 1px solid var(--line); border-radius: 10px; }
+.tree li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tree small { color: var(--muted); }
+.tree .tree-target { background: #fff1e0; color: #b45309; font-weight: 700; border-radius: 4px; }
+.tree .tree-secret { color: #6b21a8; }
+.tree-json-wrap { margin-top: 6px; font-size: 13px; }
+.tree-json-wrap pre { max-height: 200px; overflow: auto; background: #1d1b22; color: #e9e3f7; padding: 8px; border-radius: 8px; font-size: 11px; }
