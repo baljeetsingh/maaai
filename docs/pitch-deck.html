@@ -5,213 +5,395 @@
 <title>MAAai pitch deck</title>
 <style>
   @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --night: #120d2b; --night2: #1d1547; --ink: #1b1733; --muted: #6c6788;
+    --purple: #7b4dff; --purple-d: #5631d6; --lav: #efe9ff; --lav2: #e2d7ff;
+    --saffron: #ff8a3d; --saffron-l: #fff0e4; --green: #1fbf8f; --green-l: #e3f8f1;
+    --red: #ff5a6e; --red-l: #ffe8eb; --cream: #fffaf4; --line: #ebe5f7;
+  }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #fff; }
-  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1f1f2e; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Avenir Next", "Avenir", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
   .slide {
-    width: 1280px; height: 720px; padding: 48px 64px 40px;
-    page-break-after: always; break-after: page; overflow: hidden;
-    position: relative; display: flex; flex-direction: column;
+    width: 1280px; height: 720px; padding: 56px 72px 48px; position: relative; overflow: hidden;
+    page-break-after: always; break-after: page; background: var(--cream);
+    display: flex; flex-direction: column;
   }
   .slide:last-child { page-break-after: auto; break-after: auto; }
-  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #6b3fd4; }
-  .num { position: absolute; right: 40px; bottom: 22px; font-size: 16px; color: #8a86a0; }
-  .brand { position: absolute; left: 64px; bottom: 22px; font-size: 16px; color: #6b3fd4; font-weight: 700; }
-  h1 { font-size: 44px; margin: 0 0 10px; color: #4b2aa8; }
-  h2 { font-size: 26px; margin: 0 0 22px; font-weight: 600; color: #1f1f2e; }
-  ul, ol { margin: 0; padding-left: 28px; }
-  li { font-size: 23px; line-height: 1.35; margin-bottom: 9px; }
-  .small li { font-size: 20px; margin-bottom: 6px; }
-  b, strong { color: #4b2aa8; }
-  table { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
-  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #ddd8ef; padding: 8px 10px; font-size: 19px; line-height: 1.3; }
-  th { background: #f1ecfd; color: #4b2aa8; }
-  .dense th, .dense td { font-size: 17px; padding: 6px 8px; }
-  .note { font-size: 19px; color: #444; margin-top: 8px; }
-  .key { background: #fff4e5; border-left: 6px solid #f08c00; padding: 10px 16px; font-size: 20px; margin-top: 6px; }
-  .cols { display: flex; gap: 40px; }
-  .cols > div { flex: 1; }
-  .title { justify-content: center; background: linear-gradient(135deg, #f4effe 0%, #ffffff 70%); }
-  .title h1 { font-size: 88px; margin-bottom: 6px; }
-  .title .tag { font-size: 34px; font-weight: 600; margin-bottom: 30px; }
-  .bubble { position: absolute; right: 80px; top: 300px; width: 200px; height: 200px; border-radius: 50%; background: #6b3fd4; color: #fff; font-size: 120px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 18px #e3d8fb; }
-  .quote { font-size: 22px; font-style: italic; color: #4b2aa8; }
+  .dark { background: radial-gradient(1200px 700px at 85% 20%, #3a2390 0%, var(--night2) 40%, var(--night) 100%); color: #fff; }
+  .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--saffron); margin-bottom: 12px; }
+  h1 { font-size: 50px; line-height: 1.05; margin: 0 0 14px; font-weight: 800; letter-spacing: -1px; }
+  h1 em { font-style: normal; color: var(--purple); }
+  .dark h1 em { color: var(--saffron); }
+  .lead { font-size: 22px; color: var(--muted); margin: 0 0 26px; max-width: 900px; line-height: 1.4; }
+  .dark .lead { color: #c9c2ec; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; font-size: 13px; color: #a29dbb; letter-spacing: 1px; }
+  .foot b { color: var(--purple); letter-spacing: 0; font-size: 15px; }
+  .dark .foot b { color: #fff; }
+  .row { display: flex; gap: 22px; }
+  .card { background: #fff; border-radius: 20px; padding: 18px 22px; box-shadow: 0 10px 30px rgba(60, 30, 140, .08); border: 1px solid var(--line); }
+  .dark .card { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.12); box-shadow: none; }
+  .ico { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 21px; font-weight: 700; }
+  .card p { margin: 0; font-size: 16.5px; line-height: 1.4; color: var(--muted); }
+  .dark .card p { color: #cfc8f0; }
+  .say { font-style: italic; color: var(--purple-d); font-weight: 600; }
+  .dark .say { color: #ffc49b; }
+  .pill { display: inline-block; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 99px; }
+  .p-green { background: var(--green-l); color: #0f8a65; }
+  .p-sa { background: var(--saffron-l); color: #c45a12; }
+  .p-pu { background: var(--lav); color: var(--purple-d); }
+  .p-red { background: var(--red-l); color: #c22a3e; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(2px); }
+
+  /* M bubble */
+  .m { border-radius: 50%; background: linear-gradient(145deg, #9a74ff, var(--purple-d)); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 14px rgba(123,77,255,.18), 0 0 0 30px rgba(123,77,255,.08), 0 20px 60px rgba(86,49,214,.5); }
+
+  /* cover */
+  .cover h1 { font-size: 132px; letter-spacing: -4px; margin: 0; }
+  .cover h1 span { color: var(--saffron); }
+  .cover .tag { font-size: 34px; font-weight: 600; margin: 8px 0 30px; max-width: 700px; line-height: 1.25; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip { border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 9px 18px; font-size: 17px; color: #e9e4ff; }
+  .wave { display: flex; align-items: center; gap: 7px; height: 90px; }
+  .wave i { display: block; width: 9px; border-radius: 9px; background: linear-gradient(var(--saffron), #ffb37c); }
+
+  /* problem */
+  .story { flex: 1.05; background: var(--night); color: #fff; border-radius: 26px; padding: 34px 36px; position: relative; }
+  .story .age { font-size: 92px; font-weight: 800; color: var(--saffron); line-height: 1; }
+  .story .who { font-size: 18px; color: #bdb5e8; margin-bottom: 18px; }
+  .story p { font-size: 21px; line-height: 1.45; margin: 0 0 12px; }
+  .story .q { font-size: 24px; font-weight: 700; color: #ffc49b; }
+
+  /* flow */
+  .flow { display: flex; gap: 0; align-items: stretch; margin-top: 4px; }
+  .step { flex: 1; position: relative; padding: 0 10px; }
+  .step .n { width: 54px; height: 54px; border-radius: 50%; background: var(--purple); color: #fff; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; position: relative; z-index: 2; }
+  .step::before { content: ""; position: absolute; top: 27px; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--purple), var(--saffron)); z-index: 1; }
+  .step:first-child::before { left: 37px; }
+  .step:last-child::before { right: auto; width: 37px; }
+  .step h3 { font-size: 20px; margin: 0 0 6px; }
+  .step p { font-size: 15.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.4; }
+  .bub { background: #fff; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 15.5px; font-style: italic; color: var(--purple-d); font-weight: 600; box-shadow: 0 6px 18px rgba(60,30,140,.07); }
+  .bub.me { background: var(--purple); color: #fff; border-radius: 16px 16px 4px 16px; border: 0; }
+
+  .guard { display: flex; gap: 18px; margin-top: auto; margin-bottom: 26px; }
+  .guard > div { flex: 1; border-radius: 18px; padding: 16px 20px; font-size: 17px; line-height: 1.4; display: flex; gap: 14px; align-items: center; }
+  .guard .big { font-size: 30px; }
+
+  /* phone */
+  .phone { width: 300px; height: 590px; border-radius: 44px; background: #0d0a1f; padding: 12px; box-shadow: 0 30px 70px rgba(18,13,43,.35); position: relative; flex: none; }
+  .scr { width: 100%; height: 100%; border-radius: 34px; background: #f6f4fb; overflow: hidden; position: relative; }
+  .appbar { background: #0f7b5f; color: #fff; padding: 34px 18px 14px; font-weight: 700; font-size: 17px; }
+  .fld { margin: 12px 16px 0; }
+  .fld label { font-size: 12px; color: #6c6788; font-weight: 600; }
+  .fld div { background: #fff; border: 1.5px solid #ddd6ee; border-radius: 10px; padding: 9px 11px; font-size: 15px; margin-top: 4px; }
+  .fld.ok div { border-color: var(--green); background: #f2fcf8; }
+  .fld.now div { border: 2.5px solid var(--saffron); box-shadow: 0 0 0 6px rgba(255,138,61,.25); color: #b9b3cf; }
+  .capt { position: absolute; left: 10px; right: 10px; bottom: 12px; background: var(--night); color: #fff; border-radius: 18px; padding: 12px 14px; font-size: 14.5px; line-height: 1.35; }
+  .capt small { display: block; color: var(--saffron); font-weight: 700; font-size: 11px; letter-spacing: 1px; margin-bottom: 4px; }
+  .capt .btns { display: flex; gap: 6px; margin-top: 9px; }
+  .capt .btns span { flex: 1; text-align: center; background: rgba(255,255,255,.12); border-radius: 9px; padding: 6px 0; font-size: 12px; }
+  .mini-m { position: absolute; right: 16px; bottom: 132px; width: 54px; height: 54px; font-size: 26px; box-shadow: 0 0 0 8px rgba(123,77,255,.2), 0 10px 24px rgba(86,49,214,.45); }
+
+  /* tables -> list rows */
+  .deps { display: flex; flex-direction: column; gap: 7px; }
+  .dep { display: grid; grid-template-columns: 210px 150px 1fr 1fr; gap: 18px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 18px; }
+  .dep .t { font-weight: 700; font-size: 17px; }
+  .dep .t small { display: block; font-weight: 500; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .dep .r, .dep .f { font-size: 14.5px; line-height: 1.35; color: #4a4566; }
+  .dep .r b { color: #c22a3e; } .dep .f b { color: #0f8a65; }
+  .dhead { display: grid; grid-template-columns: 210px 150px 1fr 1fr; gap: 18px; padding: 0 18px; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #a29dbb; }
+
+  /* market */
+  .funnel { flex: 1.2; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+  .bar { border-radius: 16px; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .bar .v { font-size: 34px; font-weight: 800; white-space: nowrap; margin-left: 16px; }
+  .bar .l { font-size: 17px; max-width: 380px; line-height: 1.3; }
+
+  .big-n { font-size: 64px; font-weight: 800; line-height: 1; color: var(--purple); }
+  .meter { height: 16px; border-radius: 99px; background: var(--lav); position: relative; overflow: hidden; margin: 8px 0 4px; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
+  .check { list-style: none; padding: 0; margin: 0; }
+  .check li { font-size: 17px; line-height: 1.4; padding: 7px 0 7px 36px; position: relative; }
+  .check li::before { content: "✓"; position: absolute; left: 0; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  code { font-family: "SF Mono", Menlo, monospace; background: rgba(123,77,255,.12); padding: 2px 8px; border-radius: 6px; font-size: .92em; }
+  .dark code { background: rgba(255,255,255,.14); }
 </style>
 </head>
 <body>
 
-<section class="slide title">
-  <h1>MAAai</h1>
-  <div class="tag">Say it in your own words. MAAai shows you the way.</div>
-  <ul style="max-width: 760px">
-    <li>A voice helper for older adults and first time smartphone users in India.</li>
-    <li>It listens in Hindi, Hinglish or Indian English. Gujarati is next.</li>
-    <li>It fills forms by voice, reads back what it heard, and points to the right button.</li>
-    <li>It only presses a button after a clear spoken "haan". Your OTP and PIN stay yours.</li>
-  </ul>
-  <div class="bubble">M</div>
-  <div class="note" style="margin-top:28px">India Runs on Voice hackathon by Wispr, Round 2. Theme: Everyday access for all.</div>
-  <div class="num">1</div>
-</section>
-
-<section class="slide">
-  <h1>The problem</h1>
-  <h2>Many people own a smartphone but get stuck inside apps.</h2>
-  <ul>
-    <li>Kamla ben is 68. She wants a ride to the temple. She calls her son. He says "press the green button". She can't tell which one he means.</li>
-    <li>Sometimes she hands her phone to a neighbour, OTPs and all.</li>
-    <li>Often she just gives up.</li>
-    <li>Apps speak "app English": menu, settings, submit. Kamla ben speaks Hindi and Gujarati.</li>
-    <li>Forms ask for name, date of birth and phone number in small boxes with small letters.</li>
-    <li>Scam calls ask for OTPs. Older users are the main target.</li>
-  </ul>
-  <div class="brand">MAAai</div><div class="num">2</div>
-</section>
-
-<section class="slide">
-  <h1>The solution</h1>
-  <h2>Tap the bubble. Speak. MAAai guides you, one step at a time.</h2>
-  <ol>
-    <li>Tap the purple "M" bubble and speak: <span class="quote">"Mujhe pension ka form bharna hai."</span></li>
-    <li>MAAai answers in the same language. Hinglish in, Hinglish out.</li>
-    <li>It asks for each field. You say your name, date of birth and phone number.</li>
-    <li>It fills the box and reads it back: <span class="quote">"Aapka naam Kamla Patel. Sahi hai?"</span></li>
-    <li>It circles the next button and waits for you.</li>
-    <li>OTP? <span class="quote">"Isse khud likhiye."</span> You type it yourself. MAAai never hears or sends it.</li>
-    <li>Money? It says the amount and who gets it, then waits for a clear "haan".</li>
-  </ol>
-  <div class="brand">MAAai</div><div class="num">3</div>
-</section>
-
-<section class="slide">
-  <h1>What we built (working prototype)</h1>
-  <h2>A phone frame in the browser with three mock apps and a voice helper on top.</h2>
-  <ul class="small">
-    <li><b>Pension Seva form (hero flow).</b> Name, date of birth and phone filled by voice. Read back after each field. OTP typed by hand. Then Submit.</li>
-    <li><b>RideNow.</b> Book a ride by voice in Hinglish. MAAai speaks the fare and waits for a yes before booking.</li>
-    <li><b>Settings.</b> "Make the letters bigger." MAAai walks you to the font size slider.</li>
-    <li><b>Voice in:</b> free browser speech recognition (no key). Add an OpenAI key and it switches to OpenAI Whisper.</li>
-    <li><b>Voice out:</b> free browser text to speech in hi-IN or en-IN, spoken slowly.</li>
-    <li><b>Understanding:</b> built in keyword and number rules. No paid AI model is needed to run the demo.</li>
-    <li><b>Sees the screen like Android does:</b> a live accessibility tree (role, label, position of every button and box). Secret fields like the OTP are flagged and never sent.</li>
-    <li>Runs with one command: <code>docker compose up</code>.</li>
-  </ul>
-  <div class="brand">MAAai</div><div class="num">4</div>
-</section>
-
-<section class="slide">
-  <h1>When things go wrong</h1>
-  <h2>Older users will mumble, pause and tap the wrong thing. That is normal. We planned for it.</h2>
-  <div class="cols small">
-    <div><ul>
-      <li><b>Silence:</b> "Main sun rahi hoon, aaram se boliye."</li>
-      <li><b>Noise:</b> "Yahan shor hai. Phone paas laakar boliye." The "Type instead" button shows up.</li>
-      <li><b>Not sure what it heard:</b> it always reads back and asks "Sahi hai?"</li>
-      <li><b>Two misses in a row:</b> it never asks a third time by voice. It shows big task cards instead.</li>
-    </ul></div>
-    <div><ul>
-      <li><b>Wrong tap:</b> "Koi baat nahin." It points to the back arrow and plans again.</li>
-      <li><b>OTP scam warning:</b> if anyone asks for your OTP, MAAai warns you not to share it.</li>
-      <li><b>Money:</b> amount and receiver spoken out loud. Nothing moves without a clear yes.</li>
-      <li><b>Repeat, Stop, Type instead:</b> three big buttons, always on screen.</li>
-    </ul></div>
+<!-- 1. COVER -->
+<section class="slide dark cover">
+  <div class="eyebrow">India Runs on Voice hackathon by Wispr · Round 2</div>
+  <h1>MAA<span>ai</span></h1>
+  <div class="tag">Say it in your own words.<br>MAAai shows you the way.</div>
+  <div class="chips">
+    <span class="chip">🗣️ Hindi</span><span class="chip">🗣️ Hinglish</span><span class="chip">🗣️ Indian English</span><span class="chip">📝 Fills forms by voice</span><span class="chip">🔒 Your OTP stays yours</span>
   </div>
-  <div class="brand">MAAai</div><div class="num">5</div>
+  <div style="margin-top:auto; font-size:18px; color:#bdb5e8; max-width:620px; line-height:1.45">A voice helper for older adults and first time smartphone users in India. Theme: <b style="color:#fff">Everyday access for all.</b></div>
+  <div class="m" style="position:absolute; right:150px; top:190px; width:220px; height:220px; font-size:120px">M</div>
+  <div class="wave" style="position:absolute; right:118px; top:470px">
+    <i style="height:22px"></i><i style="height:48px"></i><i style="height:76px"></i><i style="height:40px"></i><i style="height:88px"></i><i style="height:56px"></i><i style="height:30px"></i><i style="height:70px"></i><i style="height:44px"></i><i style="height:84px"></i><i style="height:36px"></i><i style="height:60px"></i><i style="height:24px"></i><i style="height:50px"></i><i style="height:18px"></i>
+  </div>
+  <div class="foot"><span>github.com/baljeetsingh/maaai</span><span>Team Sucharia</span></div>
 </section>
 
+<!-- 2. PROBLEM -->
 <section class="slide">
-  <h1>Who it is for and how big</h1>
-  <h2>People in India who have a smartphone but need help inside apps.</h2>
-  <table>
-    <tr><th>Group</th><th>Rough size</th></tr>
-    <tr><td>People over 60 in India</td><td>about 150 million (est.)</td></tr>
-    <tr><td>Of them, own or share a smartphone</td><td>about 40 to 60 million (est.)</td></tr>
-    <tr><td>New internet users each year, mostly small towns, Indian languages first</td><td>tens of millions (est.)</td></tr>
-    <tr><td>Old age pension holders under the national scheme</td><td>about 2 to 3 crore (est.)</td></tr>
-    <tr><td><b>First launch target:</b> older and new users on Android who get stuck on bills, rides and forms</td><td><b>20 to 30 million (est.)</b></td></tr>
-  </table>
-  <div class="note">Also helps: anyone trying a new app, and families who get the "help me" phone calls.<br>All figures are rough estimates from public reports. We will check them in a pilot.</div>
-  <div class="brand">MAAai</div><div class="num">6</div>
-</section>
-
-<section class="slide">
-  <h1 style="font-size:38px">What it depends on, and what if it breaks</h1>
-  <table class="dense">
-    <tr><th>Part</th><th>What we use now</th><th>Cost today</th><th>Risk</th><th>Fallback</th></tr>
-    <tr><td><b>Speech to text (free mode)</b></td><td>Browser Web Speech API in Chrome</td><td>Free</td><td>Needs internet. Works best in Chrome. Google can change or limit it.</td><td>OpenAI Whisper, or our own server model</td></tr>
-    <tr><td><b>Speech to text (better mode)</b></td><td>OpenAI Whisper (whisper-1) with our key</td><td>About US$0.006 per minute, so under 50 paise for a 1 minute task (est.)</td><td>Cost grows with users. Price or access can change.</td><td>Free browser mode already works. Self host whisper.cpp. Indian models: AI4Bharat IndicConformer (open source) or Sarvam (paid API, Indian languages)</td></tr>
-    <tr><td><b>Voice out</b></td><td>Browser speechSynthesis, hi-IN and en-IN</td><td>Free</td><td>Some cheap phones lack a Hindi voice. Voice quality varies.</td><td>Android's on device TTS engine. Open source Indian voices such as AI4Bharat Indic TTS</td></tr>
-    <tr><td><b>Understanding</b></td><td>Built in keyword and number rules</td><td>Free</td><td>Misses unusual phrasing</td><td>Small model later, only for hard cases. Rules stay as the safe default</td></tr>
-    <tr><td><b>Hosting</b></td><td>Small Node server in Docker</td><td>About ₹500 to ₹2,000 a month for a pilot (est.)</td><td>Downtime, traffic spikes</td><td>Any cloud or Indian host. Static parts can run fully in the browser</td></tr>
-  </table>
-  <div class="key"><b>Key point:</b> the free mode runs with no paid key at all. If any paid service gets costly or stops, MAAai still works.</div>
-  <div class="brand">MAAai</div><div class="num">7</div>
-</section>
-
-<section class="slide">
-  <h1>Go to market</h1>
-  <h2>Reach older users through the people and places they already trust.</h2>
-  <ol class="small">
-    <li><b>Family first.</b> A son or daughter installs MAAai on a parent's phone. Short "set up for Mummy" guide.</li>
-    <li><b>Senior citizen groups.</b> Live demos at senior clubs, temples, gurdwaras and community halls.</li>
-    <li><b>NGOs.</b> Partner with groups like HelpAge India that already run digital literacy classes for elders.</li>
-    <li><b>Pension offices and CSC centres.</b> Common Service Centres (about 5 lakh across India, est.) help people fill forms every day. MAAai lets people do it themselves next time.</li>
-    <li><b>WhatsApp sharing.</b> A 30 second Hindi video and a link that opens straight to MAAai. Older users already live on WhatsApp.</li>
-    <li><b>Android first.</b> Most older and new users in India are on low cost Android phones.</li>
-  </ol>
-  <div class="key"><b>Pilot plan:</b> 100 users, three tasks (ride, form, setting), one city, with one NGO partner.</div>
-  <div class="brand">MAAai</div><div class="num">8</div>
-</section>
-
-<section class="slide">
-  <h1 style="font-size:38px">How we will know it works, and the main risk</h1>
-  <div class="cols">
-    <div>
-      <h2 style="margin-bottom:10px">Main measure: tasks done with no human help.</h2>
-      <table>
-        <tr><th>Measure</th><th>Today (est.)</th><th>Pilot goal</th></tr>
-        <tr><td>Tasks done alone, no family call</td><td>about 30%</td><td>70% or more</td></tr>
-        <tr><td>Misheard requests fixed within 2 tries</td><td>not tracked</td><td>80% or more, in every language</td></tr>
-        <tr><td>Users who come back within 7 days</td><td>not tracked</td><td>50% or more</td></tr>
-        <tr><td>Users who later do the task without MAAai</td><td>not tracked</td><td>30% or more</td></tr>
-      </table>
+  <div class="eyebrow">The problem</div>
+  <h1>She owns a smartphone.<br><em>She still can't use it.</em></h1>
+  <div class="row" style="flex:1; margin-top:10px; margin-bottom:22px">
+    <div class="story">
+      <div class="age">68</div>
+      <div class="who">Kamla ben · Hindi and Gujarati speaker</div>
+      <p>She wants a ride to the temple. She calls her son. He says:</p>
+      <p class="q">"Press the green button."</p>
+      <p>She can't tell which one he means. Sometimes she hands her phone, OTPs and all, to a neighbour. <b style="color:#ffc49b">Often she just gives up.</b></p>
     </div>
-    <div>
-      <h2 style="margin-bottom:10px">Main risk: wrong guidance at a high stakes moment.</h2>
-      <ul class="small">
-        <li>If MAAai points to the wrong button on a payment screen, a user could lose money and trust.</li>
-        <li>MAAai only presses a button after a clear spoken yes. The user can always tap it themselves.</li>
-        <li>Before any payment it reads out the amount and who gets it, and waits for a clear yes.</li>
+    <div style="flex:1; display:flex; flex-direction:column; gap:14px">
+      <div class="card" style="display:flex;gap:16px;align-items:flex-start"><div class="ico" style="background:var(--lav)">🔤</div><div><h3>Apps speak "app English"</h3><p>Menu, settings, submit. Kamla ben speaks Hindi and Gujarati.</p></div></div>
+      <div class="card" style="display:flex;gap:16px;align-items:flex-start"><div class="ico" style="background:var(--saffron-l)">📋</div><div><h3>Forms are tiny</h3><p>Name, date of birth and phone number in small boxes with small letters.</p></div></div>
+      <div class="card" style="display:flex;gap:16px;align-items:flex-start"><div class="ico" style="background:var(--red-l)">🎣</div><div><h3>Scammers target elders</h3><p>Scam calls ask for OTPs. Older users are the main target.</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><b>MAAai</b><span>02</span></div>
+</section>
+
+<!-- 3. SOLUTION -->
+<section class="slide">
+  <div class="eyebrow">The solution</div>
+  <h1>Tap the bubble. Speak.<br><em>MAAai guides you, one step at a time.</em></h1>
+  <div class="flow" style="margin-top:18px">
+    <div class="step"><div class="n">1</div><h3>You speak</h3><p>In your own words and your own language.</p><div class="bub me">"Mujhe pension ka form bharna hai."</div></div>
+    <div class="step"><div class="n">2</div><h3>It replies the same way</h3><p>Hinglish in, Hinglish out. Hindi in, Hindi out.</p><div class="bub">"Chaliye, saath mein bharte hain."</div></div>
+    <div class="step"><div class="n">3</div><h3>Fills by voice</h3><p>You say your name, birth date and phone. It reads each one back.</p><div class="bub">"Aapka naam Kamla Patel. Sahi hai?"</div></div>
+    <div class="step"><div class="n">4</div><h3>Points the way</h3><p>It circles the next button and waits for you.</p><div class="bub">"Neeche wala button dabaiye."</div></div>
+    <div class="step"><div class="n">5</div><h3>You stay in charge</h3><p>It only presses a button after a clear spoken yes.</p><div class="bub me">"Haan."</div></div>
+  </div>
+  <div class="guard">
+    <div style="background:var(--green-l)"><span class="big">🔒</span><span><b>OTP?</b> <span class="say">"Isse khud likhiye."</span> You type it yourself. MAAai never hears or sends it.</span></div>
+    <div style="background:var(--saffron-l)"><span class="big">₹</span><span><b>Money?</b> It says the amount and who gets it, then waits for a clear "haan".</span></div>
+  </div>
+  <div class="foot"><b>MAAai</b><span>03</span></div>
+</section>
+
+<!-- 4. WHAT WE BUILT -->
+<section class="slide">
+  <div class="row" style="flex:1; gap:56px; align-items:center">
+    <div class="phone">
+      <div class="scr">
+        <div class="appbar">🏛️ Pension Seva · Apply</div>
+        <div class="fld ok"><label>Full name</label><div>Kamla Patel ✓</div></div>
+        <div class="fld ok"><label>Date of birth</label><div>10/03/1960 ✓</div></div>
+        <div class="fld now"><label>Mobile number</label><div>Speak your number…</div></div>
+        <div class="m mini-m">M</div>
+        <div class="capt"><small>STEP 5 OF 8 · LISTENING</small>"Ab apna phone number boliye."<div class="btns"><span>🔁 Repeat</span><span>⌨️ Type</span><span>✋ Stop</span></div></div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="eyebrow">Working prototype</div>
+      <h1 style="font-size:44px">What we built</h1>
+      <p class="lead" style="margin-bottom:18px">A phone in the browser with three mock apps, and a voice helper on top. It runs with one command: <code>docker compose up</code>.</p>
+      <div class="row" style="gap:14px; margin-bottom:16px">
+        <div class="card" style="flex:1.3; padding:18px 20px"><div class="pill p-pu" style="margin-bottom:8px">HERO FLOW</div><h3>🏛️ Pension Seva form</h3><p>Name, birth date and phone filled by voice. Read back after each field. OTP typed by hand. Then Submit.</p></div>
+        <div class="card" style="flex:1; padding:18px 20px"><h3>🛺 RideNow</h3><p>Book a ride in Hinglish. It speaks the fare and waits for a yes.</p></div>
+        <div class="card" style="flex:1; padding:18px 20px"><h3>🔠 Settings</h3><p>"Make the letters bigger." It walks you to the font slider.</p></div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px">
+        <span class="pill p-green">🎙️ Free browser speech, no key</span>
+        <span class="pill p-pu">⚡ OpenAI Whisper with a key</span>
+        <span class="pill p-sa">🔊 Slow hi-IN / en-IN voice out</span>
+        <span class="pill p-green">🔢 Hindi numbers and dates</span>
+        <span class="pill p-pu">🧭 Sees the screen like Android</span>
+        <span class="pill p-red">🙈 OTP fields never sent</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>MAAai</b><span>04</span></div>
+</section>
+
+<!-- 5. UNDER THE HOOD -->
+<section class="slide dark">
+  <div class="eyebrow">Under the hood</div>
+  <h1>Voice in. <em>Guidance out.</em> No paid key needed.</h1>
+  <p class="lead">Every step runs in the browser or a tiny Node server. The paid part is optional.</p>
+  <svg viewBox="0 0 1136 300" width="1136" height="300" style="margin-top:6px" font-family="Avenir Next, Avenir, sans-serif">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a3d"/></marker>
+    </defs>
+    <g fill="none" stroke="#ff8a3d" stroke-width="2.5" marker-end="url(#ar)">
+      <path d="M168,150 H218"/><path d="M400,95 H452"/><path d="M400,205 H452"/>
+      <path d="M218,150 V95 H232"/><path d="M218,150 V205 H232"/>
+      <path d="M640,150 H690"/><path d="M452,95 V150 H470"/><path d="M452,205 V150"/>
+      <path d="M880,150 H928"/><path d="M785,262 V200"/>
+    </g>
+    <g>
+      <rect x="0" y="100" width="168" height="100" rx="20" fill="#7b4dff"/>
+      <text x="84" y="143" fill="#fff" font-size="26" text-anchor="middle">🎙️</text>
+      <text x="84" y="176" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">Your voice</text>
+
+      <rect x="232" y="55" width="168" height="80" rx="18" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)"/>
+      <text x="316" y="90" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">Browser speech</text>
+      <text x="316" y="114" fill="#9ff0d4" font-size="14" text-anchor="middle">free · default</text>
+      <rect x="232" y="165" width="168" height="80" rx="18" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)"/>
+      <text x="316" y="200" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">OpenAI Whisper</text>
+      <text x="316" y="224" fill="#ffc49b" font-size="14" text-anchor="middle">optional key</text>
+
+      <rect x="470" y="90" width="170" height="120" rx="20" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)"/>
+      <text x="555" y="130" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">Understand</text>
+      <text x="555" y="156" fill="#cfc8f0" font-size="13.5" text-anchor="middle">language, task, yes / no</text>
+      <text x="555" y="176" fill="#cfc8f0" font-size="13.5" text-anchor="middle">"dus March unnees</text>
+      <text x="555" y="194" fill="#cfc8f0" font-size="13.5" text-anchor="middle">sau saath" → 10/03/1960</text>
+
+      <rect x="690" y="100" width="190" height="100" rx="20" fill="#ff8a3d"/>
+      <text x="785" y="143" fill="#fff" font-size="19" font-weight="800" text-anchor="middle">Guide engine</text>
+      <text x="785" y="170" fill="#fff" font-size="14" text-anchor="middle">steps · retries · safety</text>
+
+      <rect x="690" y="262" width="190" height="38" rx="12" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)"/>
+      <text x="785" y="287" fill="#fff" font-size="14.5" text-anchor="middle">🧭 Accessibility tree</text>
+
+      <rect x="928" y="100" width="208" height="100" rx="20" fill="#1fbf8f"/>
+      <text x="1032" y="138" fill="#fff" font-size="18" font-weight="800" text-anchor="middle">Speaks + circles</text>
+      <text x="1032" y="164" fill="#fff" font-size="14" text-anchor="middle">slow hi-IN / en-IN voice</text>
+      <text x="1032" y="183" fill="#fff" font-size="14" text-anchor="middle">ring on the next button</text>
+    </g>
+  </svg>
+  <div class="row" style="margin-top:8px">
+    <div class="card" style="flex:1; padding:16px 20px"><p><b style="color:#fff">Listens well.</b> Measures the room's noise first. Stops after 1.5 s of quiet. Uses Whisper's confidence to decide when to read back.</p></div>
+    <div class="card" style="flex:1; padding:16px 20px"><p><b style="color:#fff">Sees the screen.</b> Reads every button's role, label and position, like Android's accessibility service. Secret fields are marked <i>[hidden]</i>.</p></div>
+    <div class="card" style="flex:1; padding:16px 20px"><p><b style="color:#fff">Easy to run.</b> <code>docker compose up</code>, no <code>.env</code> needed. 23 automated tests.</p></div>
+  </div>
+  <div class="foot"><b>MAAai</b><span>05</span></div>
+</section>
+
+<!-- 6. WHEN THINGS GO WRONG -->
+<section class="slide">
+  <div class="eyebrow">Built for real life</div>
+  <h1>Real people mumble and tap wrong.<br><em>We planned for it.</em></h1>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:12px">
+    <div class="card"><div class="ico" style="background:var(--lav)">🤫</div><h3>Silence</h3><p class="say">"Main sun rahi hoon, aaram se boliye."</p></div>
+    <div class="card"><div class="ico" style="background:var(--saffron-l)">📢</div><h3>Noise</h3><p><span class="say">"Yahan shor hai. Phone paas laakar boliye."</span> A Type button appears.</p></div>
+    <div class="card"><div class="ico" style="background:var(--green-l)">👂</div><h3>Not sure</h3><p>It always reads back and asks <span class="say">"Sahi hai?"</span></p></div>
+    <div class="card"><div class="ico" style="background:var(--lav)">🃏</div><h3>Two misses</h3><p>It never asks a third time. It shows big task cards instead.</p></div>
+    <div class="card"><div class="ico" style="background:var(--saffron-l)">👆</div><h3>Wrong tap</h3><p><span class="say">"Koi baat nahin."</span> It points to the back arrow and plans again.</p></div>
+    <div class="card"><div class="ico" style="background:var(--red-l)">🚨</div><h3>OTP scam</h3><p>If anyone asks for your OTP, MAAai warns you not to share it.</p></div>
+    <div class="card"><div class="ico" style="background:var(--green-l)">₹</div><h3>Money</h3><p>Amount and receiver spoken out loud. Nothing moves without a clear yes.</p></div>
+    <div class="card"><div class="ico" style="background:var(--lav)">🔁</div><h3>Always there</h3><p>Repeat, Stop and Type instead. Three big buttons on screen.</p></div>
+  </div>
+  <div class="foot"><b>MAAai</b><span>06</span></div>
+</section>
+
+<!-- 7. MARKET -->
+<section class="slide">
+  <div class="eyebrow">Users and market</div>
+  <h1>Tens of millions have a phone<br><em>but need help inside apps.</em></h1>
+  <div class="row" style="flex:1; gap:32px; margin-bottom:30px">
+    <div class="funnel">
+      <div class="bar" style="background:#3b2a8a; width:100%"><span class="l">People over 60 in India</span><span class="v">~150M</span></div>
+      <div class="bar" style="background:var(--purple-d); width:84%"><span class="l">Own or share a smartphone</span><span class="v">40–60M</span></div>
+      <div class="bar" style="background:var(--saffron); width:76%"><span class="l"><b>First target:</b> older and new Android users stuck on bills, rides and forms</span><span class="v">20–30M</span></div>
+    </div>
+    <div style="flex:.8; display:flex; flex-direction:column; gap:14px">
+      <div class="card"><div class="big-n">2–3 Cr</div><p style="margin-top:6px">Old age pension holders under the national scheme. Our hero flow.</p></div>
+      <div class="card"><div class="big-n" style="color:var(--saffron)">10s of M</div><p style="margin-top:6px">New internet users each year. Mostly small towns. Indian languages first.</p></div>
+    </div>
+  </div>
+  <p class="lead" style="font-size:15px; margin:0 0 6px">Also helps anyone trying a new app, and families who get the "help me" calls. All figures are rough estimates from public reports. We will check them in a pilot.</p>
+  <div class="foot"><b>MAAai</b><span>07</span></div>
+</section>
+
+<!-- 8. DEPENDENCIES -->
+<section class="slide">
+  <div class="eyebrow">Dependencies, cost and risk</div>
+  <h1 style="font-size:40px; margin-bottom:8px">What it depends on, <em>and what if it breaks.</em></h1>
+  <div class="dhead" style="margin-top:6px; margin-bottom:6px"><span>Part</span><span>Cost today</span><span>Risk</span><span>Fallback</span></div>
+  <div class="deps">
+    <div class="dep"><div class="t">🎙️ Speech to text, free<small>Browser Web Speech API (Chrome)</small></div><div><span class="pill p-green">Free</span></div><div class="r"><b>Risk:</b> needs internet, works best in Chrome. Google can change or limit it.</div><div class="f"><b>Fallback:</b> OpenAI Whisper, or our own server model.</div></div>
+    <div class="dep"><div class="t">⚡ Speech to text, better<small>OpenAI Whisper (whisper-1)</small></div><div><span class="pill p-sa">~US$0.006/min</span><div style="font-size:12.5px;color:var(--muted);margin-top:4px">under 50 paise a task (est.)</div></div><div class="r"><b>Risk:</b> cost grows with users. Price or access can change.</div><div class="f"><b>Fallback:</b> free browser mode already works. Self host whisper.cpp. AI4Bharat IndicConformer (open source) or Sarvam (paid).</div></div>
+    <div class="dep"><div class="t">🔊 Voice out<small>Browser speechSynthesis, hi-IN / en-IN</small></div><div><span class="pill p-green">Free</span></div><div class="r"><b>Risk:</b> some cheap phones lack a Hindi voice. Quality varies.</div><div class="f"><b>Fallback:</b> Android's on device TTS. AI4Bharat Indic TTS.</div></div>
+    <div class="dep"><div class="t">🧠 Understanding<small>Built in keyword and number rules</small></div><div><span class="pill p-green">Free</span></div><div class="r"><b>Risk:</b> misses unusual phrasing.</div><div class="f"><b>Fallback:</b> a small model later, only for hard cases. Rules stay the safe default.</div></div>
+    <div class="dep"><div class="t">☁️ Hosting<small>Small Node server in Docker</small></div><div><span class="pill p-pu">₹500–2,000/mo</span><div style="font-size:12.5px;color:var(--muted);margin-top:4px">pilot (est.)</div></div><div class="r"><b>Risk:</b> downtime and traffic spikes.</div><div class="f"><b>Fallback:</b> any cloud or Indian host. Static parts run fully in the browser.</div></div>
+  </div>
+  <div style="margin-top:10px; background:var(--night); color:#fff; border-radius:14px; padding:11px 22px; font-size:17px"><b style="color:var(--saffron)">Key point:</b> the free mode runs with no paid key at all. If any paid service gets costly or stops, MAAai still works.</div>
+  <div class="foot"><b>MAAai</b><span>08</span></div>
+</section>
+
+<!-- 9. GO TO MARKET -->
+<section class="slide">
+  <div class="eyebrow">Rollout and go to market</div>
+  <h1>Reach elders through <em>people they trust.</em></h1>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:4px">
+    <div class="card"><div class="pill p-pu" style="margin-bottom:8px">01</div><h3>👪 Family first</h3><p>A son or daughter sets MAAai up on a parent's phone, with a short "set up for Mummy" guide.</p></div>
+    <div class="card"><div class="pill p-pu" style="margin-bottom:8px">02</div><h3>🛕 Community</h3><p>Live demos at senior clubs, temples, gurdwaras and community halls.</p></div>
+    <div class="card"><div class="pill p-pu" style="margin-bottom:8px">03</div><h3>🙏 NGOs</h3><p>Partner with groups like HelpAge India that already run digital classes for elders.</p></div>
+    <div class="card"><div class="pill p-sa" style="margin-bottom:8px">04</div><h3>🏢 CSC centres</h3><p>About 5 lakh Common Service Centres (est.) fill forms daily. MAAai lets people do it themselves next time.</p></div>
+    <div class="card"><div class="pill p-sa" style="margin-bottom:8px">05</div><h3>💬 WhatsApp</h3><p>A 30 second Hindi video and a link that opens straight to MAAai. Elders already live there.</p></div>
+    <div class="card"><div class="pill p-sa" style="margin-bottom:8px">06</div><h3>🤖 Android first</h3><p>Most older and new users in India are on low cost Android phones.</p></div>
+  </div>
+  <div style="margin-top:12px; margin-bottom:24px; display:flex; gap:14px; align-items:stretch">
+    <div style="background:var(--night); color:#fff; border-radius:16px; padding:14px 22px; font-size:18px; display:flex; align-items:center; font-weight:700; color:var(--saffron)">PILOT</div>
+    <div class="card" style="flex:1; padding:12px 18px; text-align:center"><div style="font-size:30px; font-weight:800; color:var(--purple)">100</div><p>users</p></div>
+    <div class="card" style="flex:1; padding:12px 18px; text-align:center"><div style="font-size:30px; font-weight:800; color:var(--purple)">3</div><p>tasks: ride, form, setting</p></div>
+    <div class="card" style="flex:1; padding:12px 18px; text-align:center"><div style="font-size:30px; font-weight:800; color:var(--purple)">1</div><p>city</p></div>
+    <div class="card" style="flex:1; padding:12px 18px; text-align:center"><div style="font-size:30px; font-weight:800; color:var(--purple)">1</div><p>NGO partner</p></div>
+  </div>
+  <div class="foot"><b>MAAai</b><span>09</span></div>
+</section>
+
+<!-- 10. METRICS AND RISK -->
+<section class="slide">
+  <div class="eyebrow">How we will know it works</div>
+  <h1>Success = <em>tasks done with no human help.</em></h1>
+  <div class="row" style="flex:1; gap:28px; margin-top:6px; margin-bottom:26px">
+    <div class="card" style="flex:1.1">
+      <div style="display:flex; justify-content:space-between; align-items:baseline"><h3>Tasks done alone, no family call</h3><span class="pill p-green">main goal</span></div>
+      <div style="display:flex; gap:30px; align-items:flex-end; margin:10px 0 4px"><div><div style="font-size:15px;color:var(--muted)">Today (est.)</div><div class="big-n" style="color:#a29dbb">30%</div></div><div style="font-size:40px;color:var(--saffron);padding-bottom:6px">→</div><div><div style="font-size:15px;color:var(--muted)">Pilot goal</div><div class="big-n">70%+</div></div></div>
+      <div style="margin-top:14px; font-size:15px">Misheard requests fixed within 2 tries <b style="float:right;color:var(--purple)">80%+</b></div>
+      <div class="meter"><i style="width:80%; background:linear-gradient(90deg,var(--purple),#a98bff)"></i></div>
+      <div style="margin-top:10px; font-size:15px">Users who come back within 7 days <b style="float:right;color:var(--purple)">50%+</b></div>
+      <div class="meter"><i style="width:50%; background:linear-gradient(90deg,var(--saffron),#ffb37c)"></i></div>
+      <div style="margin-top:10px; font-size:15px">Users who later do it without MAAai <b style="float:right;color:var(--purple)">30%+</b></div>
+      <div class="meter"><i style="width:30%; background:linear-gradient(90deg,var(--green),#7fe3c4)"></i></div>
+    </div>
+    <div class="card" style="flex:1; background:var(--red-l); border-color:#ffd0d7">
+      <div class="pill p-red" style="background:#fff; margin-bottom:10px">MAIN RISK</div>
+      <h3 style="font-size:23px">Wrong guidance at a high stakes moment</h3>
+      <p style="margin-bottom:10px">A wrong button on a payment screen could cost money and trust. So:</p>
+      <ul class="check">
+        <li>It only presses after a clear spoken yes. You can always tap yourself.</li>
+        <li>Before any payment it reads the amount and receiver aloud.</li>
         <li>It says "I'm not sure" instead of guessing.</li>
-        <li>Speech tools miss more words in regional accents. So it always reads back before acting.</li>
+        <li>Accents trip up speech tools, so it always reads back first.</li>
       </ul>
     </div>
   </div>
-  <div class="brand">MAAai</div><div class="num">9</div>
+  <div class="foot"><b>MAAai</b><span>10</span></div>
 </section>
 
-<section class="slide">
-  <h1>Why MAAai, and what is next</h1>
-  <h2>Independence, in your own language, with your OTP kept safe.</h2>
-  <div class="cols">
-    <div><ul class="small">
-      <li><b>Her own language.</b> Hindi, Hinglish, Indian English. Gujarati next.</li>
-      <li><b>Independence.</b> No waiting for family. No handing the phone to a stranger.</li>
-      <li><b>Safety.</b> OTP and PIN typed by the user only. Scam warnings. Money confirm.</li>
-      <li><b>Confidence.</b> Users learn the app and need MAAai less over time.</li>
-    </ul></div>
-    <div>
-      <h2 style="margin-bottom:10px">Next steps</h2>
-      <ol class="small">
-        <li>Add Gujarati and Marathi.</li>
-        <li>Android app that guides inside real apps, not just mock ones.</li>
-        <li>Pilot with an NGO partner and 100 users.</li>
-        <li>Test Indian speech models (AI4Bharat, Sarvam) against Whisper on older voices.</li>
-      </ol>
-    </div>
+<!-- 11. CLOSE -->
+<section class="slide dark">
+  <div class="eyebrow">Why MAAai</div>
+  <h1 style="font-size:56px">Independence, in her own language,<br><em>with her OTP kept safe.</em></h1>
+  <div class="row" style="margin-top:14px; gap:16px">
+    <div class="card" style="flex:1"><h3>🗣️ Her language</h3><p>Hindi, Hinglish, Indian English. Gujarati next.</p></div>
+    <div class="card" style="flex:1"><h3>🦋 Independence</h3><p>No waiting for family. No phone handed to a stranger.</p></div>
+    <div class="card" style="flex:1"><h3>🛡️ Safety</h3><p>OTP and PIN typed by her only. Scam warnings. Money confirm.</p></div>
+    <div class="card" style="flex:1"><h3>🌱 Confidence</h3><p>She learns the app and needs MAAai less over time.</p></div>
   </div>
-  <div style="font-size:48px; font-weight:800; color:#6b3fd4; margin-top:auto; margin-bottom:30px">Thank you.</div>
-  <div class="brand">MAAai</div><div class="num">10</div>
+  <div style="margin-top:26px; display:flex; gap:40px; align-items:flex-end">
+    <div style="flex:1">
+      <div class="eyebrow" style="color:#bdb5e8">Next</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <span class="chip">1 · Gujarati and Marathi</span><span class="chip">2 · Android app inside real apps</span><span class="chip">3 · NGO pilot, 100 users</span><span class="chip">4 · Test AI4Bharat and Sarvam vs Whisper on older voices</span>
+      </div>
+    </div>
+    <div style="text-align:right"><div style="font-size:64px; font-weight:800; line-height:1">Thank you<span style="color:var(--saffron)">.</span></div><div style="color:#bdb5e8; font-size:16px; margin-top:8px">github.com/baljeetsingh/maaai</div></div>
+  </div>
+  <div class="foot"><b>MAAai</b><span>11</span></div>
 </section>
 
 </body>
