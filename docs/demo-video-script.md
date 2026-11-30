@@ -11,7 +11,7 @@ For the teammate who records the video. Total length: **2 minutes 55 seconds**. 
 ### Get the app running
 
 ```bash
-git clone <MOM.ai repo URL>
+git clone https://github.com/baljeetsingh/mom-ai.git
 ```
 
 ```bash
