@@ -1,6 +1,26 @@
 # MAAai
 
+[![tests](https://github.com/baljeetsingh/maaai/actions/workflows/test.yml/badge.svg)](https://github.com/baljeetsingh/maaai/actions/workflows/test.yml)
+
 **Speak in your own language. MAAai guides you through any app, one step at a time.**
+
+MAAai is a voice helper for older adults and first time smartphone users in India.
+You say what you want in Hindi, Hinglish or Indian English. MAAai circles the right button and tells you what to do.
+It fills forms from your voice. It never touches your OTP.
+
+![MAAai guiding a pension form](docs/screenshot.png)
+
+**Try it in 30 seconds** (no keys needed):
+
+```bash
+npm install && npm start
+```
+
+Open http://localhost:3000 in Chrome, allow the mic, tap the purple **M** and say *"Mujhe pension ka form bharna hai"*.
+
+Theme: **Everyday access for all**. Built for the India Runs on Voice hackathon by Wispr, Round 2.
+
+## Why
 
 Many people in India get stuck on apps: older adults, first time smartphone users, anyone trying a new app.
 They don't know which button to press. They call a son or daughter, or hand their phone (and OTP) to a stranger.
@@ -9,7 +29,17 @@ With MAAai, they tap a purple bubble and say what they want, like *"Mujhe pensio
 MAAai answers in the same language, circles the exact button in orange, and goes one step at a time.
 For forms, the user **speaks the answers** (name, date of birth, phone number). MAAai fills the box and reads it back.
 
-Theme: **Everyday access for all**. Built for the India Runs on Voice hackathon by Wispr, Round 2.
+## Features
+
+- 🗣️ **Three languages, one voice.** Hindi, Hinglish and Indian English. Replies in the language you spoke.
+- 🎯 **Shows, not just tells.** An orange ring on the exact button, plus a big caption.
+- 📝 **Speak your form.** Names, dates like "dus March unnees sau saath", numbers like "double nau aath...".
+- 👂 **Forgiving ears.** Understands misheard words ("pinshan", "stashan"), long vowels ("haaan"), and polite words ("ji", "zara", "bhaiya").
+- ✅ **Checks answers kindly.** A phone number must have 10 digits and start with 6 to 9. A birth date must exist, and the pension needs age 60 or more. MAAai can say why an answer is wrong.
+- 🔒 **Safe by design.** Never fills or reads the OTP. Warns about OTP scam calls. Waits for a clear "haan" before money or sending.
+- 🧭 **Recovers from mistakes.** Wrong tap, silence, noise, not understood: each has a calm next step.
+- ♿ **Sees the screen like Android.** Builds an accessibility tree (role, label, position) and hides secret values.
+- 🔑 **No keys needed.** Works with browser speech. Add an OpenAI key for Whisper and a natural voice.
 
 ## Run it (one command)
 
@@ -43,6 +73,8 @@ The badge at the top shows which voice mode is on. If the key is not set, it say
 npm install
 npm start
 ```
+
+Needs Node 20 or newer.
 
 ## Live hosting (Netlify or Vercel)
 
@@ -152,10 +184,31 @@ In this prototype the task steps are written by hand, and MAAai finds each step'
 ## Tests
 
 ```bash
-npm test
+npm test        # 109 tests, Node's built-in runner, no extra packages
+npm run check   # syntax check of every JS file
 ```
 
-Covers language detection, task matching, yes/no, scam phrases, spoken phone numbers and dates, names, and the Whisper response handling.
+Covers language detection, task matching (including misheard words), yes/no, commands, scam phrases, spoken phone numbers and dates with reason codes, names, places, the accessibility tree (hidden nodes, secret values, reading order), the Whisper response handling and the voice request. GitHub Actions runs the tests on every push and pull request.
+
+## Project layout
+
+```
+server.js              Express server: page, /api/config, /api/transcribe, /api/speak
+lib/                   Whisper and voice helpers, shared by Express, Netlify and Vercel
+api/                   Vercel functions
+netlify/functions/     Netlify functions
+public/index.html      The page: demo phone and side panel
+public/js/parse.js     Understanding: language, task, yes/no, numbers, dates, names
+public/js/guide.js     Guide engine: steps, read backs, error paths
+public/js/tasks.js     Every line MAAai says, in 3 languages, and the task steps
+public/js/a11y.js      Accessibility tree of the phone screen
+public/js/voice.js     Mic, silence and noise, speech in and out
+public/js/phone.js     The demo phone and its three apps
+test/                  Node tests
+docs/                  Architecture, pitch deck, demo video script
+```
+
+For a guided tour of the code, read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Limits of this prototype
 
