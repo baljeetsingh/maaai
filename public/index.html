@@ -15,55 +15,16 @@
 <body>
   <header class="top">
     <div class="brand"><span class="logo">M</span> <span>MAA<span class="ai">ai</span></span> <small>Your patient helper for any app</small></div>
+    <div class="hero" aria-hidden="true">
+      <span>🗣️ Hindi · Hinglish · English</span><span>📝 Fills forms by voice</span><span>🔒 OTP stays yours</span><span>🛡️ Scam warnings</span>
+    </div>
     <div class="badge" id="mode-badge">…</div>
   </header>
-  <div class="hero" aria-hidden="true">
-    <span>🗣️ Hindi · Hinglish · Indian English</span><span>📝 Fills forms by voice</span><span>🔒 Your OTP stays yours</span><span>🛡️ Scam warnings</span>
-  </div>
 
   <main class="stage">
-    <section class="phone-wrap" aria-label="Demo phone">
-      <div class="phone" id="phone">
-        <div class="statusbar"><span>10:30</span><span>📶 🔋 82%</span></div>
-        <div class="sms" id="sms" hidden></div>
-        <div class="screen" id="screen"></div>
-        <div class="navbar">
-          <button data-id="nav-back" aria-label="Back">◀</button>
-          <button data-id="nav-home" class="home-btn" aria-label="Home">●</button>
-          <button data-id="nav-recent" aria-label="Recent apps">■</button>
-        </div>
-
-        <!-- MAAai floating layer -->
-        <div class="ring" id="ring" hidden></div>
-        <div class="privacy" id="privacy" hidden></div>
-        <div class="caption" id="caption" hidden aria-live="polite">
-          <div class="cap-top"><div class="cap-step" id="cap-step"></div><div class="cap-progress" id="cap-progress" hidden><i></i></div></div>
-          <div class="cap-text" id="cap-text"></div>
-          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="cap-heard" id="cap-heard"></div>
-          <div class="cap-yn" id="cap-yn" hidden>
-            <button class="yn yes" id="btn-yes">Yes</button>
-            <button class="yn no" id="btn-no">No</button>
-          </div>
-          <div class="cap-cards" id="cap-cards" hidden></div>
-          <form class="type-form" id="type-form" hidden>
-            <input id="type-input" autocomplete="off" aria-label="Type to MAAai">
-            <button type="submit">➤</button>
-          </form>
-          <div class="cap-actions">
-            <button id="act-repeat">Repeat</button>
-            <button id="act-where">Where?</button>
-            <button id="act-stop">Stop</button>
-            <button id="act-type">Type</button>
-          </div>
-        </div>
-        <button class="bubble" id="bubble" aria-label="Talk to MAAai" data-state="idle">M</button>
-      </div>
-    </section>
-
-    <aside class="panel">
+    <aside class="panel panel-left">
      <section class="pcard">
-      <h2>Try it</h2>
+      <h2>Say it. <span class="hl">MAAai shows the way.</span></h2>
       <ol class="howto">
         <li>Tap the purple <b>M</b> on the phone.</li>
         <li>Say what you want, in your own words.</li>
@@ -110,6 +71,49 @@
       </form>
      </section>
 
+    </aside>
+
+    <section class="phone-wrap" aria-label="Demo phone">
+      <div class="phone" id="phone">
+        <div class="statusbar"><span>10:30</span><span>📶 🔋 82%</span></div>
+        <div class="sms" id="sms" hidden></div>
+        <div class="screen" id="screen"></div>
+        <div class="navbar">
+          <button data-id="nav-back" aria-label="Back">◀</button>
+          <button data-id="nav-home" class="home-btn" aria-label="Home">●</button>
+          <button data-id="nav-recent" aria-label="Recent apps">■</button>
+        </div>
+
+        <!-- MAAai floating layer -->
+        <div class="ring" id="ring" hidden></div>
+        <div class="privacy" id="privacy" hidden></div>
+        <div class="caption" id="caption" hidden aria-live="polite">
+          <div class="cap-top"><div class="cap-step" id="cap-step"></div><div class="cap-progress" id="cap-progress" hidden><i></i></div></div>
+          <div class="cap-text" id="cap-text"></div>
+          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cap-heard" id="cap-heard"></div>
+          <div class="cap-yn" id="cap-yn" hidden>
+            <button class="yn yes" id="btn-yes">Yes</button>
+            <button class="yn no" id="btn-no">No</button>
+          </div>
+          <div class="cap-cards" id="cap-cards" hidden></div>
+          <form class="type-form" id="type-form" hidden>
+            <input id="type-input" autocomplete="off" aria-label="Type to MAAai">
+            <button type="submit">➤</button>
+          </form>
+          <div class="cap-actions">
+            <button id="act-repeat">Repeat</button>
+            <button id="act-where">Where?</button>
+            <button id="act-stop">Stop</button>
+            <button id="act-type">Type</button>
+          </div>
+        </div>
+        <button class="bubble" id="bubble" aria-label="Talk to MAAai" data-state="idle">M</button>
+      </div>
+    </section>
+
+
+    <aside class="panel panel-right">
      <section class="pcard">
       <h3>What MAAai sees on screen</h3>
       <p class="tree-note">The accessibility tree: every button and box, with its role, label and position. On a real Android phone this comes from the AccessibilityService. Secret fields like the OTP are marked and their values are never sent.</p>

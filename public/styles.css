@@ -25,9 +25,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 
 /* ---------- header ---------- */
 .top {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 18px 32px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto;
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px 28px 6px; flex-wrap: wrap; max-width: 1480px; margin: 0 auto;
 }
+.top .badge { margin-left: auto; }
 .brand { font-weight: 800; font-size: 26px; letter-spacing: -.5px; display: flex; align-items: center; gap: 12px; }
 .brand .ai { color: var(--saffron); }
 .brand small { font-weight: 500; font-size: 15px; color: var(--lav2); letter-spacing: 0; }
@@ -41,12 +42,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   background: var(--glass); border: 1px solid var(--glass-line); color: #fff;
   padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; backdrop-filter: blur(8px);
 }
-.hero { max-width: 1240px; margin: 4px auto 0; padding: 0 32px; display: flex; gap: 10px; flex-wrap: wrap; }
-.hero span { border: 1px solid var(--glass-line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #e9e4ff; }
+.hero { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero span { border: 1px solid var(--glass-line); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: #e9e4ff; white-space: nowrap; }
 
 .stage {
-  display: flex; gap: 40px; justify-content: center; align-items: flex-start;
-  padding: 26px 16px 48px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto;
+  --ph: clamp(620px, calc(100vh - 110px), 820px);   /* phone height: fits the window */
+  display: grid; grid-template-columns: minmax(280px, 1fr) auto minmax(300px, 1fr);
+  gap: 28px; align-items: start; padding: 14px 28px 28px; max-width: 1480px; margin: 0 auto;
 }
 
 /* ---------- phone ---------- */
@@ -56,7 +58,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   background: radial-gradient(closest-side, rgba(123, 77, 255, .55), transparent); filter: blur(30px);
 }
 .phone {
-  position: relative; z-index: 1; width: 390px; height: 800px; max-width: calc(100vw - 32px);
+  position: relative; z-index: 1; width: calc(var(--ph) * .49); min-width: 330px; height: var(--ph); max-width: calc(100vw - 32px);
   background: #f6f4fb; color: var(--ink); border-radius: 50px; border: 12px solid #0b0819;
   overflow: hidden; display: flex; flex-direction: column;
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .14), 0 40px 90px rgba(5, 2, 20, .6);
@@ -208,9 +210,14 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 @keyframes fall { to { transform: translateY(860px) rotate(720deg); opacity: .2; } }
 
 /* ---------- side panel ---------- */
-.panel {
-  width: 400px; max-width: 100%; display: flex; flex-direction: column; gap: 14px;
-}
+.panel { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.panel-right { height: var(--ph); }
+.panel-right .pcard { display: flex; flex-direction: column; min-height: 0; }
+.panel-right .pcard:first-child { flex: 1.2; }
+.panel-right .pcard:last-child { flex: 1; }
+.panel-right .tree, .panel-right .log { flex: 1; max-height: none; min-height: 90px; }
+.pcard h2 { font-size: 30px; line-height: 1.1; letter-spacing: -.8px; margin-bottom: 14px; }
+.pcard h2 .hl { color: var(--saffron); display: block; }
 .pcard {
   background: var(--glass); border: 1px solid var(--glass-line); border-radius: 22px; padding: 18px 20px;
   backdrop-filter: blur(10px);
@@ -240,12 +247,25 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .log-mom b { color: var(--saffron); }
 .log-sys { color: var(--lav2) !important; font-size: 12.5px; }
 
+/* laptop: phone + one column (left panel moves under) */
+@media (max-width: 1180px) {
+  .stage { grid-template-columns: auto minmax(300px, 1fr); }
+  .panel-left { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+}
+/* tablet and phone: one column */
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; justify-items: center; padding: 12px 16px 28px; --ph: 720px; }
+  .panel, .panel-left { width: 100%; grid-column: auto; grid-row: auto; }
+  .panel-left { grid-row: 2; display: flex; }
+  .panel-right { height: auto; }
+  .panel-right .tree, .panel-right .log { max-height: 260px; }
+  .top { padding: 14px 16px 4px; }
+}
 @media (max-width: 480px) {
-  .top { padding: 14px 16px; }
-  .hero { padding: 0 16px; }
-  .stage { padding: 14px 16px 32px; }
-  .phone { height: 720px; border-width: 8px; border-radius: 34px; }
+  .stage { --ph: 700px; }
+  .phone { border-width: 8px; border-radius: 34px; min-width: 0; width: 100%; }
   .cap-text { font-size: 18px; }
+  .hero { display: none; }
 }
 
 /* accessibility tree view */
